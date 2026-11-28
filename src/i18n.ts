@@ -70,7 +70,7 @@ const U: Record<string, string[]> = {
     lib_h: ['المكتبة 📚', 'Library 📚', 'Bibliothek 📚', 'Bibliothèque 📚', 'Biblioteca 📚', 'Biblioteca 📚'],
     lib_sub: ['دروس قصيرة ومعلومات متحقق منها. هنزود دروس جديدة.', 'Short lessons and facts we checked against sources. More lessons are coming.', 'Kurze Lektionen und geprüfte Fakten. Weitere Lektionen folgen.', 'De courtes leçons et des faits vérifiés. D\'autres leçons arrivent.', 'Brevi lezioni e fatti verificati. Presto ne arriveranno altre.', 'Lecciones cortas y datos comprobados. Pronto habrá más lecciones.'],
     lessons: ['دروس', 'lessons', 'Lektionen', 'leçons', 'lezioni', 'lecciones'],
-    new: ['جديد', 'New', 'Neu', 'Nouveau', 'Nuovo', 'Nuevo'],
+    new: ['ابدأ', 'Start', 'Start', 'Commencer', 'Inizia', 'Empezar'],
     next: ['كمّل ←', 'Next →', 'Weiter →', 'Suivant →', 'Avanti →', 'Siguiente →'],
     last: ['اختبر نفسك', 'Test yourself', 'Teste dich', 'Teste-toi', 'Mettiti alla prova', 'Ponte a prueba'],
     of: ['من', 'of', 'von', 'sur', 'di', 'de'],

@@ -69,7 +69,7 @@ export function StoriesPage({ sound, onHome }: { sound: boolean; onHome: () => v
                 <span className="st-ico">{s.icon}</span>
                 <span className="st-t">{s.title}</span>
                 <span className="st-s">مهارة: {s.skill}</span>
-                {done[s.id] !== undefined ? <Stars n={done[s.id]} /> : <span className="st-new">جديدة</span>}
+                {done[s.id] !== undefined ? <Stars n={done[s.id]} /> : <span className="st-new">ابدأ</span>}
             </button>)}
         </div>
     </section>;

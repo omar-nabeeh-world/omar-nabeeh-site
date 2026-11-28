@@ -4,7 +4,7 @@ import { AREAS, Area, Lesson } from './content';
 import { load, save } from './store';
 import { LANG, MECH_T, T } from './i18n';
 const rot = (x: Lesson, i: number): Lesson => { const k = i % 3; return { ...x, opts: x.opts.map((_, j) => x.opts[(j - k + 3) % 3]), a: (x.a + k) % 3 }; };
-const localize = (area: Area): Area => { if (area.id !== 'mech') return area; const tr = LANG !== 'ar' ? MECH_T[LANG] : null; return { ...area, title: LANG === 'ar' ? area.title : T('a_mech'), intro: LANG === 'ar' ? area.intro : T('a_mech_intro'), review: LANG === 'ar' ? undefined : T('review'), lessons: area.lessons.map((x, i) => rot(tr ? { ...x, title: tr[i][0], sub: tr[i][1], cards: tr[i][2], q: tr[i][3], opts: tr[i][4], why: tr[i][5] } : x, i)) }; };
+const localize = (area: Area): Area => { if (area.id !== 'mech') return area; const tr = LANG !== 'ar' ? MECH_T[LANG] : null; return { ...area, title: LANG === 'ar' ? area.title : T('a_mech'), intro: LANG === 'ar' ? area.intro : T('a_mech_intro'), review: LANG === 'ar' ? undefined : T('review'), lessons: (tr ? area.lessons.slice(0, tr.length) : area.lessons).map((x, i) => rot(tr ? { ...x, title: tr[i][0], sub: tr[i][1], cards: tr[i][2], q: tr[i][3], opts: tr[i][4], why: tr[i][5] } : x, i)) }; };
 const AT: Record<string, string> = { safety: 'a_saf', values: 'a_val', nature: 'a_nat', mech: 'a_mech', sport: 'a_sport', shop: 'a_shop' };
 
 export function LibraryPage({ onHome, go }: { onHome: () => void; go: (p: 'safety' | 'values' | 'nature' | 'mech' | 'sport' | 'shop') => void }) {
@@ -14,7 +14,7 @@ export function LibraryPage({ onHome, go }: { onHome: () => void; go: (p: 'safet
         <h1 className="pg-h">{T('lib_h')}</h1>
         <p className="pg-sub">{T('lib_sub')}</p>
         <div className="st-list">{AREAS.map(a => { const done = a.lessons.filter(x => l[x.id] !== undefined).length;
-            return <button key={a.id} type="button" className="st-card" onClick={() => go(a.id)}><span className="st-ico">{a.ico}</span><span className="st-t">{LANG === 'ar' ? a.title : T(AT[a.id])}</span><span className="st-s">{a.lessons.length} {T('lessons')}{LANG !== 'ar' && a.id !== 'mech' ? ' (AR)' : ''}</span><span className="st-new" style={{ background: '#1c6f7a' }}>{done}/{a.lessons.length}</span></button>; })}</div>
+            return <button key={a.id} type="button" className="st-card" onClick={() => go(a.id)}><span className="st-ico">{a.ico}</span><span className="st-t">{LANG === 'ar' ? a.title : T(AT[a.id])}</span><span className="st-s">{localize(a).lessons.length} {T('lessons')}{LANG !== 'ar' && a.id !== 'mech' ? ' (AR)' : ''}</span><span className="st-new" style={{ background: '#1c6f7a' }}>{done}/{a.lessons.length}</span></button>; })}</div>
     </section>;
 }
 

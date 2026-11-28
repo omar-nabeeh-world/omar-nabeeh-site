@@ -63,13 +63,13 @@ function Home({ go, sound }: { go: (p: Page) => void; sound: boolean }) {
                 <div className="oj-kicker">{T('kicker')}</div>
                 <h1 className="oj-h1">{T('h1')}</h1>
                 <div className="hm-bubble">{greet}</div>
+                <div className="hm-cta"><button type="button" className="oj-btn oj-btn-go" onClick={() => { tone('tap', sound); go('game'); }}>{T('w_game')}</button><button type="button" className="oj-btn" onClick={() => { tone('tap', sound); go('library'); }}>{T('n_lib')}</button></div>
             </div>
             <div className="hm-chars"><img src={omarImg} alt="عمر" className="hm-omar" /><div className="hm-nb"><Nabeeh mood="happy" /></div></div>
         </header>
-        <section className="hm-stars"><span>{T('stars')}</span><b>{total}</b><Stars n={Math.min(3, Math.ceil(total / 6))} /></section>
         <section className="hm-worlds">{worlds.map(w => <button key={w.p} type="button" className={`wc ${w.cls}`} onClick={() => { tone('tap', sound); go(w.p); }}>
             <span className="wc-i">{w.ico}</span><span className="wc-t">{w.t}</span><span className="wc-d">{w.d}</span></button>)}</section>
-        <h2 className="pg-h sm">{T('badges')}</h2><Badges />
+        <section className="hm-progress"><div className="hm-stars"><span>{T('stars')}</span><b>{total}</b><Stars n={Math.min(3, Math.ceil(total / 6))} /></div><h2 className="pg-h sm">{T('badges')}</h2><Badges /></section>
         <section className="hm-about"><img src={channelImg} alt="عمر ونبيه على القناة" /><p>{T('about')}</p></section>
     </>;
 }
@@ -99,6 +99,8 @@ const FOOT: Record<string, string[]> = {
     fr: ['À propos (AR)', 'Confidentialité (AR)', 'Contact (AR)'], it: ['Chi siamo (AR)', 'Privacy (AR)', 'Contatti (AR)'], es: ['Quiénes somos (AR)', 'Privacidad (AR)', 'Contacto (AR)'],
 };
 
+const FOOT_H: Record<string, string[]> = { ar: ['عن الموقع', 'الصوت'], en: ['About', 'Sound'], de: ['Über', 'Ton'], fr: ['À propos', 'Son'], it: ['Info', 'Audio'], es: ['Acerca de', 'Sonido'] };
+
 export function App() {
     const [page, setPage] = useState<Page>(getPage());
     const [sound, setSound] = useState(true);
@@ -106,8 +108,17 @@ export function App() {
     useEffect(() => { document.title = LANG === 'ar' ? TITLES[page] : T('kicker') + ' | ' + (page === 'home' ? T('h1') : page === 'library' ? T('n_lib') : T('a_mech')); }, [page]);
     const go = (p: Page) => { if (LANG !== 'ar' && !TR.includes(p) && !['safety', 'values', 'nature', 'sport', 'shop'].includes(p)) { location.assign(pathOf(p)); return; } if (LANG !== 'ar' && ['safety', 'values', 'nature', 'sport', 'shop'].includes(p)) { location.assign('/' + p + '/'); return; } history.pushState(null, '', pathOf(p)); setPage(p); window.scrollTo(0, 0); };
     const home = () => go('home');
+    const isOn = (p: Page) => page === p || (p === 'library' && ['safety', 'values', 'nature', 'mech', 'sport', 'shop'].includes(page));
     return <div className="site" dir={LANG === 'ar' ? 'rtl' : 'ltr'} lang={LANG}>
-        <div className="lang-bar" role="navigation" aria-label="Language">{LANGS.map(l => <a key={l.id} lang={l.id} hrefLang={l.id} className={l.id === LANG ? 'on' : ''} href={(l.id === 'ar' ? '' : '/' + l.id) + (TR.includes(page) ? (page === 'home' ? '/' : '/' + page + '/') : '/')}>{l.name}</a>)}</div>
+        <header className="topbar">
+            <a className="brand" href={pathOf('home')} onClick={e => { e.preventDefault(); go('home'); }}><img src="/icons/icon-192.png" alt="" width="40" height="40" /><span>{T('kicker')}</span></a>
+            <nav className="topnav" aria-label={T('n_home')}>{NAV.slice(1).map(n => <a key={n.p} href={pathOf(n.p)} className={isOn(n.p) ? 'on' : ''} aria-current={isOn(n.p) ? 'page' : undefined} onClick={e => { e.preventDefault(); go(n.p); }}>{n.t}</a>)}</nav>
+            <div className="tb-actions">
+                <details className="lang-menu"><summary><span aria-hidden="true">🌐</span> {LANGS.find(l => l.id === LANG)!.name}</summary>
+                    <div className="lang-list">{LANGS.map(l => <a key={l.id} lang={l.id} hrefLang={l.id} className={l.id === LANG ? 'on' : ''} href={(l.id === 'ar' ? '' : '/' + l.id) + (TR.includes(page) ? (page === 'home' ? '/' : '/' + page + '/') : '/')}>{l.name}</a>)}</div></details>
+                <button type="button" className="tb-snd" onClick={() => setSound(!sound)} aria-pressed={sound} aria-label={FOOT_H[LANG][1]}>{sound ? '🔊' : '🔇'}</button>
+            </div>
+        </header>
         <main className="site-main">
             {page === 'home' && <Home go={go} sound={sound} />}
             {page === 'game' && <Game onHome={home} sound={sound} setSound={setSound} />}
@@ -118,11 +129,12 @@ export function App() {
             {page === 'parents' && <Parents onHome={home} />}
             {page === 'library' && <LibraryPage onHome={home} go={go} />}
             {(page === 'safety' || page === 'values' || page === 'nature' || page === 'mech' || page === 'sport' || page === 'shop') && <AreaPage id={page} sound={sound} onBack={() => go('library')} />}
-            <footer className="site-foot">🛡️ {T('foot')}
-                <div className="foot-links">{([['safety', '🛡️ ' + T('a_saf')], ['values', '🌟 ' + T('a_val')], ['nature', '🌍 ' + T('a_nat')], ['mech', '⚙️ ' + T('a_mech')], ['sport', '⚽ ' + T('a_sport')], ['shop', '🛒 ' + T('a_shop')], ['videos', '🎬 ' + T('w_vid')]] as [Page, string][]).map(([p, t]) => <a key={p} href={pathOf(p)} onClick={e => { e.preventDefault(); go(p); }}>{t}</a>)}
-                    {FOOT[LANG].map((t, i) => <a key={t} href={['/about/', '/privacy/', '/report/'][i]} hrefLang="ar">{t}</a>)}</div>
-                <button type="button" className="snd" onClick={() => setSound(!sound)} aria-pressed={sound}>{sound ? '🔊' : '🔇'}</button></footer>
         </main>
+        <footer className="site-foot">
+            <div className="sf-brand"><img src="/icons/icon-192.png" alt="" width="48" height="48" /><div><b>{T('kicker')}</b><p>{T('foot')}</p></div></div>
+            <div className="sf-col"><p className="sf-h">{T('n_lib')}</p>{([['safety', T('a_saf')], ['values', T('a_val')], ['nature', T('a_nat')], ['mech', T('a_mech')], ['sport', T('a_sport')], ['shop', T('a_shop')], ['videos', T('w_vid')]] as [Page, string][]).map(([p, t]) => <a key={p} href={pathOf(p)} onClick={e => { e.preventDefault(); go(p); }}>{t}</a>)}</div>
+            <div className="sf-col"><p className="sf-h">{FOOT_H[LANG][0]}</p>{FOOT[LANG].map((t, i) => <a key={t} href={['/about/', '/privacy/', '/report/'][i]} hrefLang="ar">{t}</a>)}<a href={pathOf('parents')} onClick={e => { e.preventDefault(); go('parents'); }}>{T('w_par')}</a></div>
+        </footer>
         <nav className="site-nav" aria-label="القائمة">{NAV.map(n => <a key={n.p} href={pathOf(n.p)} className={page === n.p || (n.p === 'library' && ['safety','values','nature','mech','sport','shop'].includes(page)) ? 'on' : ''} onClick={e => { e.preventDefault(); go(n.p); }}><span>{n.ico}</span>{n.t}</a>)}</nav>
     </div>;
 }

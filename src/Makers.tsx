@@ -8,7 +8,7 @@ export function MakersPage({ sound, onHome }: { sound: boolean; onHome: () => vo
     const [mode, setMode] = useState<Mode>('menu');
     const [m, setM] = useState(() => load().maker);
     const done = (k: string, s: number) => setM(save({ maker: { ...load().maker, [k]: Math.max(load().maker[k] || 0, s) } }).maker);
-    const star = (k: string) => m[k] !== undefined ? <Stars n={m[k]} /> : <span className="st-new">جديدة</span>;
+    const star = (k: string) => m[k] !== undefined ? <Stars n={m[k]} /> : <span className="st-new">ابدأ</span>;
     return <section className="pz-page">
         <button type="button" className="oj-back" onClick={mode === 'menu' ? onHome : () => setMode('menu')}>{mode === 'menu' ? '← الرئيسية' : '← الصنّاع'}</button>
         <h1 className="pg-h">عالم الصنّاع 🔧</h1>

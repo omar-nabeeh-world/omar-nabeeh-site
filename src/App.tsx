@@ -118,9 +118,26 @@ export function App() {
             {LIB.includes(page) && <AreaPage id={page as Area['id']} sound={sound} onBack={() => go('library')} />}
         </main>
         <footer className="site-foot">
-            <div className="sf-brand"><img src="/icons/icon-192.png" alt="" width="48" height="48" /><div><b>{T('kicker')}</b><p>{T('foot')}</p></div></div>
-            <div className="sf-col"><p className="sf-h">{T('n_lib')}</p>{([['safety', T('a_saf')], ['values', T('a_val')], ['nature', T('a_nat')], ['mech', T('a_mech')], ['sport', T('a_sport')], ['shop', T('a_shop')], ['feel', T('a_feel')], ['body', T('a_body')], ['friends', T('a_friends')], ['safe', T('a_safe')], ['create', T('a_create')], ['album', T('n_album')], ['videos', T('w_vid')]] as [Page, string][]).map(([p, t]) => <a key={p} href={pathOf(p)} onClick={e => { e.preventDefault(); go(p); }}>{t}</a>)}</div>
-            <div className="sf-col"><p className="sf-h">{FOOT_H[LANG][0]}</p>{FOOT[LANG].map((t, i) => <a key={t} href={['/about/', '/privacy/', '/report/'][i]} hrefLang="ar">{t}</a>)}<a href={pathOf('parents')} onClick={e => { e.preventDefault(); go('parents'); }}>{T('w_par')}</a></div>
+            <div className="sf-top">
+                <div className="sf-brand">
+                    <div className="sf-logo"><img src="/icons/icon-192.png" alt="" width="56" height="56" /><b>{T('kicker')}</b></div>
+                    <p>{T('foot')}</p>
+                    <ul className="sf-promise">{[['🎁', 'p_free'], ['🚫', 'p_noads'], ['🔒', 'p_noacc']].map(([e, k]) => <li key={k}><Emo e={e} />{T(k)}</li>)}</ul>
+                </div>
+                <nav className="sf-lib" aria-label={T('n_lib')}>
+                    <p className="sf-h"><Emo e="📚" />{T('n_lib')}</p>
+                    <div className="sf-chips">{[...AREAS.map(a => [a.id, a.ico, T(AREA_T[a.id])]), ['album', '📒', T('n_album')], ['videos', '📺', T('w_vid')]].map(([p, e, t]) => <a key={p} href={pathOf(p as Page)} onClick={ev => { ev.preventDefault(); go(p as Page); }}><Emo e={e} /><span>{t}</span></a>)}</div>
+                </nav>
+                <nav className="sf-about" aria-label={FOOT_H[LANG][0]}>
+                    <p className="sf-h"><Emo e="💬" />{FOOT_H[LANG][0]}</p>
+                    {FOOT[LANG].map((t, i) => <a key={t} href={['/about/', '/privacy/', '/report/'][i]} hrefLang="ar"><Emo e={['👋', '🛡️', '✉️'][i]} /><span>{t}</span></a>)}
+                    <a href={pathOf('parents')} onClick={e => { e.preventDefault(); go('parents'); }}><Emo e="👨‍👩‍👧" /><span>{T('w_par')}</span></a>
+                </nav>
+            </div>
+            <div className="sf-bottom">
+                <span>© 2026 {T('kicker')} · {T('lic_line')}</span>
+                <button type="button" className="sf-up" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}><Emo e="🚀" />{T('to_top')}</button>
+            </div>
         </footer>
         <nav className="site-nav" aria-label="القائمة">{NAV.map(n => <a key={n.p} href={pathOf(n.p)} className={page === n.p || (n.p === 'library' && LIB.includes(page)) ? 'on' : ''} onClick={e => { e.preventDefault(); go(n.p); }}><Emo e={n.ico} />{n.t}</a>)}</nav>
     </div>;

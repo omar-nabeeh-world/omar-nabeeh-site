@@ -98,7 +98,7 @@ const U: Record<string, string[]> = {
     a_safe: ['السلامة في البيت والشارع', 'Safety at home and outside', 'Sicher zu Hause und draußen', 'Sécurité à la maison et dehors', 'Sicurezza a casa e fuori', 'Seguridad en casa y en la calle'],
     a_create: ['صنّاع المحتوى', 'Content creators', 'Inhalte erstellen', 'Créer du contenu', 'Creare contenuti', 'Crear contenido'],
     w_create_d: ['فيديو وجرافيك ومونتاج', 'Video, graphics, editing', 'Video, Grafik, Schnitt', 'Vidéo, graphisme, montage', 'Video, grafica, montaggio', 'Vídeo, gráficos, edición'],
-    w_lib_d: ['أكتر من ٥٠ درس ومعظمها بمصادر', '50+ lessons, most with sources', 'Über 50 Lektionen, die meisten mit Quellen', 'Plus de 50 leçons, la plupart sourcées', 'Oltre 50 lezioni, la maggior parte con fonti', 'Más de 50 lecciones, la mayoría con fuentes'],
+    w_lib_d: ['أكتر من ١٠٠ درس ومعظمها بمصادر', '100+ lessons, most with sources', 'Über 100 Lektionen, die meisten mit Quellen', 'Plus de 100 leçons, la plupart sourcées', 'Oltre 100 lezioni, la maggior parte con fonti', 'Más de 100 lecciones, la mayoría con fuentes'],
     lib_areas: ['أقسام المكتبة', 'Library sections', 'Bereiche der Bibliothek', 'Rubriques de la bibliothèque', 'Sezioni della biblioteca', 'Secciones de la biblioteca'],
     a_sport: ['عالم الرياضة','Sports world','Sportwelt','Le monde du sport','Il mondo dello sport','El mundo del deporte'],
     a_mech: ['ميكاترونيكس للأطفال', 'Mechatronics for kids', 'Mechatronik für Kinder', 'Mécatronique pour les enfants', 'Meccatronica per bambini', 'Mecatrónica para niños'],

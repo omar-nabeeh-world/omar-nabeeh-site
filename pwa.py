@@ -20,6 +20,7 @@ assert m, 'main.js not found in site/index.html'
 js = m.group(1)
 
 fonts = ['/fonts/' + f for f in sorted(os.listdir('public/fonts')) if f.endswith('.woff2')] if os.path.isdir('public/fonts') else []
+emo = ['/emoji/' + f for f in sorted(os.listdir('public/emoji')) if f.endswith('.webp')] if os.path.isdir('public/emoji') else []
 assets = fonts + [js, '/icons/icon-192.png', '/icons/icon-512.png', '/icons/maskable-512.png', '/icons/apple-touch-icon.png', '/manifest.webmanifest', '/404.html']
 h = hashlib.md5(json.dumps(pages + assets).encode())
 for r, _, fs in sorted(os.walk('site')):
@@ -60,12 +61,14 @@ self.addEventListener('fetch', e => {
       .catch(() => caches.match(r, { ignoreSearch: true }).then(x => x || caches.match(u.pathname.endsWith('/') ? u.pathname : u.pathname + '/')).then(x => x || caches.match('/'))));
     return;
   }
-  e.respondWith(caches.match(r).then(x => x || fetch(r)));
+  // باقي الملفات (زي الأيقونات): من الحفظ لو موجودة، وإلا من النت وتتحفظ للمرة الجاية
+  e.respondWith(caches.match(r).then(x => x || fetch(r).then(res => { if (res.ok) { const c = res.clone(); caches.open(CACHE).then(k => k.put(r, c)); } return res; })));
 });
 ''' % (version, json.dumps(pages), json.dumps(assets))
 open('site/sw.js', 'w', encoding='utf8').write(sw)
 
-HEAD = ('<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#1c6f7a">'
+HEAD = ('<script>try{if(localStorage.getItem("omar-mode")==="teen")document.documentElement.dataset.mode="teen"}catch(e){}</script>'
+        '<link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#1c6f7a">'
         '<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">'
         '<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">'
         '<script>if("serviceWorker"in navigator)addEventListener("load",function(){navigator.serviceWorker.register("/sw.js")})</script>')

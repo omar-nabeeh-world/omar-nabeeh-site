@@ -5,6 +5,7 @@ import { PuzzlesPage } from './Puzzles';
 import { MakersPage } from './Makers';
 import { Parents } from './Parents';
 import { AreaPage, LibraryPage } from './Learn';
+import { AREAS } from './content';
 import type { Area } from './content';
 import { gameStars, load, resetAll } from './store';
 import omarImg from './photos/omar.jpg';
@@ -13,13 +14,14 @@ import { LANG, LANGS, T } from './i18n';
 const TR = ['home', 'library', 'mech'];
 const PFX = LANG === 'ar' ? '' : '/' + LANG;
 
-type Page = 'home' | 'game' | 'stories' | 'puzzles' | 'makers' | 'videos' | 'parents' | 'library' | 'safety' | 'values' | 'nature' | 'mech' | 'sport' | 'shop' | 'feel' | 'body';
-const PAGES: Page[] = ['home', 'game', 'stories', 'puzzles', 'makers', 'videos', 'parents', 'library', 'safety', 'values', 'nature', 'mech', 'sport', 'shop', 'feel', 'body'];
-const LIB: Page[] = ['safety', 'values', 'nature', 'mech', 'sport', 'shop', 'feel', 'body'];
+type Page = 'home' | 'game' | 'stories' | 'puzzles' | 'makers' | 'videos' | 'parents' | 'library' | 'safety' | 'values' | 'nature' | 'mech' | 'sport' | 'shop' | 'feel' | 'body' | 'friends' | 'safe' | 'create';
+const PAGES: Page[] = ['home', 'game', 'stories', 'puzzles', 'makers', 'videos', 'parents', 'library', 'safety', 'values', 'nature', 'mech', 'sport', 'shop', 'feel', 'body', 'friends', 'safe', 'create'];
+const LIB: Page[] = ['safety', 'values', 'nature', 'mech', 'sport', 'shop', 'feel', 'body', 'friends', 'safe', 'create'];
+const AREA_T: Record<string, string> = { safety: 'a_saf', values: 'a_val', nature: 'a_nat', mech: 'a_mech', sport: 'a_sport', shop: 'a_shop', feel: 'a_feel', body: 'a_body', friends: 'a_friends', safe: 'a_safe', create: 'a_create' };
 const AR_ONLY: Page[] = LIB.filter(p => p !== 'mech');
 const getPage = (): Page => { const seg = location.pathname.split('/').filter(Boolean).filter((x, i) => !(i === 0 && x === LANG && LANG !== 'ar'))[0] as Page || 'home'; if (PAGES.includes(seg) && seg !== 'home') return seg; const h = location.hash.replace(/^#\/?/, '') as Page; return PAGES.includes(h) ? h : 'home'; };
 const pathOf = (p: Page) => { const base = p === 'home' ? '/' : '/' + p + '/'; return LANG !== 'ar' && TR.includes(p) ? PFX + base : base; };
-const TITLES: Record<Page, string> = { home: 'عالم عمر ونبيه | ألعاب وقصص وكود للأطفال', game: 'مغامرة بايثون للأطفال | عمر ونبيه', stories: 'قصص تفاعلية للأطفال | عمر ونبيه', puzzles: 'ألغاز وألعاب ذاكرة للأطفال | عمر ونبيه', makers: 'عالم الصنّاع: دوايِر وروبوت ومشاريع من البيت | عمر ونبيه', videos: 'فيديوهات عمر ونبيه', parents: 'ركن الأهل: أدوات مجانية للأطفال حسب السن | عمر ونبيه', library: 'مكتبة عمر ونبيه: دروس أمان وأخلاق وطبيعة للأطفال', safety: 'أمان النت والسوشيال للأطفال | عمر ونبيه', values: 'دروس أخلاق وقيم للأطفال | عمر ونبيه', mech: 'ميكاترونيكس للأطفال: حساسات ومحركات وروبوتات | عمر ونبيه', shop: 'إزاي تشتري صح: نصايح شراء للأطفال | عمر ونبيه', sport: 'عالم الرياضة للأطفال: قوانين وتاريخ ونجوم | عمر ونبيه', nature: 'عجائب الطبيعة: معلومات غريبة عن الحيوانات والنباتات | عمر ونبيه', feel: 'مشاعري: نتعرف على مشاعرنا ونهدى | عمر ونبيه', body: 'جسمي وصحتي: نوم ونظافة وأكل صحي للأطفال | عمر ونبيه' };
+const TITLES: Record<Page, string> = { home: 'عالم عمر ونبيه | ألعاب وقصص وكود للأطفال', game: 'مغامرة بايثون للأطفال | عمر ونبيه', stories: 'قصص تفاعلية للأطفال | عمر ونبيه', puzzles: 'ألغاز وألعاب ذاكرة للأطفال | عمر ونبيه', makers: 'عالم الصنّاع: دوايِر وروبوت ومشاريع من البيت | عمر ونبيه', videos: 'فيديوهات عمر ونبيه', parents: 'ركن الأهل: أدوات مجانية للأطفال حسب السن | عمر ونبيه', library: 'مكتبة عمر ونبيه: دروس أمان وأخلاق وطبيعة للأطفال', safety: 'أمان النت والسوشيال للأطفال | عمر ونبيه', values: 'دروس أخلاق وقيم للأطفال | عمر ونبيه', mech: 'ميكاترونيكس للأطفال: حساسات ومحركات وروبوتات | عمر ونبيه', shop: 'إزاي تشتري صح: نصايح شراء للأطفال | عمر ونبيه', sport: 'عالم الرياضة للأطفال: قوانين وتاريخ ونجوم | عمر ونبيه', nature: 'عجائب الطبيعة: معلومات غريبة عن الحيوانات والنباتات | عمر ونبيه', feel: 'مشاعري: نتعرف على مشاعرنا ونهدى | عمر ونبيه', body: 'جسمي وصحتي: نوم ونظافة وأكل صحي للأطفال | عمر ونبيه', friends: 'صحابي والناس: صداقة وتعامل وحل خلافات | عمر ونبيه', safe: 'السلامة في البيت والشارع للأطفال | عمر ونبيه', create: 'صنّاع المحتوى: إزاي تعمل فيديو وجرافيك ومونتاج | عمر ونبيه' };
 
 const GREETS = LANG !== 'ar' ? ['g1', 'g2', 'g3', 'g4', 'g5'].map(k => T(k)) : ['يلا نلعب! اختار عالم.', 'النهارده هنتعلم كود جديد!', 'جاهز للمغامرة؟', 'أنا نبيه، وأنا مستنيك!', 'كل نجمة بتفتحلك حاجة جديدة.'];
 
@@ -53,13 +55,9 @@ function Home({ go, sound }: { go: (p: Page) => void; sound: boolean }) {
         { p: 'stories', ico: '📖', t: T('w_stories'), d: T('w_stories_d'), cls: 'w-story' },
         { p: 'puzzles', ico: '🧩', t: T('w_puz'), d: T('w_puz_d'), cls: 'w-puz' },
         { p: 'makers', ico: '🔧', t: T('w_mk'), d: T('w_mk_d'), cls: 'w-mk' },
-        { p: 'safety', ico: '🛡️', t: T('w_saf'), d: T('w_saf_d'), cls: 'w-saf' },
-        { p: 'values', ico: '🌟', t: T('w_val'), d: T('w_val_d'), cls: 'w-val' },
-        { p: 'mech', ico: '⚙️', t: T('w_mech'), d: T('w_mech_d'), cls: 'w-mech' },
-        { p: 'nature', ico: '🌍', t: T('w_nat'), d: T('w_nat_d'), cls: 'w-nat' },
+        { p: 'library', ico: '📚', t: T('n_lib'), d: T('w_lib_d'), cls: 'w-saf' },
+        { p: 'create', ico: '🎬', t: T('a_create'), d: T('w_create_d'), cls: 'w-create' },
         { p: 'feel', ico: '💛', t: T('a_feel'), d: T('w_feel_d'), cls: 'w-feel' },
-        { p: 'body', ico: '🍎', t: T('a_body'), d: T('w_body_d'), cls: 'w-body' },
-        { p: 'videos', ico: '🎬', t: T('w_vid'), d: T('w_vid_d'), cls: 'w-vid' },
         { p: 'parents', ico: '👨‍👩‍👧', t: T('w_par'), d: T('w_par_d'), cls: 'w-par' },
     ];
     return <>
@@ -74,6 +72,7 @@ function Home({ go, sound }: { go: (p: Page) => void; sound: boolean }) {
         </header>
         <section className="hm-worlds">{worlds.map(w => <button key={w.p} type="button" className={`wc ${w.cls}`} onClick={() => { tone('tap', sound); go(w.p); }}>
             <span className="wc-i">{w.ico}</span><span className="wc-t">{w.t}</span><span className="wc-d">{w.d}</span></button>)}</section>
+        <section className="hm-areas"><h2 className="pg-h sm">{T('lib_areas')}</h2><div className="ar-chips">{AREAS.map(a => <button key={a.id} type="button" className="ar-chip" onClick={() => { tone('tap', sound); go(a.id as Page); }}><span aria-hidden="true">{a.ico}</span>{T(AREA_T[a.id])}</button>)}<button type="button" className="ar-chip" onClick={() => go('videos')}><span aria-hidden="true">🎬</span>{T('w_vid')}</button></div></section>
         <section className="hm-progress"><div className="hm-stars"><span>{T('stars')}</span><b>{total}</b><Stars n={Math.min(3, Math.ceil(total / 6))} /></div><h2 className="pg-h sm">{T('badges')}</h2><Badges /></section>
         <section className="hm-about"><img src={channelImg} alt="عمر ونبيه على القناة" /><p>{T('about')}</p></section>
     </>;
@@ -137,7 +136,7 @@ export function App() {
         </main>
         <footer className="site-foot">
             <div className="sf-brand"><img src="/icons/icon-192.png" alt="" width="48" height="48" /><div><b>{T('kicker')}</b><p>{T('foot')}</p></div></div>
-            <div className="sf-col"><p className="sf-h">{T('n_lib')}</p>{([['safety', T('a_saf')], ['values', T('a_val')], ['nature', T('a_nat')], ['mech', T('a_mech')], ['sport', T('a_sport')], ['shop', T('a_shop')], ['feel', T('a_feel')], ['body', T('a_body')], ['videos', T('w_vid')]] as [Page, string][]).map(([p, t]) => <a key={p} href={pathOf(p)} onClick={e => { e.preventDefault(); go(p); }}>{t}</a>)}</div>
+            <div className="sf-col"><p className="sf-h">{T('n_lib')}</p>{([['safety', T('a_saf')], ['values', T('a_val')], ['nature', T('a_nat')], ['mech', T('a_mech')], ['sport', T('a_sport')], ['shop', T('a_shop')], ['feel', T('a_feel')], ['body', T('a_body')], ['friends', T('a_friends')], ['safe', T('a_safe')], ['create', T('a_create')], ['videos', T('w_vid')]] as [Page, string][]).map(([p, t]) => <a key={p} href={pathOf(p)} onClick={e => { e.preventDefault(); go(p); }}>{t}</a>)}</div>
             <div className="sf-col"><p className="sf-h">{FOOT_H[LANG][0]}</p>{FOOT[LANG].map((t, i) => <a key={t} href={['/about/', '/privacy/', '/report/'][i]} hrefLang="ar">{t}</a>)}<a href={pathOf('parents')} onClick={e => { e.preventDefault(); go('parents'); }}>{T('w_par')}</a></div>
         </footer>
         <nav className="site-nav" aria-label="القائمة">{NAV.map(n => <a key={n.p} href={pathOf(n.p)} className={page === n.p || (n.p === 'library' && LIB.includes(page)) ? 'on' : ''} onClick={e => { e.preventDefault(); go(n.p); }}><span>{n.ico}</span>{n.t}</a>)}</nav>

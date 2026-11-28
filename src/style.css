@@ -309,3 +309,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .w-feel { background: linear-gradient(160deg, #f6a7c1, #d6457a); } .w-body { background: linear-gradient(160deg, #ff9f68, #e0582b); }
 @media (min-width: 640px) { .hm-worlds { grid-template-columns: repeat(3, 1fr); } }
 @media (min-width: 960px) { .hm-worlds { grid-template-columns: repeat(4, 1fr); } }
+
+.w-create { background: linear-gradient(160deg, #ff6b6b, #c2185b); }
+.hm-areas { margin: 18px 8px 0; }
+.hm-areas .pg-h.sm { margin: 0 8px 10px; }
+.ar-chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 8px; }
+.ar-chip { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 16px; border: 0; border-radius: 999px; background: #fff; box-shadow: var(--shadow); font: inherit; font-weight: 700; font-size: 15px; color: var(--ink); cursor: pointer; }
+.ar-chip span { font-size: 20px; }
+.ar-chip:hover { background: #e5f5f7; color: var(--brand); }
+@media (min-width: 640px) { .hm-worlds { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 960px) { .hm-worlds { grid-template-columns: repeat(4, 1fr); } }

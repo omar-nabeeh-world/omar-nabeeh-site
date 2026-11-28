@@ -1,6 +1,6 @@
 // المحتوى القابل للتعديل: كل درس هنا نص بسيط. كل معلومة علمية لازم ليها مصدر.
 export type Lesson = { id: string; ico: string; title: string; sub: string; cards: string[]; q: string; opts: string[]; a: number; why: string; src?: { t: string; u: string }; note?: string };
-export type Area = { id: 'safety' | 'values' | 'nature' | 'mech' | 'sport' | 'shop'; ico: string; title: string; intro: string; review?: string; lessons: Lesson[] };
+export type Area = { id: 'safety' | 'values' | 'nature' | 'mech' | 'sport' | 'shop' | 'feel' | 'body'; ico: string; title: string; intro: string; review?: string; lessons: Lesson[] };
 
 const UNICEF = { t: 'UNICEF: How to keep your child safe online', u: 'https://www.unicef.org/parenting/child-care/keep-your-child-safe-online' };
 
@@ -372,6 +372,49 @@ export const AREAS: Area[] = [
             { id: "b20", ico: "🧲", title: "المغناطيس الصغير القوي", sub: "مش للبُق",
                 cards: ["فيه ألعاب فيها مغناطيس صغير قوي جداً، زي مجموعات الكور المغناطيسية.", "لو اتبلع أكتر من واحد، ممكن يشدّوا بعض جوه الجسم ويعملوا ضرر خطير.", "متحطش مغناطيس في بقك ولا مناخيرك. ولو حد بلع مغناطيس، لازم يروح للدكتور فوراً."],
                 q: "أخوك الصغير لقى كور مغناطيس صغيرة. تعمل إيه؟", opts: ["أسيبه يلعب بيها", "أشيلها بعيد وأقول لماما أو بابا", "أوريه إزاي يحطها في بقه"], a: 1, why: "بلع أكتر من مغناطيس قوي ممكن يكون خطر على الحياة، فالأحسن تبعدها عن الصغيرين.", src: { t: "HealthyChildren.org (AAP): Dangers of magnetic toys", u: "https://www.healthychildren.org/English/safety-prevention/at-home/Pages/Dangers-of-Magnetic-Toys-and-Fake-Piercings.aspx" } },
+        ],
+    },
+    {
+        id: 'feel', ico: '💛', title: 'مشاعري',
+        intro: 'نتعرف على مشاعرنا، ونتعلم نهدى، ونعرف نطلب مساعدة.',
+        review: 'أفكار بسيطة من مصادر رسمية، ومش بديل لمختص. لو حاجة مضايقاك جامد، كلّم حد كبير بتثق فيه.',
+        lessons: [
+            { id: "f1", ico: "🏷️", title: "سمّي إحساسك", sub: "الخطوة الأولى",
+                cards: ["كل المشاعر طبيعية: فرحان، زعلان، خايف، متضايق، متحمس.", "لما تقول اسم إحساسك، زي \"أنا زعلان عشان اللعبة باظت\"، بتفهم نفسك أكتر.", "والكبار يقدروا يساعدوك أسهل لما تقولهم انت حاسس بإيه."],
+                q: "البرج اللي بنيته وقع. إيه أحسن جملة؟", opts: ["مفيش حاجة", "أنا متضايق عشان البرج وقع", "أنا وحش"], a: 1, why: "لما تسمّي إحساسك بكلام بسيط، بتبدأ تتعامل معاه.", src: { t: "Head Start (HHS): Teaching your child about feelings", u: "https://headstart.gov/publication/teaching-your-child-about-feelings" } },
+            { id: "f2", ico: "🎈", title: "نفَس البالونة", sub: "تمرين يهدّيك",
+                cards: ["حط إيدك على بطنك.", "خد نفَس من مناخيرك وانت بتعد لـ٥، وتخيّل بطنك بالونة بتتنفخ بالراحة.", "طلّع النفَس من بقك وانت بتعد لـ٥. كرّر ٥ مرات."],
+                q: "في تمرين البالونة، الهوا بيدخل منين؟", opts: ["من المناخير", "من الودان", "مش مهم"], a: 0, why: "النفَس العميق من البطن بيساعد الجسم يهدى.", src: { t: "UNICEF: How to reduce stress and support student well-being", u: "https://www.unicef.org/stories/teacher-student-activities-support-well-being" } },
+            { id: "f3", ico: "🖐️", title: "نفَس الصوابع الخمسة", sub: "ارسم إيدك واتنفّس",
+                cards: ["حط إيدك على ورقة، وبالإيد التانية امشي بالقلم حوالين صوابعك بالراحة.", "وانت طالع على الصباع خد نفَس من مناخيرك، وانت نازل طلّعه من بقك.", "كمّل على الخمس صوابع. ممكن بعدها تحوّل الصوابع لشخصيات وتألّف عنها حكاية."],
+                q: "وانت طالع بالقلم على الصباع، بتعمل إيه؟", opts: ["باخد نفَس", "بطلّع نفَس", "بجري"], a: 0, why: "الحركة البطيئة مع النفَس بتشغل مخك بحاجة هادية.", src: { t: "UNICEF: Coping with fear and anxiety", u: "https://www.unicef.org/bangladesh/en/parenting-bd/coping-fear-and-anxiety" } },
+            { id: "f5", ico: "🚦", title: "زعلان مسموح، الأذى لأ", sub: "المشاعر حاجة والتصرف حاجة تانية",
+                cards: ["من حقك تزعل أو تغضب. كل المشاعر مقبولة.", "لكن مش كل التصرفات مقبولة: الضرب والتكسير والشتيمة بيأذوا.", "لما تغضب: وقّف، خد نفَس البالونة، وبعدين قول اللي مضايقك بالكلام."],
+                q: "أخوك أخد لعبتك وانت غضبان جداً. إيه الأحسن؟", opts: ["أضربه", "آخد نفَس عميق وأقوله \"رجّعها لو سمحت\"", "أكسر لعبته"], a: 1, why: "كل المشاعر مقبولة، لكن مش كل التصرفات مقبولة.", src: { t: "CDC: Tips for noticing and naming emotions", u: "https://cdc.gov/parenting-toddlers/noticing-and-naming/emotion-coaching.html" } },
+            { id: "f6", ico: "🤗", title: "احكي لحد بتثق فيه", sub: "مش لازم تشيل الهم لوحدك",
+                cards: ["لما تحس بضغط أو خوف كبير، محتاج حد كبير بيحبك يطمّنك ويساعدك.", "ممكن يكون ماما أو بابا أو جدو أو مدرّسة بتثق فيها.", "لو مش عارف تبدأ، قول بس: \"أنا مضايق ومحتاج أتكلم\"."],
+                q: "حاسس بخوف بقاله أيام. إيه أحسن حاجة؟", opts: ["أخبّيه ومحدش يعرف", "أحكي لحد كبير بثق فيه", "أستنى لحد ما يروح لوحده"], a: 1, why: "الطفل لما يكون متضايق محتاج حد كبير بيحبه يطمّنه ويساعده.", src: { t: "UNICEF: Supporting your child’s mental health", u: "https://www.unicef.org/eca/stories/laying-foundation-your-childs-mental-health" } },
+        ],
+    },
+    {
+        id: 'body', ico: '🍎', title: 'جسمي وصحتي',
+        intro: 'عادات صغيرة كل يوم بتخلّي جسمك قوي ومخك صاحي.',
+        lessons: [
+            { id: "h1", ico: "😴", title: "النوم بيكبّرك", sub: "من ٩ لـ١٢ ساعة",
+                cards: ["الأطفال من ٦ لـ١٢ سنة محتاجين يناموا من ٩ لـ١٢ ساعة كل يوم.", "النوم القليل بيأثر على التركيز والمزاج والصحة.", "ميعاد نوم ثابت كل يوم بيسهّل إنك تنام كفاية."],
+                q: "عندك ١٠ سنين. محتاج تنام قد إيه تقريباً؟", opts: ["٥ ساعات", "من ٩ لـ١٢ ساعة", "١٥ ساعة"], a: 1, why: "ده المقدار اللي بتنصح بيه الأكاديمية الأمريكية لطب النوم لسنك.", src: { t: "CDC: Sleep and health", u: "https://www.cdc.gov/healthy-schools/sleep/index.html" } },
+            { id: "h2", ico: "📵", title: "الشاشة تنام قبلك", sub: "ساعة قبل النوم",
+                cards: ["الشاشات قبل النوم ممكن تبوّظ نومك.", "الأكاديمية الأمريكية لطب الأطفال بتنصح تقفل كل الشاشات قبل النوم بساعة على الأقل.", "والأحسن الموبايل والتابلت يناموا برا أوضتك بالليل."],
+                q: "هتنام الساعة ٩. إمتى تقفل التابلت؟", opts: ["٨:٥٩", "الساعة ٨ أو قبلها", "مش لازم أقفله"], a: 1, why: "ساعة من غير شاشة قبل النوم بتساعدك تنام أحسن.", src: { t: "HealthyChildren.org (AAP): Healthy sleep habits", u: "https://www.healthychildren.org/English/healthy-living/sleep/Pages/healthy-sleep-habits-how-many-hours-does-your-child-need.aspx" } },
+            { id: "h3", ico: "🧼", title: "غسيل الإيدين صح", sub: "٢٠ ثانية على الأقل",
+                cards: ["غسيل الإيدين بالصابون من أحسن الطرق عشان تفضل بصحتك.", "افرك إيديك بالصابون ٢٠ ثانية على الأقل: ضهر الإيد، وبين الصوابع، وتحت الضوافر.", "عشان تعد ٢٠ ثانية، غنّي أغنية عيد الميلاد من أولها لآخرها مرتين."],
+                q: "المفروض تفرك إيديك بالصابون قد إيه؟", opts: ["ثانيتين", "٢٠ ثانية على الأقل", "مش مهم"], a: 1, why: "٢٠ ثانية من الفرك بالصابون بتشيل الجراثيم.", src: { t: "CDC: About handwashing", u: "https://www.cdc.gov/clean-hands/about/index.html" } },
+            { id: "h4", ico: "🦷", title: "سنانك", sub: "كل يوم بمعجون فيه فلورايد",
+                cards: ["التسوس ممكن نمنعه.", "الأطفال اللي بيغسلوا سنانهم كل يوم بمعجون فيه فلورايد بيطلع عندهم تسوس أقل.", "خلّي غسيل السنان عادة كل يوم، وروح لدكتور الأسنان مع أهلك."],
+                q: "إيه اللي بيساعد يقلل التسوس؟", opts: ["أغسل سناني كل يوم بمعجون فيه فلورايد", "آكل حلويات أكتر", "مغسلهاش"], a: 0, why: "حسب CDC، الأطفال اللي بيغسلوا سنانهم كل يوم بمعجون فيه فلورايد بيعانوا من تسوس أقل.", src: { t: "CDC: Oral health tips for children", u: "https://www.cdc.gov/oral-health/prevention/oral-health-tips-for-children.html" } },
+            { id: "h5", ico: "💧", title: "المية صاحبتك", sub: "بدل المشروبات المسكّرة",
+                cards: ["لما تعطش، اختار المية بدل المشروبات اللي فيها سكر.", "المية ممكن تكون من الحنفية لو نضيفة، أو معبّأة، أو فوّارة من غير سكر.", "عايز طعم؟ حط شرايح خيار أو حتة ليمون أو فراولة في المية."],
+                q: "خلّصت لعب وعطشان. أحسن اختيار؟", opts: ["مية", "مشروب غازي", "عصير فيه سكر كتير"], a: 0, why: "المية أحسن اختيار للعطش بدل المشروبات المسكّرة.", src: { t: "CDC: Rethink your drink", u: "https://www.cdc.gov/healthy-weight-growth/rethink-your-drink/index.html" } },
         ],
     },
 ];

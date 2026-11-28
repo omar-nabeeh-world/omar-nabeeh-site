@@ -39,7 +39,7 @@ export function AlbumPage({ sound, onHome, go }: { sound: boolean; onHome: () =>
         </header>
         <div className={`al-daily${d.today ? ' got' : ''}`}>
             <div className="al-daily-sk">{d.today ? <Emo e={d.got[d.got.length - 1]} /> : <Emo e="🎁" />}</div>
-            <div className="al-daily-t"><b>{T('daily')}</b><p>{d.today ? T('daily_got') : T('daily_wait')}</p>{d.streak > 0 && <span className="al-streak"><Emo e="🔥" /> {d.streak} {T('streak')}</span>}</div>
+            <div className="al-daily-t"><b>{T('daily')}</b><p>{d.today ? T('daily_got') : T('daily_wait')}</p></div>
             {!d.today && <button type="button" className="oj-btn oj-btn-go" onClick={() => go('library')}>{T('go_learn')}</button>}
         </div>
         {AREAS.map(a => { const got = a.lessons.filter(x => hasSticker(l[x.id])).length; const full = got === a.lessons.length;

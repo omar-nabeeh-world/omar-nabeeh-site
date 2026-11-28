@@ -5,9 +5,9 @@ import { load, save } from './store';
 import { LANG, MECH_T, T } from './i18n';
 const rot = (x: Lesson, i: number): Lesson => { const k = i % 3; return { ...x, opts: x.opts.map((_, j) => x.opts[(j - k + 3) % 3]), a: (x.a + k) % 3 }; };
 const localize = (area: Area): Area => { if (area.id !== 'mech') return area; const tr = LANG !== 'ar' ? MECH_T[LANG] : null; return { ...area, title: LANG === 'ar' ? area.title : T('a_mech'), intro: LANG === 'ar' ? area.intro : T('a_mech_intro'), review: LANG === 'ar' ? undefined : T('review'), lessons: (tr ? area.lessons.slice(0, tr.length) : area.lessons).map((x, i) => rot(tr ? { ...x, title: tr[i][0], sub: tr[i][1], cards: tr[i][2], q: tr[i][3], opts: tr[i][4], why: tr[i][5] } : x, i)) }; };
-const AT: Record<string, string> = { safety: 'a_saf', values: 'a_val', nature: 'a_nat', mech: 'a_mech', sport: 'a_sport', shop: 'a_shop' };
+const AT: Record<string, string> = { safety: 'a_saf', values: 'a_val', nature: 'a_nat', mech: 'a_mech', sport: 'a_sport', shop: 'a_shop', feel: 'a_feel', body: 'a_body' };
 
-export function LibraryPage({ onHome, go }: { onHome: () => void; go: (p: 'safety' | 'values' | 'nature' | 'mech' | 'sport' | 'shop') => void }) {
+export function LibraryPage({ onHome, go }: { onHome: () => void; go: (p: Area['id']) => void }) {
     const l = load().learn || {};
     return <section className="pz-page">
         <button type="button" className="oj-back" onClick={onHome}>{T('back_home')}</button>

@@ -305,3 +305,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
 .pz-page .oj-actions, .st-page .oj-actions { padding: 0 16px; }
 .oj-game .oj-hero { border-radius: var(--r-lg); margin: 16px 8px 0; }
 .topnav a, .lang-menu summary, .lang-list a, .sf-col a, .brand { box-sizing: border-box; }
+
+.w-feel { background: linear-gradient(160deg, #f6a7c1, #d6457a); } .w-body { background: linear-gradient(160deg, #ff9f68, #e0582b); }
+@media (min-width: 640px) { .hm-worlds { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 960px) { .hm-worlds { grid-template-columns: repeat(4, 1fr); } }

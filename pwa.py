@@ -19,8 +19,14 @@ m = re.search(r'src="(/main\.js\?v=[0-9a-f]+)"', home)
 assert m, 'main.js not found in site/index.html'
 js = m.group(1)
 
-assets = [js, '/icons/icon-192.png', '/icons/icon-512.png', '/icons/maskable-512.png', '/icons/apple-touch-icon.png', '/manifest.webmanifest', '/404.html']
-version = hashlib.md5(json.dumps(pages + assets).encode() + open('site/main.js', 'rb').read()).hexdigest()[:10]
+fonts = ['/fonts/' + f for f in sorted(os.listdir('public/fonts')) if f.endswith('.woff2')] if os.path.isdir('public/fonts') else []
+assets = fonts + [js, '/icons/icon-192.png', '/icons/icon-512.png', '/icons/maskable-512.png', '/icons/apple-touch-icon.png', '/manifest.webmanifest', '/404.html']
+h = hashlib.md5(json.dumps(pages + assets).encode())
+for r, _, fs in sorted(os.walk('site')):
+    for f in sorted(fs):
+        if f not in ('sw.js',) and not f.endswith('.zip'):
+            h.update(open(os.path.join(r, f), 'rb').read())
+version = h.hexdigest()[:10]
 
 manifest = {
     'name': 'عالم عمر ونبيه', 'short_name': 'عمر ونبيه',

@@ -1,6 +1,6 @@
 set -e
 cd "$(dirname "$0")"
-npx esbuild src/main.tsx --bundle --minify --loader:.jpg=dataurl --define:process.env.NODE_ENV=\"production\" --outdir=dist 2>&1 | grep -E "error|ERROR|Done" 
+npx esbuild src/main.tsx --bundle --minify --loader:.jpg=dataurl --define:process.env.NODE_ENV=\"production\" --external:/fonts/* --external:/icons/* --outdir=dist 2>&1 | grep -E "error|ERROR|Done" 
 python3 - <<'PY'
 js=open('dist/main.js',encoding='utf8').read().replace('</script','<\\/script')
 css=open('dist/main.css',encoding='utf8').read()

@@ -531,7 +531,6 @@ html[data-mode="teen"] .wm-waves { opacity: .3; }
 .al-daily:not(.got) .al-daily-sk img { animation: al-shake 2.2s ease-in-out infinite; }
 @keyframes al-shake { 0%, 70%, 100% { transform: rotate(0); } 75% { transform: rotate(-12deg); } 80% { transform: rotate(12deg); } 85% { transform: rotate(-8deg); } 90% { transform: rotate(6deg); } }
 .al-daily-t { flex: 1; min-width: 170px; } .al-daily-t b { font-size: 18px; } .al-daily-t p { margin: 2px 0 0; color: var(--muted); }
-.al-streak { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px; padding: 2px 12px; border-radius: 999px; background: #fff0e0; color: #b4520a; font-weight: 800; font-size: 14px; }
 .al-sec { margin: 0 8px 16px; padding: 14px 14px 16px; border-radius: 22px; background: var(--card); box-shadow: var(--shadow);
   background-image: radial-gradient(var(--line) 1.2px, transparent 1.2px); background-size: 18px 18px; }
 .al-sec.full { box-shadow: 0 0 0 3px #ffd34d, var(--shadow); }
@@ -554,7 +553,6 @@ html[data-mode="teen"] .wm-waves { opacity: .3; }
 @media (prefers-reduced-motion: reduce) { .sk.gold::after, .al-cover-ico img, .al-daily-sk img { animation: none; } .sk.peel { animation: none; } }
 html[data-mode="teen"] .sk.on:not(.gold) { background: #e9f2f4; box-shadow: 0 0 0 4px #e9f2f4, 0 6px 14px rgba(0,0,0,.4); }
 html[data-mode="teen"] .sk:not(.on) .emo img { filter: brightness(0) invert(1); opacity: .12; }
-html[data-mode="teen"] .al-streak { background: #3a2410; color: #ffb36b; }
 html[data-mode="teen"] .al-done { background: #4a3a0a; color: #ffe08a; }
 
 @media (max-width: 520px) { .lang-name { display: none; } .lang-menu summary { padding-inline: 12px; } }

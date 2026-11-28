@@ -1,3 +1,4 @@
+import { Emo } from './Emo';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Confetti, Nabeeh, Stars, tone } from './Game';
 import { load, save } from './store';
@@ -19,8 +20,8 @@ export function PuzzlesPage({ sound, onHome }: { sound: boolean; onHome: () => v
         <button type="button" className="oj-back" onClick={mode === 'menu' ? onHome : () => setMode('menu')}>{mode === 'menu' ? '← الرئيسية' : '← الألعاب'}</button>
         <h1 className="pg-h">ألعاب نبيه</h1>
         {mode === 'menu' && <div className="st-list">
-            <button type="button" className="st-card" onClick={() => setMode('quiz')}><span className="st-ico">🧩</span><span className="st-t">ألغاز العقل</span><span className="st-s">٦ ألغاز نمط ومنطق</span>{best.puzzles > 0 ? <Stars n={best.puzzles} /> : <span className="st-new">ابدأ</span>}</button>
-            <button type="button" className="st-card" onClick={() => setMode('memory')}><span className="st-ico">🃏</span><span className="st-t">ذاكرة الروبوت</span><span className="st-s">اقلب الكروت وطابق الأزواج</span>{best.memory > 0 ? <Stars n={best.memory} /> : <span className="st-new">ابدأ</span>}</button>
+            <button type="button" className="st-card" onClick={() => setMode('quiz')}><Emo e="🧩" className="st-ico" /><span className="st-t">ألغاز العقل</span><span className="st-s">٦ ألغاز نمط ومنطق</span>{best.puzzles > 0 ? <Stars n={best.puzzles} /> : <span className="st-new">ابدأ</span>}</button>
+            <button type="button" className="st-card" onClick={() => setMode('memory')}><Emo e="🃏" className="st-ico" /><span className="st-t">ذاكرة الروبوت</span><span className="st-s">اقلب الكروت وطابق الأزواج</span>{best.memory > 0 ? <Stars n={best.memory} /> : <span className="st-new">ابدأ</span>}</button>
         </div>}
         {mode === 'quiz' && <Quiz sound={sound} onDone={s => setBest(save({ puzzles: Math.max(load().puzzles, s) }))} />}
         {mode === 'memory' && <Memory sound={sound} onDone={s => setBest(save({ memory: Math.max(load().memory, s) }))} />}

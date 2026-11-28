@@ -1,4 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { Emo, canSpeak, hush, speak } from './Emo';
+import { smooth } from './Map';
 import { Confetti, Nabeeh, Stars, tone } from './Game';
 import { AREAS, Area, Lesson } from './content';
 import { load, save } from './store';
@@ -14,47 +16,95 @@ export function LibraryPage({ onHome, go }: { onHome: () => void; go: (p: Area['
         <h1 className="pg-h">{T('lib_h')}</h1>
         <p className="pg-sub">{T('lib_sub')}</p>
         <div className="st-list">{AREAS.map(a => { const done = a.lessons.filter(x => l[x.id] !== undefined).length;
-            return <button key={a.id} type="button" className="st-card" onClick={() => go(a.id)}><span className="st-ico">{a.ico}</span><span className="st-t">{LANG === 'ar' ? a.title : T(AT[a.id])}</span><span className="st-s">{localize(a).lessons.length} {T('lessons')}{LANG !== 'ar' && a.id !== 'mech' ? ' (AR)' : ''}</span><span className="st-new" style={{ background: '#1c6f7a' }}>{done}/{a.lessons.length}</span></button>; })}</div>
+            return <button key={a.id} type="button" className="st-card" onClick={() => go(a.id)}><Emo e={a.ico} className="st-ico" /><span className="st-t">{LANG === 'ar' ? a.title : T(AT[a.id])}</span><span className="st-s">{localize(a).lessons.length} {T('lessons')}{LANG !== 'ar' && a.id !== 'mech' ? ' (AR)' : ''}</span><span className="st-new" style={{ background: '#1c6f7a' }}>{done}/{a.lessons.length}</span></button>; })}</div>
     </section>;
 }
 
 export function AreaPage({ id, sound, onBack }: { id: Area['id']; sound: boolean; onBack: () => void }) {
     const area = localize(AREAS.find(a => a.id === id)!);
-    const [cur, setCur] = useState<Lesson | null>(null);
+    const [cur, setCur] = useState<number | null>(null);
     const [l, setL] = useState(() => load().learn || {});
-    const done = (k: string, s: number) => setL(save({ learn: { ...(load().learn || {}), [k]: Math.max((load().learn || {})[k] || 0, s) } }).learn);
+    const done = (k: string, s: number) => setL(save({ learn: { ...(load().learn || {}), [k]: Math.max((load().learn || {})[k] || 0, s) } }).learn || {});
+    const n = area.lessons.length;
+    const doneN = area.lessons.filter(x => l[x.id] !== undefined).length;
+    const next = Math.max(0, area.lessons.findIndex(x => l[x.id] === undefined));
+    const W = 340, GAP = 118, TOP = 70;
+    const pts = area.lessons.map((_, i) => [Math.round(W / 2 + Math.sin(i * 1.15) * 84), TOP + i * GAP] as [number, number]);
+    const H = TOP * 2 + (n - 1) * GAP;
+    useEffect(() => { if (cur === null) return; window.scrollTo({ top: 0, behavior: 'smooth' }); }, [cur]);
+    if (cur !== null) {
+        const lesson = area.lessons[cur];
+        return <section className="pz-page lv-page">
+            <LessonView key={lesson.id} lesson={lesson} idx={cur} total={n} sound={sound} onDone={s => done(lesson.id, s)} onBack={() => setCur(null)} onNext={cur + 1 < n ? () => setCur(cur + 1) : null} />
+        </section>;
+    }
     return <section className="pz-page">
-        <button type="button" className="oj-back" onClick={cur ? () => setCur(null) : onBack}>{cur ? '← ' + area.title : T('back_lib')}</button>
-        <h1 className="pg-h">{area.title} {area.ico}</h1>
-        {!cur && <>
-            <p className="pg-sub">{area.intro}</p>
-            {area.review && <p className="pg-sub" style={{ fontWeight: 700 }}>{area.review}</p>}
-            <div className="st-list">{area.lessons.map(x => <button key={x.id} type="button" className="st-card" onClick={() => setCur(x)}>
-                <span className="st-ico">{x.ico}</span><span className="st-t">{x.title}</span><span className="st-s">{x.sub}</span>{l[x.id] !== undefined ? <Stars n={l[x.id]} /> : <span className="st-new">{T('new')}</span>}</button>)}</div></>}
-        {cur && <LessonView key={cur.id} lesson={cur} sound={sound} onDone={s => done(cur.id, s)} onBack={() => setCur(null)} />}
+        <button type="button" className="oj-back" onClick={onBack}>{T('back_lib')}</button>
+        <header className="ap-head">
+            <Emo e={area.ico} className="ap-ico" />
+            <div className="ap-txt">
+                <h1 className="pg-h">{area.title}</h1>
+                <p className="pg-sub">{area.intro}</p>
+                <div className="ap-prog" role="progressbar" aria-valuemin={0} aria-valuemax={n} aria-valuenow={doneN} aria-label={T('progress')}><i style={{ width: `${(doneN / n) * 100}%` }} /><span>{doneN} / {n}</span></div>
+            </div>
+        </header>
+        {area.review && <p className="ap-note">{area.review}</p>}
+        <div className="lp" style={{ width: W, height: H }}>
+            <svg className="lp-road" viewBox={`0 0 ${W} ${H}`} width={W} height={H} aria-hidden="true" focusable="false">
+                <path d={smooth(pts)} fill="none" stroke="var(--path-edge)" strokeWidth="26" strokeLinecap="round" />
+                <path d={smooth(pts)} fill="none" stroke="var(--path)" strokeWidth="18" strokeLinecap="round" />
+                <path d={smooth(pts)} fill="none" stroke="var(--path-dash)" strokeWidth="4" strokeDasharray="2 14" strokeLinecap="round" />
+            </svg>
+            {area.lessons.map((x, i) => { const st = l[x.id]; const right = pts[i][0] < W / 2;
+                return <button key={x.id} type="button" className={`lp-node${st !== undefined ? ' done' : ''}${i === next ? ' next' : ''} ${right ? 'lbl-r' : 'lbl-l'}`} style={{ left: pts[i][0], top: pts[i][1] }} onClick={() => { tone('tap', sound); setCur(i); }} aria-label={`${i + 1}. ${x.title}`}>
+                    <span className="lp-pad"><Emo e={x.ico} /><span className="lp-num">{i + 1}</span></span>
+                    <span className="lp-lbl"><b>{x.title}</b>{st !== undefined ? <Stars n={st} /> : i === next ? <em>{T('new')}</em> : <small>{x.sub}</small>}</span>
+                </button>; })}
+            {doneN < n && <div className="lp-nb" style={{ left: pts[next][0] + (pts[next][0] < W / 2 ? -58 : 58), top: pts[next][1] - 18 }} aria-hidden="true"><Nabeeh mood="happy" small /></div>}
+            <div className="lp-goal" style={{ left: W / 2, top: H - 10 }} aria-hidden="true"><Emo e={doneN === n ? '🏆' : '🎁'} /></div>
+        </div>
     </section>;
 }
 
-function LessonView({ lesson, sound, onDone, onBack }: { lesson: Lesson; sound: boolean; onDone: (s: number) => void; onBack: () => void }) {
-    const [step, setStep] = useState(0); const [pick, setPick] = useState<number | null>(null);
-    const n = lesson.cards.length; const inQuiz = step >= n;
-    const choose = (i: number) => { if (pick !== null) return; setPick(i); const ok = i === lesson.a; tone(ok ? 'ok' : 'oops', sound); onDone(ok ? 3 : 1); };
-    const ok = pick === lesson.a;
-    return <div>
-        <h3 className="pg-h sm">{lesson.ico} {lesson.title}</h3>
-        {!inQuiz && <div>
-            <div className="pz-prog">{step + 1} {T('of')} {n}</div>
-            <div className="st-row"><div className="st-nb"><Nabeeh mood="think" /></div><div className="st-bubble" key={step}>{lesson.cards[step]}</div></div>
-            <div className="oj-actions"><button type="button" className="oj-btn oj-btn-go" onClick={() => { tone('tap', sound); setStep(step + 1); }}>{step + 1 < n ? T('next') : T('last')}</button></div>
+function LessonView({ lesson, idx, total, sound, onDone, onBack, onNext }: { lesson: Lesson; idx: number; total: number; sound: boolean; onDone: (s: number) => void; onBack: () => void; onNext: (() => void) | null }) {
+    const [step, setStep] = useState(0); const [pick, setPick] = useState<number | null>(null); const [tries, setTries] = useState(0);
+    const fbRef = useRef<HTMLDivElement>(null);
+    useEffect(() => { if (pick !== null) setTimeout(() => fbRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 120); }, [pick]);
+    const n = lesson.cards.length; const inQuiz = step >= n; const ok = pick === lesson.a;
+    useEffect(() => () => hush(), []);
+    useEffect(() => { hush(); }, [step, pick]);
+    const choose = (i: number) => { if (pick !== null) return; setPick(i); const good = i === lesson.a; tone(good ? 'ok' : 'oops', sound); onDone(good ? (tries === 0 ? 3 : 2) : 1); };
+    const text = inQuiz ? lesson.q : lesson.cards[step];
+    const mood = !inQuiz ? (step === 0 ? 'happy' : 'think') : pick === null ? 'think' : ok ? 'happy' : 'oops';
+    return <div className="lv">
+        <div className="lv-top">
+            <button type="button" className="lv-x" onClick={onBack} aria-label={T('close')}>✕</button>
+            <div className="lv-bar" aria-label={`${Math.min(step, n) + 1} ${T('of')} ${n + 1}`}>{Array.from({ length: n + 1 }, (_, i) => <i key={i} className={i < step || (i === step && pick !== null) ? 'full' : i === step ? 'now' : ''} />)}</div>
+            <span className="lv-count">{idx + 1}/{total}</span>
+        </div>
+        <div className={`lv-card${inQuiz ? ' is-quiz' : ''}`} key={step}>
+            <div className="lv-head"><Emo e={lesson.ico} className="lv-ico" /><div><p className="lv-kicker">{inQuiz ? T('quiz') : `${step + 1} ${T('of')} ${n}`}</p><h2 className="lv-title">{lesson.title}</h2></div></div>
+            <div className="lv-body">
+                <div className="lv-nb"><Nabeeh mood={mood} /></div>
+                <p className="lv-text">{text}</p>
+            </div>
+            {canSpeak && <button type="button" className="lv-say" onClick={() => speak(text + (inQuiz ? '. ' + lesson.opts.join('. ') : ''), LANG)}><Emo e="🔊" /> {T('listen')}</button>}
+            {inQuiz && <div className="lv-opts">{lesson.opts.map((o, i) => <button key={i} type="button" disabled={pick !== null}
+                className={`lv-opt${pick !== null ? (i === lesson.a ? ' good' : i === pick ? ' bad' : ' dim') : ''}`} onClick={() => choose(i)}><span className="lv-letter">{['أ', 'ب', 'ج'][i]}</span>{o}</button>)}</div>}
+        </div>
+        {!inQuiz && <div className="lv-actions">
+            {step > 0 && <button type="button" className="oj-btn lv-prev" onClick={() => setStep(step - 1)}>{T('prev')}</button>}
+            <button type="button" className="oj-btn oj-btn-go lv-go" onClick={() => { tone('tap', sound); setStep(step + 1); }}>{step + 1 < n ? T('next') : T('last')}</button>
         </div>}
-        {inQuiz && <div>
-            <div className="st-row"><div className="st-nb"><Nabeeh mood={pick === null ? 'think' : ok ? 'happy' : 'oops'} /></div><div className="st-bubble">{lesson.q}</div></div>
-            <div className="st-choices">{lesson.opts.map((o, i) => <button key={i} type="button" disabled={pick !== null}
-                className={`st-choice${pick !== null ? (i === lesson.a ? ' good' : i === pick ? ' bad' : '') : ''}`} onClick={() => choose(i)}>{o}</button>)}</div>
-            {pick !== null && <div className="pz-why"><b>{ok ? T('yes') : T('no')}</b>{lesson.why}
-                {ok && <Confetti />}
-                <div className="oj-actions"><button type="button" className="oj-btn oj-btn-go" onClick={onBack}>{T('ok')}</button></div></div>}
+        {pick !== null && <div ref={fbRef} className={`lv-fb ${ok ? 'ok' : 'no'}`} role="status">
+            {ok && <Confetti />}
+            <div className="lv-fb-h"><Emo e={ok ? '🎉' : '💡'} className="lv-fb-ico" /><b>{ok ? T('yes') : T('no')}</b>{ok && <Stars n={tries === 0 ? 3 : 2} big />}</div>
+            <p>{lesson.why}</p>
+            <div className="lv-actions">
+                {!ok && <button type="button" className="oj-btn" onClick={() => { setPick(null); setTries(tries + 1); }}>{T('try_again')}</button>}
+                {onNext ? <button type="button" className="oj-btn oj-btn-go lv-go" onClick={onNext}>{T('next_lesson')}</button> : <button type="button" className="oj-btn oj-btn-go lv-go" onClick={onBack}>{T('ok')}</button>}
+            </div>
         </div>}
-        {(lesson.src || lesson.note) && <p className="pg-sub" style={{ fontSize: 13, marginTop: 14 }}>{lesson.src ? <>{T('src')}<a href={lesson.src.u} target="_blank" rel="noopener noreferrer">{lesson.src.t}</a></> : lesson.note}</p>}
+        {(lesson.src || lesson.note) && <p className="lv-src">{lesson.src ? <>{T('src')}<a href={lesson.src.u} target="_blank" rel="noopener noreferrer">{lesson.src.t}</a></> : lesson.note}</p>}
     </div>;
 }

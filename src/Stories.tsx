@@ -1,3 +1,4 @@
+import { Emo } from './Emo';
 import React, { useState } from 'react';
 import { Confetti, Nabeeh, Stars, tone } from './Game';
 import { load, save } from './store';
@@ -66,7 +67,7 @@ export function StoriesPage({ sound, onHome }: { sound: boolean; onHome: () => v
         <p className="pg-sub">اختار بنفسك وشوف إيه اللي هيحصل. مفيش إجابة واحدة، بس فيه اختيار أذكى.</p>
         <div className="st-list">
             {STORIES.map(s => <button key={s.id} type="button" className="st-card" onClick={() => { tone('tap', sound); setOpen(s.id); }}>
-                <span className="st-ico">{s.icon}</span>
+                <Emo e={s.icon} className="st-ico" />
                 <span className="st-t">{s.title}</span>
                 <span className="st-s">مهارة: {s.skill}</span>
                 {done[s.id] !== undefined ? <Stars n={done[s.id]} /> : <span className="st-new">ابدأ</span>}

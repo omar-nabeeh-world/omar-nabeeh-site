@@ -1,3 +1,4 @@
+import { Emo } from './Emo';
 import React, { useEffect, useState } from 'react';
 import { Confetti, Nabeeh, Stars, tone } from './Game';
 import { load, save } from './store';
@@ -15,9 +16,9 @@ export function MakersPage({ sound, onHome }: { sound: boolean; onHome: () => vo
         {mode === 'menu' && <>
             <p className="pg-sub">الميكاترونيكس يعني ميكانيكا + كهربا + كود. هنا بتجرب الأفكار قبل ما تشتري أي حاجة.</p>
             <div className="st-list">
-                <button type="button" className="st-card" onClick={() => setMode('circuit')}><span className="st-ico">💡</span><span className="st-t">كمّل الدايرة</span><span className="st-s">إيه القطعة الناقصة؟</span>{star('circuit')}</button>
-                <button type="button" className="st-card" onClick={() => setMode('robot')}><span className="st-ico">🤖</span><span className="st-t">برمج نبيه للنجمة</span><span className="st-s">رتب الأوامر ووصّله</span>{star('robot')}</button>
-                <button type="button" className="st-card" onClick={() => setMode('home')}><span className="st-ico">🏠</span><span className="st-t">مشاريع من البيت</span><span className="st-s">من غير شراء أي حاجة</span></button>
+                <button type="button" className="st-card" onClick={() => setMode('circuit')}><Emo e="💡" className="st-ico" /><span className="st-t">كمّل الدايرة</span><span className="st-s">إيه القطعة الناقصة؟</span>{star('circuit')}</button>
+                <button type="button" className="st-card" onClick={() => setMode('robot')}><Emo e="🤖" className="st-ico" /><span className="st-t">برمج نبيه للنجمة</span><span className="st-s">رتب الأوامر ووصّله</span>{star('robot')}</button>
+                <button type="button" className="st-card" onClick={() => setMode('home')}><Emo e="🏠" className="st-ico" /><span className="st-t">مشاريع من البيت</span><span className="st-s">من غير شراء أي حاجة</span></button>
             </div></>}
         {mode === 'circuit' && <Circuit sound={sound} onDone={s => done('circuit', s)} />}
         {mode === 'robot' && <Robot sound={sound} onDone={s => done('robot', s)} />}

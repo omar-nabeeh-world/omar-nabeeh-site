@@ -6,6 +6,8 @@ import { MakersPage } from './Makers';
 import { Parents } from './Parents';
 import { AreaPage, LibraryPage } from './Learn';
 import { AREAS } from './content';
+import { Emo } from './Emo';
+import { WorldMap } from './Map';
 import type { Area } from './content';
 import { gameStars, load, resetAll } from './store';
 import omarImg from './photos/omar.jpg';
@@ -43,7 +45,7 @@ function Badges() {
         { ico: '🃏', name: T('b5'), on: s.memory >= 3 },
         { ico: '🔧', name: T('b6'), on: (s.maker.circuit ?? 0) > 0 && (s.maker.robot ?? 0) > 0 },
     ];
-    return <div className="bd-row">{items.map(b => <div key={b.name} className={`bd${b.on ? ' on' : ''}`}><span>{b.on ? b.ico : '🔒'}</span><em>{b.name}</em></div>)}</div>;
+    return <div className="bd-row">{items.map(b => <div key={b.name} className={`bd${b.on ? ' on' : ''}`}><Emo e={b.on ? b.ico : '🔒'} /><em>{b.name}</em></div>)}</div>;
 }
 
 function Home({ go, sound }: { go: (p: Page) => void; sound: boolean }) {
@@ -61,18 +63,8 @@ function Home({ go, sound }: { go: (p: Page) => void; sound: boolean }) {
         { p: 'parents', ico: '👨‍👩‍👧', t: T('w_par'), d: T('w_par_d'), cls: 'w-par' },
     ];
     return <>
-        <header className="hm-hero">
-            <div className="hm-text">
-                <div className="oj-kicker">{T('kicker')}</div>
-                <h1 className="oj-h1">{T('h1')}</h1>
-                <div className="hm-bubble">{greet}</div>
-                <div className="hm-cta"><button type="button" className="oj-btn oj-btn-go" onClick={() => { tone('tap', sound); go('game'); }}>{T('w_game')}</button><button type="button" className="oj-btn" onClick={() => { tone('tap', sound); go('library'); }}>{T('n_lib')}</button></div>
-            </div>
-            <div className="hm-chars"><img src={omarImg} alt="عمر" className="hm-omar" /><div className="hm-nb"><Nabeeh mood="happy" /></div></div>
-        </header>
-        <section className="hm-worlds">{worlds.map(w => <button key={w.p} type="button" className={`wc ${w.cls}`} onClick={() => { tone('tap', sound); go(w.p); }}>
-            <span className="wc-i">{w.ico}</span><span className="wc-t">{w.t}</span><span className="wc-d">{w.d}</span></button>)}</section>
-        <section className="hm-areas"><h2 className="pg-h sm">{T('lib_areas')}</h2><div className="ar-chips">{AREAS.map(a => <button key={a.id} type="button" className="ar-chip" onClick={() => { tone('tap', sound); go(a.id as Page); }}><span aria-hidden="true">{a.ico}</span>{T(AREA_T[a.id])}</button>)}<button type="button" className="ar-chip" onClick={() => go('videos')}><span aria-hidden="true">🎬</span>{T('w_vid')}</button></div></section>
+        <WorldMap places={worlds} go={p => go(p as Page)} sound={sound} title={T('h1')} greet={greet} omar={omarImg} />
+        <section className="hm-areas"><h2 className="pg-h sm">{T('lib_areas')}</h2><div className="ar-chips">{AREAS.map(a => <button key={a.id} type="button" className="ar-chip" onClick={() => { tone('tap', sound); go(a.id as Page); }}><Emo e={a.ico} />{T(AREA_T[a.id])}</button>)}<button type="button" className="ar-chip" onClick={() => go('videos')}><Emo e="📺" />{T('w_vid')}</button></div></section>
         <section className="hm-progress"><div className="hm-stars"><span>{T('stars')}</span><b>{total}</b><Stars n={Math.min(3, Math.ceil(total / 6))} /></div><h2 className="pg-h sm">{T('badges')}</h2><Badges /></section>
         <section className="hm-about"><img src={channelImg} alt="عمر ونبيه على القناة" /><p>{T('about')}</p></section>
     </>;
@@ -112,6 +104,8 @@ export function App() {
     useEffect(() => { document.title = LANG === 'ar' ? TITLES[page] : T('kicker') + ' | ' + (page === 'home' ? T('h1') : page === 'library' ? T('n_lib') : T('a_mech')); }, [page]);
     const go = (p: Page) => { if (LANG !== 'ar' && !TR.includes(p) && !AR_ONLY.includes(p)) { location.assign(pathOf(p)); return; } if (LANG !== 'ar' && AR_ONLY.includes(p)) { location.assign('/' + p + '/'); return; } history.pushState(null, '', pathOf(p)); setPage(p); window.scrollTo(0, 0); };
     const home = () => go('home');
+    const [teen, setTeen] = useState(() => { try { return localStorage.getItem('omar-mode') === 'teen'; } catch { return false; } });
+    useEffect(() => { document.documentElement.dataset.mode = teen ? 'teen' : 'kid'; try { localStorage.setItem('omar-mode', teen ? 'teen' : 'kid'); } catch { /* */ } }, [teen]);
     const isOn = (p: Page) => page === p || (p === 'library' && LIB.includes(page));
     return <div className="site" dir={LANG === 'ar' ? 'rtl' : 'ltr'} lang={LANG}>
         <header className="topbar">
@@ -120,6 +114,7 @@ export function App() {
             <div className="tb-actions">
                 <details className="lang-menu"><summary><span aria-hidden="true">🌐</span> {LANGS.find(l => l.id === LANG)!.name}</summary>
                     <div className="lang-list">{LANGS.map(l => <a key={l.id} lang={l.id} hrefLang={l.id} className={l.id === LANG ? 'on' : ''} href={(l.id === 'ar' ? '' : '/' + l.id) + (TR.includes(page) ? (page === 'home' ? '/' : '/' + page + '/') : '/')}>{l.name}</a>)}</div></details>
+                <button type="button" className="tb-mode" onClick={() => setTeen(!teen)} aria-pressed={teen}><Emo e={teen ? '🧒' : '🧑'} /><span>{teen ? T('mode_kid') : T('mode_teen')}</span></button>
                 <button type="button" className="tb-snd" onClick={() => setSound(!sound)} aria-pressed={sound} aria-label={FOOT_H[LANG][1]}>{sound ? '🔊' : '🔇'}</button>
             </div>
         </header>
@@ -139,6 +134,6 @@ export function App() {
             <div className="sf-col"><p className="sf-h">{T('n_lib')}</p>{([['safety', T('a_saf')], ['values', T('a_val')], ['nature', T('a_nat')], ['mech', T('a_mech')], ['sport', T('a_sport')], ['shop', T('a_shop')], ['feel', T('a_feel')], ['body', T('a_body')], ['friends', T('a_friends')], ['safe', T('a_safe')], ['create', T('a_create')], ['videos', T('w_vid')]] as [Page, string][]).map(([p, t]) => <a key={p} href={pathOf(p)} onClick={e => { e.preventDefault(); go(p); }}>{t}</a>)}</div>
             <div className="sf-col"><p className="sf-h">{FOOT_H[LANG][0]}</p>{FOOT[LANG].map((t, i) => <a key={t} href={['/about/', '/privacy/', '/report/'][i]} hrefLang="ar">{t}</a>)}<a href={pathOf('parents')} onClick={e => { e.preventDefault(); go('parents'); }}>{T('w_par')}</a></div>
         </footer>
-        <nav className="site-nav" aria-label="القائمة">{NAV.map(n => <a key={n.p} href={pathOf(n.p)} className={page === n.p || (n.p === 'library' && LIB.includes(page)) ? 'on' : ''} onClick={e => { e.preventDefault(); go(n.p); }}><span>{n.ico}</span>{n.t}</a>)}</nav>
+        <nav className="site-nav" aria-label="القائمة">{NAV.map(n => <a key={n.p} href={pathOf(n.p)} className={page === n.p || (n.p === 'library' && LIB.includes(page)) ? 'on' : ''} onClick={e => { e.preventDefault(); go(n.p); }}><Emo e={n.ico} />{n.t}</a>)}</nav>
     </div>;
 }

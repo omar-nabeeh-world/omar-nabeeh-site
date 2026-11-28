@@ -1,10 +1,15 @@
 import os,re,json,subprocess,time,zipfile,html,shutil,sys
 B='https://omar-nabeeh.pages.dev'
-os.chdir(os.path.dirname(os.path.abspath(__file__)))
+os.chdir('/downloads/omar-static')
 subprocess.run('npx esbuild src/content.ts --bundle --format=cjs --outfile=/tmp/content.cjs >/dev/null 2>&1 && node -e "console.log(JSON.stringify(require(\'/tmp/content.cjs\').AREAS))" > /tmp/areas.json',shell=True,check=True)
 AREAS=json.load(open('/tmp/areas.json'))
 E_=html.escape
 CH='https://www.youtube.com/channel/UCYwkaDBmpEuqnHOly_V2oiA'
+CONTACT_EMAIL='omarandnabeeh@gmail.com'
+MAIL='<a href="mailto:%s">%s</a>'%(CONTACT_EMAIL,CONTACT_EMAIL)
+DELETE=('لطلب الاطلاع على بياناتك أو حذفها ابعت لنا على '+MAIL+'.') if CONTACT_EMAIL else 'لسه مفيش بريد مخصص لطلبات الاطلاع أو الحذف. متكتبش بريدك في تعليق عام.'
+CONTACT=('ابعت لنا على '+MAIL+'، أو ') if CONTACT_EMAIL else ''
+if not CONTACT_EMAIL: print('WARNING: CONTACT_EMAIL is empty')
 LINKS=[('/','الرئيسية'),('/game/','مغامرة بايثون'),('/stories/','قصص'),('/puzzles/','ألغاز وألعاب'),('/makers/','الصنّاع'),('/library/','المكتبة'),('/safety/','أمان النت'),('/values/','أخلاق وقيم'),('/nature/','الطبيعة'),('/mech/','ميكاترونيكس'),('/sport/','الرياضة'),('/shop/','إزاي تشتري صح'),('/videos/','فيديوهات'),('/parents/','للأهل'),('/about/','من نحن'),('/privacy/','الخصوصية'),('/report/','تواصل وإبلاغ')]
 NAVH='<nav aria-label="القائمة الرئيسية">'+' | '.join('<a href="%s">%s</a>'%l for l in LINKS)+'</nav>'
 CSS='body{font-family:system-ui,Segoe UI,Tahoma,sans-serif;max-width:760px;margin:0 auto;padding:20px;line-height:1.9;color:#1b2b34;background:#fffdf7;font-size:18px}a{color:#0b5c7a}nav{font-size:15px;line-height:2.2;margin-bottom:20px}h1{font-size:28px}h2{font-size:21px;margin-top:26px}footer{margin-top:34px;font-size:14px;border-top:1px solid #ddd;padding-top:12px}'
@@ -17,7 +22,7 @@ page('/about/','من نحن | عالم عمر ونبيه','مين اللي بي�
 <p>عمر وصاحبه الروبوت نبيه شخصيتين بنعلّم بيهم الأطفال الكود ومهارات الحياة بالعربي المصري. الموقع والقناة على يوتيوب مشروع عائلي مصري صغير، لسه في بدايته.</p>
 <p>قناتنا على يوتيوب: <a href="%s">عمر وصاحبه الروبوت نبيه</a>.</p>
 <h2>وعدنا</h2>
-<ul><li>كل حاجة مجانية، ومن غير حسابات.</li><li>مفيش إعلانات ولا بيع ولا عمولات.</li><li>مش بنجمع بيانات شخصية عن الأطفال. اقرا <a href="/privacy/">صفحة الخصوصية</a>.</li></ul>
+<ul><li>كل حاجة مجانية، ومن غير حسابات.</li><li>مفيش إعلانات ولا بيع ولا عمولات.</li><li>مش بنطلب من الأطفال بيانات شخصية. تسجيل ولي الأمر اختياري. اقرا <a href="/privacy/">صفحة الخصوصية</a>.</li></ul>
 <h2>إزاي بنشتغل</h2>
 <ul><li>كل معلومة في الدروس معاها رابط مصدرها (جهة رسمية أو مرجع موثوق). لو معلومة ملهاش مصدر، بنكتب ده بوضوح أو منكتبهاش.</li>
 <li>دروس الأخلاق والقيم قصص من عندنا، ومكتوب عليها إنها نص أولي لسه محتاج مراجعة مختص تربوي.</li>
@@ -27,7 +32,9 @@ page('/about/','من نحن | عالم عمر ونبيه','مين اللي بي�
 page('/privacy/','الخصوصية | عالم عمر ونبيه','إيه اللي الموقع بيحفظه وإيه اللي مش بيجمعه. بدون حسابات وبدون بيانات شخصية للأطفال.','''
 <p>آخر تحديث: ٢٨ نوفمبر ٢٠٢٦.</p>
 <h2>اللي مش بنعمله</h2>
-<ul><li>مفيش تسجيل ولا حسابات.</li><li>مفيش استمارات بتطلب اسم أو بريد أو رقم أو صورة.</li><li>مفيش إعلانات، ومش بنبيع ولا بنشارك أي بيانات.</li></ul>
+<ul><li>مفيش حسابات.</li><li>مش بنطلب من الطفل اسم أو بريد أو رقم أو صورة.</li><li>مفيش إعلانات، ومش بنبيع البيانات.</li></ul>
+<h2>تسجيل ولي الأمر (اختياري)</h2>
+<p>ولي الأمر ممكن يسجل من ركن الأهل عشان يوصله الجديد. النموذج من Google وبيطلب إيميل ولي الأمر وفئة عمر الطفل، من غير اسم أو صورة. Google بتعالج البيانات دي حسب سياستها، وإحنا بنستخدمها للتحديثات بس. '''+DELETE+'''</p>
 <h2>اللي بيتحفظ على جهازك</h2>
 <p>نجوم الطفل وتقدمه في الألعاب والدروس بيتحفظوا داخل المتصفح على نفس الجهاز بس، ومش بيتبعتوا لأي مكان. تقدر تمسحهم في أي وقت من <a href="/parents/">ركن الأهل</a> أو بمسح بيانات الموقع من إعدادات المتصفح.</p>
 <h2>إحصائيات الزيارات</h2>
@@ -40,9 +47,9 @@ page('/privacy/','الخصوصية | عالم عمر ونبيه','إيه الل�
 page('/report/','تواصل وإبلاغ | عالم عمر ونبيه','لو لقيت معلومة غلط أو حاجة مش مناسبة للأطفال، أو عندك اقتراح، إزاي توصل لنا.','''
 <p>لو لقيت معلومة غلط، أو حاجة في الموقع مش مناسبة للأطفال، أو عندك اقتراح لدرس، قولنا.</p>
 <h2>دلوقتي</h2>
-<p>اكتب تعليق على أي فيديو في <a href="%s">قناتنا على يوتيوب</a>، وأذكر اسم الصفحة اللي فيها الموضوع.</p>
+<p>'''+CONTACT+'''اكتب تعليق على أي فيديو في <a href="%s">قناتنا على يوتيوب</a>، وأذكر اسم الصفحة اللي فيها الموضوع.</p>
 <p>من فضلك متكتبش أي بيانات شخصية عن طفل (اسم كامل أو عنوان أو مدرسة أو رقم).</p>
-<p>لسه مفيش بريد إلكتروني مخصص للموقع.</p>'''%CH)
+'''%CH+('' if CONTACT_EMAIL else '<p>لسه مفيش بريد إلكتروني مخصص للموقع.</p>'))
 page('/404.html','الصفحة مش موجودة | عالم عمر ونبيه','الصفحة دي مش موجودة. ارجع للرئيسية أو اختار قسم.','<p>الصفحة اللي بتدور عليها مش موجودة، يمكن الرابط اتغير. نبيه بيقولك: ارجع للرئيسية أو اختار قسم من القائمة فوق.</p><p><a href="/">← الرئيسية</a></p>',True)
 # prerender
 srv=subprocess.Popen([sys.executable,'-m','http.server','8123','-d','site'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL); time.sleep(1.5)

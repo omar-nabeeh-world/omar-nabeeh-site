@@ -62,7 +62,7 @@ export function StoriesPage({ sound, onHome }: { sound: boolean; onHome: () => v
     }
     return <section className="st-page">
         <button type="button" className="oj-back" onClick={onHome}>← الرئيسية</button>
-        <h2 className="pg-h">قصص الاختيارات</h2>
+        <h1 className="pg-h">قصص الاختيارات</h1>
         <p className="pg-sub">اختار بنفسك وشوف إيه اللي هيحصل. مفيش إجابة واحدة، بس فيه اختيار أذكى.</p>
         <div className="st-list">
             {STORIES.map(s => <button key={s.id} type="button" className="st-card" onClick={() => { tone('tap', sound); setOpen(s.id); }}>
@@ -88,7 +88,7 @@ function StoryPlayer({ story, sound, onExit, onFinish }: { story: Story; sound: 
     const restart = () => { setCur(story.start); setPath([]); };
     return <section className="st-play">
         <button type="button" className="oj-back" onClick={onExit}>← القصص</button>
-        <h2 className="pg-h">{story.icon} {story.title}</h2>
+        <h1 className="pg-h">{story.icon} {story.title}</h1>
         <div className="st-row">
             <div className="st-nb"><Nabeeh mood={node.end ? (node.end.stars >= 2 ? 'happy' : 'oops') : 'think'} /></div>
             <div className="st-bubble" key={cur} role="status" aria-live="polite">{node.say}</div>

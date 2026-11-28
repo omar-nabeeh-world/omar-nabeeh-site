@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { FORM, Game, Nabeeh, Stars, tone } from './Game';
+import { Game, Nabeeh, Stars, tone } from './Game';
 import { StoriesPage, STORIES } from './Stories';
 import { PuzzlesPage } from './Puzzles';
 import { MakersPage } from './Makers';
@@ -79,7 +79,7 @@ const vid = (u: string) => u.split('/').pop() as string;
 function Videos({ onHome }: { onHome: () => void }) {
     const [open, setOpen] = useState<string | null>(null);
     return <section className="st-page"><button type="button" className="oj-back" onClick={onHome}>← الرئيسية</button>
-        <h2 className="pg-h">حلقات عمر ونبيه</h2><p className="pg-sub">شوف الحلقة، وبعدها جرّب الكود بنفسك في مغامرة بايثون. الفيديو مش بيتحمل من يوتيوب إلا لما تدوس عليه.</p>
+        <h1 className="pg-h">حلقات عمر ونبيه</h1><p className="pg-sub">شوف الحلقة، وبعدها جرّب الكود بنفسك في مغامرة بايثون. الفيديو مش بيتحمل من يوتيوب إلا لما تدوس عليه.</p>
         <div className="st-list">{VIDEOS.map(v => <div key={v.n} className="st-card vd" style={{ display: 'block' }}>
             <span className="st-t">حلقة {v.n}: {v.title}</span> <span className="st-s">{v.when}</span>
             {open === v.url ? <iframe title={v.title} style={{ width: '100%', aspectRatio: '16/9', border: 0, marginTop: 8 }} src={'https://www.youtube-nocookie.com/embed/' + vid(v.url)} allow="encrypted-media; picture-in-picture" allowFullScreen /> :
@@ -92,6 +92,12 @@ const NAV: { p: Page; ico: string; t: string }[] = [
     { p: 'home', ico: '🏠', t: T('n_home') }, { p: 'game', ico: '🏝️', t: T('n_game') }, { p: 'stories', ico: '📖', t: T('n_stories') },
     { p: 'puzzles', ico: '🧩', t: T('n_puz') }, { p: 'makers', ico: '🔧', t: T('n_mk') }, { p: 'library', ico: '📚', t: T('n_lib') }, { p: 'parents', ico: '👨‍👩‍👧', t: T('n_par') },
 ];
+
+// الصفحات التلاتة دي بالعربي بس، عشان كده مكتوب (AR) في باقي اللغات
+const FOOT: Record<string, string[]> = {
+    ar: ['من نحن', 'الخصوصية', 'تواصل وإبلاغ'], en: ['About (AR)', 'Privacy (AR)', 'Contact (AR)'], de: ['Über uns (AR)', 'Datenschutz (AR)', 'Kontakt (AR)'],
+    fr: ['À propos (AR)', 'Confidentialité (AR)', 'Contact (AR)'], it: ['Chi siamo (AR)', 'Privacy (AR)', 'Contatti (AR)'], es: ['Quiénes somos (AR)', 'Privacidad (AR)', 'Contacto (AR)'],
+};
 
 export function App() {
     const [page, setPage] = useState<Page>(getPage());
@@ -113,8 +119,8 @@ export function App() {
             {page === 'library' && <LibraryPage onHome={home} go={go} />}
             {(page === 'safety' || page === 'values' || page === 'nature' || page === 'mech' || page === 'sport' || page === 'shop') && <AreaPage id={page} sound={sound} onBack={() => go('library')} />}
             <footer className="site-foot">🛡️ {T('foot')}
-                <div className="foot-links">{([['safety', '🛡️ أمان النت'], ['values', '🌟 أخلاق وقيم'], ['nature', '🌍 الطبيعة'], ['mech', '⚙️ ميكاترونيكس'], ['sport', '⚽ الرياضة'], ['shop', '🛒 إزاي تشتري صح'], ['videos', '🎬 فيديوهات']] as [Page, string][]).map(([p, t]) => <a key={p} href={pathOf(p)} onClick={e => { e.preventDefault(); go(p); }}>{t}</a>)}
-                    <a href="/about/">من نحن</a><a href="/privacy/">الخصوصية</a><a href="/report/">تواصل وإبلاغ</a></div>
+                <div className="foot-links">{([['safety', '🛡️ ' + T('a_saf')], ['values', '🌟 ' + T('a_val')], ['nature', '🌍 ' + T('a_nat')], ['mech', '⚙️ ' + T('a_mech')], ['sport', '⚽ ' + T('a_sport')], ['shop', '🛒 ' + T('a_shop')], ['videos', '🎬 ' + T('w_vid')]] as [Page, string][]).map(([p, t]) => <a key={p} href={pathOf(p)} onClick={e => { e.preventDefault(); go(p); }}>{t}</a>)}
+                    {FOOT[LANG].map((t, i) => <a key={t} href={['/about/', '/privacy/', '/report/'][i]} hrefLang="ar">{t}</a>)}</div>
                 <button type="button" className="snd" onClick={() => setSound(!sound)} aria-pressed={sound}>{sound ? '🔊' : '🔇'}</button></footer>
         </main>
         <nav className="site-nav" aria-label="القائمة">{NAV.map(n => <a key={n.p} href={pathOf(n.p)} className={page === n.p || (n.p === 'library' && ['safety','values','nature','mech','sport','shop'].includes(page)) ? 'on' : ''} onClick={e => { e.preventDefault(); go(n.p); }}><span>{n.ico}</span>{n.t}</a>)}</nav>

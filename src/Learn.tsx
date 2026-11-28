@@ -11,7 +11,7 @@ export function LibraryPage({ onHome, go }: { onHome: () => void; go: (p: 'safet
     const l = load().learn || {};
     return <section className="pz-page">
         <button type="button" className="oj-back" onClick={onHome}>{T('back_home')}</button>
-        <h2 className="pg-h">{T('lib_h')}</h2>
+        <h1 className="pg-h">{T('lib_h')}</h1>
         <p className="pg-sub">{T('lib_sub')}</p>
         <div className="st-list">{AREAS.map(a => { const done = a.lessons.filter(x => l[x.id] !== undefined).length;
             return <button key={a.id} type="button" className="st-card" onClick={() => go(a.id)}><span className="st-ico">{a.ico}</span><span className="st-t">{LANG === 'ar' ? a.title : T(AT[a.id])}</span><span className="st-s">{a.lessons.length} {T('lessons')}{LANG !== 'ar' && a.id !== 'mech' ? ' (AR)' : ''}</span><span className="st-new" style={{ background: '#1c6f7a' }}>{done}/{a.lessons.length}</span></button>; })}</div>
@@ -25,7 +25,7 @@ export function AreaPage({ id, sound, onBack }: { id: Area['id']; sound: boolean
     const done = (k: string, s: number) => setL(save({ learn: { ...(load().learn || {}), [k]: Math.max((load().learn || {})[k] || 0, s) } }).learn);
     return <section className="pz-page">
         <button type="button" className="oj-back" onClick={cur ? () => setCur(null) : onBack}>{cur ? '← ' + area.title : T('back_lib')}</button>
-        <h2 className="pg-h">{area.title} {area.ico}</h2>
+        <h1 className="pg-h">{area.title} {area.ico}</h1>
         {!cur && <>
             <p className="pg-sub">{area.intro}</p>
             {area.review && <p className="pg-sub" style={{ fontWeight: 700 }}>{area.review}</p>}

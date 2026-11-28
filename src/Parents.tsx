@@ -17,11 +17,21 @@ const TIPS = [
     { sit: 'الطفل بيقول: مش عارف أعمل ده', act: 'اسأله: إيه أول خطوة تعرفها؟ وساعده في خطوة واحدة بس.', q: 'لو جربنا بطريقة تانية؟' },
 ];
 
+function Register() {
+    const [q] = useState(() => [6 + Math.floor(Math.random() * 4), 12 + Math.floor(Math.random() * 8)]);
+    const [ans, setAns] = useState('');
+    const ok = Number(ans) === q[0] * q[1];
+    return <div className="pa-card"><h3>لولي الأمر: سجّل إيميلك (اختياري)</h3>
+        <p>لو عايز تعرف لما نضيف حاجات جديدة. بنطلب إيميل ولي الأمر وفئة عمر الطفل بس، عن طريق نموذج Google. <a href="/privacy/">اقرا صفحة الخصوصية</a> الأول.</p>
+        <label className="oj-ask"><span>سؤال للكبار: {q[0]} × {q[1]} = ؟</span><input inputMode="numeric" value={ans} onChange={e => setAns(e.target.value)} /></label>
+        {ok && <a className="oj-btn oj-btn-go pa-btn" href={FORM} target="_blank" rel="noopener noreferrer">افتح نموذج التسجيل</a>}</div>;
+}
+
 export function Parents({ onHome }: { onHome: () => void }) {
     const [cleared, setCleared] = useState(false);
     const [band, setBand] = useState(0);
     return <section className="st-page"><button type="button" className="oj-back" onClick={onHome}>← الرئيسية</button>
-        <h2 className="pg-h">ركن الأهل 👨‍👩‍👧</h2>
+        <h1 className="pg-h">ركن الأهل 👨‍👩‍👧</h1>
         <p className="pg-sub">أفكار وأدوات مجانية بنراجعها بمعايير معلنة. مفيش بيع ولا عمولات ولا إعلانات.</p>
 
         <div className="pa-card"><h3>أدوات مجانية بنرشحها</h3>
@@ -45,11 +55,10 @@ export function Parents({ onHome }: { onHome: () => void }) {
             <a className="pk-l" href="https://www.who.int/initiatives/behealthy/physical-activity/" target="_blank" rel="noopener noreferrer">المصدر: منظمة الصحة العالمية ↗</a></div>
 
         <div className="pa-card"><h3>أمان وخصوصية</h3><ul>
-            <li>مفيش حسابات ولا اسم ولا إيميل للطفل.</li><li>مفيش إعلانات. بنستخدم إحصائيات زيارات مجهولة من Cloudflare (من غير بيانات شخصية)، وده الخدمة الخارجية الوحيدة.</li>
+            <li>مفيش حسابات ولا اسم ولا إيميل للطفل.</li><li>مفيش إعلانات. بنستخدم إحصائيات زيارات مجهولة من Cloudflare (من غير بيانات شخصية).</li><li>تسجيل ولي الأمر اختياري وبيتم بنموذج Google، والفيديوهات من يوتيوب لما تدوس تشغيل.</li>
             <li>النجوم بتتحفظ على جهاز الطفل وبس.</li><li>أي رابط خارجي بيفتح في صفحة جديدة.</li></ul></div>
 
-        <div className="pa-card"><h3>سجّل إيميلك</h3><p>لو عايز تعرف لما نضيف حاجات جديدة، سجّل إيميل ولي الأمر (مش الطفل) وفئة العمر بس.</p>
-            <a className="oj-btn oj-btn-go pa-btn" href={FORM} target="_blank" rel="noopener noreferrer">تسجيل أولياء الأمور</a></div>
+        <Register />
         <div className="pa-card"><h3>مسح التقدم</h3><p>لو الجهاز مشترك وعايز تبدأ من الأول.</p>
             <button type="button" className="oj-btn" onClick={() => { resetAll(); setCleared(true); }}>امسح النجوم من الجهاز</button>{cleared && <span className="pa-ok"> اتمسحت ✔</span>}</div>
     </section>;

@@ -11,7 +11,7 @@ export function MakersPage({ sound, onHome }: { sound: boolean; onHome: () => vo
     const star = (k: string) => m[k] !== undefined ? <Stars n={m[k]} /> : <span className="st-new">جديدة</span>;
     return <section className="pz-page">
         <button type="button" className="oj-back" onClick={mode === 'menu' ? onHome : () => setMode('menu')}>{mode === 'menu' ? '← الرئيسية' : '← الصنّاع'}</button>
-        <h2 className="pg-h">عالم الصنّاع 🔧</h2>
+        <h1 className="pg-h">عالم الصنّاع 🔧</h1>
         {mode === 'menu' && <>
             <p className="pg-sub">الميكاترونيكس يعني ميكانيكا + كهربا + كود. هنا بتجرب الأفكار قبل ما تشتري أي حاجة.</p>
             <div className="st-list">

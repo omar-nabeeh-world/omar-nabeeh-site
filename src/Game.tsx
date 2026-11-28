@@ -324,7 +324,7 @@ export function Game({ onHome, sound, setSound }: { onHome: () => void; sound: b
                 <div className="oj-links">
                     <TextLink href="https://youtu.be/GMR464edIKU">شوف حلقة if/else</TextLink>
                     {' · '}
-                    <TextLink href={FORM}>تسجيل أولياء الأمور</TextLink>
+                    <a href="/parents/">ركن الأهل</a>
                 </div>
             </footer>
         </div>

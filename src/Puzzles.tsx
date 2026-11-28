@@ -17,7 +17,7 @@ export function PuzzlesPage({ sound, onHome }: { sound: boolean; onHome: () => v
     const [best, setBest] = useState(() => load());
     return <section className="pz-page">
         <button type="button" className="oj-back" onClick={mode === 'menu' ? onHome : () => setMode('menu')}>{mode === 'menu' ? '← الرئيسية' : '← الألعاب'}</button>
-        <h2 className="pg-h">ألعاب نبيه</h2>
+        <h1 className="pg-h">ألعاب نبيه</h1>
         {mode === 'menu' && <div className="st-list">
             <button type="button" className="st-card" onClick={() => setMode('quiz')}><span className="st-ico">🧩</span><span className="st-t">ألغاز العقل</span><span className="st-s">٦ ألغاز نمط ومنطق</span>{best.puzzles > 0 ? <Stars n={best.puzzles} /> : <span className="st-new">جديدة</span>}</button>
             <button type="button" className="st-card" onClick={() => setMode('memory')}><span className="st-ico">🃏</span><span className="st-t">ذاكرة الروبوت</span><span className="st-s">اقلب الكروت وطابق الأزواج</span>{best.memory > 0 ? <Stars n={best.memory} /> : <span className="st-new">جديدة</span>}</button>

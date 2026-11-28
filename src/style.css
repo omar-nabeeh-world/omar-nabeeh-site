@@ -177,3 +177,9 @@ body { background: var(--ds-page); }
 .lang-bar { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; padding: 8px 10px; direction: ltr; } .lang-bar a { font-size: 13px; font-weight: 700; padding: 4px 10px; border-radius: 14px; background: #efe9f7; color: #4a2f9e; text-decoration: none; } .lang-bar a.on { background: #4a2f9e; color: #fff; }
 
 .foot-links{order:3;flex:1 0 100%;display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;margin:12px 0 4px;font-size:14px}.foot-links a{color:inherit;text-decoration:underline;padding:6px 4px}
+
+/* أهداف لمس مناسبة للأطفال وتباين أوضح */
+.lang-bar a, .foot-links a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; }
+.oj-back, .snd { min-height: 44px; }
+.snd { min-width: 44px; }
+.st-new { background: #c62a24; }

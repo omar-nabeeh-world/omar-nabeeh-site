@@ -1,6 +1,6 @@
 import os,re,json,subprocess,time,zipfile,html,shutil,sys
 B='https://omar-nabeeh.pages.dev'
-os.chdir('/downloads/omar-static')
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
 subprocess.run('npx esbuild src/content.ts --bundle --format=cjs --outfile=/tmp/content.cjs >/dev/null 2>&1 && node -e "console.log(JSON.stringify(require(\'/tmp/content.cjs\').AREAS))" > /tmp/areas.json',shell=True,check=True)
 AREAS=json.load(open('/tmp/areas.json'))
 E_=html.escape
@@ -37,6 +37,8 @@ page('/privacy/','الخصوصية | عالم عمر ونبيه','إيه الل�
 <p>ولي الأمر ممكن يسجل من ركن الأهل عشان يوصله الجديد. النموذج من Google وبيطلب إيميل ولي الأمر وفئة عمر الطفل، من غير اسم أو صورة. Google بتعالج البيانات دي حسب سياستها، وإحنا بنستخدمها للتحديثات بس. '''+DELETE+'''</p>
 <h2>اللي بيتحفظ على جهازك</h2>
 <p>نجوم الطفل وتقدمه في الألعاب والدروس بيتحفظوا داخل المتصفح على نفس الجهاز بس، ومش بيتبعتوا لأي مكان. تقدر تمسحهم في أي وقت من <a href="/parents/">ركن الأهل</a> أو بمسح بيانات الموقع من إعدادات المتصفح.</p>
+<h2>التخزين على جهازك</h2>
+<p>لو ثبّتّ الموقع كتطبيق أو فتحته من غير نت، المتصفح بيحفظ ملفات الموقع نفسها (صفحات وصور) على جهازك عشان تشتغل. مفيش بيانات عنك أو عن الطفل بتتحفظ، وتقدر تمسحها من إعدادات المتصفح.</p>
 <h2>إحصائيات الزيارات</h2>
 <p>الموقع مستضاف على Cloudflare Pages، وبنستخدم إحصائيات زيارات مجمّعة ومجهولة منها (عدد الزيارات والصفحات ونوع الجهاز والدولة تقريبا) عشان نعرف أي الصفحات بتتزار. مش بنحاول نتعرف على طفل بعينه.</p>
 <h2>الروابط الخارجية</h2>

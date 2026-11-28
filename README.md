@@ -13,10 +13,13 @@ Live site: https://omar-nabeeh.pages.dev/
 ## Build (needs Node.js, Python 3, Google Chrome)
 ```
 npm install
-bash build.sh && python3 pages.py && python3 extra.py
+bash build.sh && python3 pages.py && python3 extra.py && python3 pwa.py
 ```
-Output is the `site/` folder (zip at `site.zip`). Deployed by Cloudflare Pages direct upload; this repo is not linked to auto-deploy.
+The last step (`pwa.py`) makes the site installable and usable offline (service worker, manifest, icons in `public/`). Output is the `site/` folder (zip at `site.zip`). Deployed by Cloudflare Pages direct upload; this repo is not linked to auto-deploy.
 
 ## Notes
 - Values lessons are our own stories, a first draft that still needs review by an educational specialist.
 - Translations are machine-assisted drafts.
+
+## Rights
+All rights reserved. No open-source or content license has been granted.

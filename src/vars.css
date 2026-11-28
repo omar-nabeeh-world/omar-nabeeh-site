@@ -1,0 +1,5 @@
+:root{--ds-page:#fffaf0;--ds-text:#2a2230;--ds-muted:#6b6275;--ds-border:#e5ddd0;--ds-surface:#fff}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",sans-serif;color:var(--ds-text)}
+
+html,body{overflow-x:hidden;max-width:100%}img,svg{max-width:100%}
+.shim-card{box-sizing:border-box;width:100%;max-width:1040px;margin:0 auto}

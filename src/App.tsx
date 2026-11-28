@@ -1,0 +1,122 @@
+import React, { useEffect, useState } from 'react';
+import { FORM, Game, Nabeeh, Stars, tone } from './Game';
+import { StoriesPage, STORIES } from './Stories';
+import { PuzzlesPage } from './Puzzles';
+import { MakersPage } from './Makers';
+import { Parents } from './Parents';
+import { AreaPage, LibraryPage } from './Learn';
+import { gameStars, load, resetAll } from './store';
+import omarImg from './photos/omar.jpg';
+import channelImg from './photos/preview.jpg';
+import { LANG, LANGS, T } from './i18n';
+const TR = ['home', 'library', 'mech'];
+const PFX = LANG === 'ar' ? '' : '/' + LANG;
+
+type Page = 'home' | 'game' | 'stories' | 'puzzles' | 'makers' | 'videos' | 'parents' | 'library' | 'safety' | 'values' | 'nature' | 'mech' | 'sport' | 'shop';
+const PAGES: Page[] = ['home', 'game', 'stories', 'puzzles', 'makers', 'videos', 'parents', 'library', 'safety', 'values', 'nature', 'mech', 'sport', 'shop'];
+const getPage = (): Page => { const seg = location.pathname.split('/').filter(Boolean).filter((x, i) => !(i === 0 && x === LANG && LANG !== 'ar'))[0] as Page || 'home'; if (PAGES.includes(seg) && seg !== 'home') return seg; const h = location.hash.replace(/^#\/?/, '') as Page; return PAGES.includes(h) ? h : 'home'; };
+const pathOf = (p: Page) => { const base = p === 'home' ? '/' : '/' + p + '/'; return LANG !== 'ar' && TR.includes(p) ? PFX + base : base; };
+const TITLES: Record<Page, string> = { home: 'عالم عمر ونبيه | ألعاب وقصص وكود للأطفال', game: 'مغامرة بايثون للأطفال | عمر ونبيه', stories: 'قصص تفاعلية للأطفال | عمر ونبيه', puzzles: 'ألغاز وألعاب ذاكرة للأطفال | عمر ونبيه', makers: 'عالم الصنّاع: دوايِر وروبوت ومشاريع من البيت | عمر ونبيه', videos: 'فيديوهات عمر ونبيه', parents: 'ركن الأهل: أدوات مجانية للأطفال حسب السن | عمر ونبيه', library: 'مكتبة عمر ونبيه: دروس أمان وأخلاق وطبيعة للأطفال', safety: 'أمان النت والسوشيال للأطفال | عمر ونبيه', values: 'دروس أخلاق وقيم للأطفال | عمر ونبيه', mech: 'ميكاترونيكس للأطفال: حساسات ومحركات وروبوتات | عمر ونبيه', shop: 'إزاي تشتري صح: نصايح شراء للأطفال | عمر ونبيه', sport: 'عالم الرياضة للأطفال: قوانين وتاريخ ونجوم | عمر ونبيه', nature: 'عجائب الطبيعة: معلومات غريبة عن الحيوانات والنباتات | عمر ونبيه' };
+
+const GREETS = LANG !== 'ar' ? ['g1', 'g2', 'g3', 'g4', 'g5'].map(k => T(k)) : ['يلا نلعب! اختار عالم.', 'النهارده هنتعلم كود جديد!', 'جاهز للمغامرة؟', 'أنا نبيه، وأنا مستنيك!', 'كل نجمة بتفتحلك حاجة جديدة.'];
+
+const VIDEOS = [
+    { n: 4, title: 'if/else: الكود بيختار', url: 'https://youtu.be/GMR464edIKU', when: 'متاحة الآن' },
+    { n: 5, title: 'input: الكود بيسأل', url: 'https://youtu.be/g3XtVVUEN20', when: 'السبت ٧ مساءً' },
+    { n: 6, title: 'list: الكود بيجمع', url: 'https://youtu.be/EjVEO3t0p3U', when: 'الأحد ٧ مساءً' },
+];
+
+function Badges() {
+    const g = gameStars(); const s = load();
+    const gameDone = g.length >= 6 && g.every(x => x > 0);
+    const storyDone = STORIES.every(st => (s.stories[st.id] ?? -1) >= 2);
+    const items = [
+        { ico: '⭐', name: T('b1'), on: g.some(x => x > 0) || Object.values(s.stories).some(x => x > 0) || s.puzzles > 0 || s.memory > 0 },
+        { ico: '🏝️', name: T('b2'), on: gameDone },
+        { ico: '📖', name: T('b3'), on: storyDone },
+        { ico: '🧠', name: T('b4'), on: s.puzzles >= 2 },
+        { ico: '🃏', name: T('b5'), on: s.memory >= 3 },
+        { ico: '🔧', name: T('b6'), on: (s.maker.circuit ?? 0) > 0 && (s.maker.robot ?? 0) > 0 },
+    ];
+    return <div className="bd-row">{items.map(b => <div key={b.name} className={`bd${b.on ? ' on' : ''}`}><span>{b.on ? b.ico : '🔒'}</span><em>{b.name}</em></div>)}</div>;
+}
+
+function Home({ go, sound }: { go: (p: Page) => void; sound: boolean }) {
+    const [greet] = useState(() => GREETS[Math.floor(Math.random() * GREETS.length)]);
+    const g = gameStars(); const s = load();
+    const total = g.reduce((a, b) => a + b, 0) + Object.values(s.stories).reduce((a, b) => a + b, 0) + s.puzzles + s.memory;
+    const worlds: { p: Page; ico: string; t: string; d: string; cls: string }[] = [
+        { p: 'game', ico: '🏝️', t: T('w_game'), d: T('w_game_d'), cls: 'w-game' },
+        { p: 'stories', ico: '📖', t: T('w_stories'), d: T('w_stories_d'), cls: 'w-story' },
+        { p: 'puzzles', ico: '🧩', t: T('w_puz'), d: T('w_puz_d'), cls: 'w-puz' },
+        { p: 'makers', ico: '🔧', t: T('w_mk'), d: T('w_mk_d'), cls: 'w-mk' },
+        { p: 'safety', ico: '🛡️', t: T('w_saf'), d: T('w_saf_d'), cls: 'w-saf' },
+        { p: 'values', ico: '🌟', t: T('w_val'), d: T('w_val_d'), cls: 'w-val' },
+        { p: 'mech', ico: '⚙️', t: T('w_mech'), d: T('w_mech_d'), cls: 'w-mech' },
+        { p: 'nature', ico: '🌍', t: T('w_nat'), d: T('w_nat_d'), cls: 'w-nat' },
+        { p: 'videos', ico: '🎬', t: T('w_vid'), d: T('w_vid_d'), cls: 'w-vid' },
+        { p: 'parents', ico: '👨‍👩‍👧', t: T('w_par'), d: T('w_par_d'), cls: 'w-par' },
+    ];
+    return <>
+        <header className="hm-hero">
+            <div className="hm-text">
+                <div className="oj-kicker">{T('kicker')}</div>
+                <h1 className="oj-h1">{T('h1')}</h1>
+                <div className="hm-bubble">{greet}</div>
+            </div>
+            <div className="hm-chars"><img src={omarImg} alt="عمر" className="hm-omar" /><div className="hm-nb"><Nabeeh mood="happy" /></div></div>
+        </header>
+        <section className="hm-stars"><span>{T('stars')}</span><b>{total}</b><Stars n={Math.min(3, Math.ceil(total / 6))} /></section>
+        <section className="hm-worlds">{worlds.map(w => <button key={w.p} type="button" className={`wc ${w.cls}`} onClick={() => { tone('tap', sound); go(w.p); }}>
+            <span className="wc-i">{w.ico}</span><span className="wc-t">{w.t}</span><span className="wc-d">{w.d}</span></button>)}</section>
+        <h2 className="pg-h sm">{T('badges')}</h2><Badges />
+        <section className="hm-about"><img src={channelImg} alt="عمر ونبيه على القناة" /><p>{T('about')}</p></section>
+    </>;
+}
+
+const CHANNEL = 'https://www.youtube.com/channel/UCYwkaDBmpEuqnHOly_V2oiA';
+const vid = (u: string) => u.split('/').pop() as string;
+function Videos({ onHome }: { onHome: () => void }) {
+    const [open, setOpen] = useState<string | null>(null);
+    return <section className="st-page"><button type="button" className="oj-back" onClick={onHome}>← الرئيسية</button>
+        <h2 className="pg-h">حلقات عمر ونبيه</h2><p className="pg-sub">شوف الحلقة، وبعدها جرّب الكود بنفسك في مغامرة بايثون. الفيديو مش بيتحمل من يوتيوب إلا لما تدوس عليه.</p>
+        <div className="st-list">{VIDEOS.map(v => <div key={v.n} className="st-card vd" style={{ display: 'block' }}>
+            <span className="st-t">حلقة {v.n}: {v.title}</span> <span className="st-s">{v.when}</span>
+            {open === v.url ? <iframe title={v.title} style={{ width: '100%', aspectRatio: '16/9', border: 0, marginTop: 8 }} src={'https://www.youtube-nocookie.com/embed/' + vid(v.url)} allow="encrypted-media; picture-in-picture" allowFullScreen /> :
+                <div><button type="button" className="oj-btn oj-btn-go" style={{ marginTop: 8 }} onClick={() => setOpen(v.url)}>▶️ شغّل الحلقة هنا</button> <a href={v.url} target="_blank" rel="noopener noreferrer">أو افتحها على يوتيوب</a></div>}</div>)}</div>
+        <p className="pg-note"><a href={CHANNEL} target="_blank" rel="noopener noreferrer">قناة عمر وصاحبه الروبوت نبيه على يوتيوب</a></p>
+    </section>;
+}
+
+const NAV: { p: Page; ico: string; t: string }[] = [
+    { p: 'home', ico: '🏠', t: T('n_home') }, { p: 'game', ico: '🏝️', t: T('n_game') }, { p: 'stories', ico: '📖', t: T('n_stories') },
+    { p: 'puzzles', ico: '🧩', t: T('n_puz') }, { p: 'makers', ico: '🔧', t: T('n_mk') }, { p: 'library', ico: '📚', t: T('n_lib') }, { p: 'parents', ico: '👨‍👩‍👧', t: T('n_par') },
+];
+
+export function App() {
+    const [page, setPage] = useState<Page>(getPage());
+    const [sound, setSound] = useState(true);
+    useEffect(() => { const f = () => { setPage(getPage()); window.scrollTo(0, 0); }; window.addEventListener('hashchange', f); window.addEventListener('popstate', f); return () => { window.removeEventListener('hashchange', f); window.removeEventListener('popstate', f); }; }, []);
+    useEffect(() => { document.title = LANG === 'ar' ? TITLES[page] : T('kicker') + ' | ' + (page === 'home' ? T('h1') : page === 'library' ? T('n_lib') : T('a_mech')); }, [page]);
+    const go = (p: Page) => { if (LANG !== 'ar' && !TR.includes(p) && !['safety', 'values', 'nature', 'sport', 'shop'].includes(p)) { location.assign(pathOf(p)); return; } if (LANG !== 'ar' && ['safety', 'values', 'nature', 'sport', 'shop'].includes(p)) { location.assign('/' + p + '/'); return; } history.pushState(null, '', pathOf(p)); setPage(p); window.scrollTo(0, 0); };
+    const home = () => go('home');
+    return <div className="site" dir={LANG === 'ar' ? 'rtl' : 'ltr'} lang={LANG}>
+        <div className="lang-bar" role="navigation" aria-label="Language">{LANGS.map(l => <a key={l.id} lang={l.id} hrefLang={l.id} className={l.id === LANG ? 'on' : ''} href={(l.id === 'ar' ? '' : '/' + l.id) + (TR.includes(page) ? (page === 'home' ? '/' : '/' + page + '/') : '/')}>{l.name}</a>)}</div>
+        <main className="site-main">
+            {page === 'home' && <Home go={go} sound={sound} />}
+            {page === 'game' && <Game onHome={home} sound={sound} setSound={setSound} />}
+            {page === 'stories' && <StoriesPage sound={sound} onHome={home} />}
+            {page === 'puzzles' && <PuzzlesPage sound={sound} onHome={home} />}
+            {page === 'makers' && <MakersPage sound={sound} onHome={home} />}
+            {page === 'videos' && <Videos onHome={home} />}
+            {page === 'parents' && <Parents onHome={home} />}
+            {page === 'library' && <LibraryPage onHome={home} go={go} />}
+            {(page === 'safety' || page === 'values' || page === 'nature' || page === 'mech' || page === 'sport' || page === 'shop') && <AreaPage id={page} sound={sound} onBack={() => go('library')} />}
+            <footer className="site-foot">🛡️ {T('foot')}
+                <div className="foot-links">{([['safety', '🛡️ أمان النت'], ['values', '🌟 أخلاق وقيم'], ['nature', '🌍 الطبيعة'], ['mech', '⚙️ ميكاترونيكس'], ['sport', '⚽ الرياضة'], ['shop', '🛒 إزاي تشتري صح'], ['videos', '🎬 فيديوهات']] as [Page, string][]).map(([p, t]) => <a key={p} href={pathOf(p)} onClick={e => { e.preventDefault(); go(p); }}>{t}</a>)}
+                    <a href="/about/">من نحن</a><a href="/privacy/">الخصوصية</a><a href="/report/">تواصل وإبلاغ</a></div>
+                <button type="button" className="snd" onClick={() => setSound(!sound)} aria-pressed={sound}>{sound ? '🔊' : '🔇'}</button></footer>
+        </main>
+        <nav className="site-nav" aria-label="القائمة">{NAV.map(n => <a key={n.p} href={pathOf(n.p)} className={page === n.p || (n.p === 'library' && ['safety','values','nature','mech','sport','shop'].includes(page)) ? 'on' : ''} onClick={e => { e.preventDefault(); go(n.p); }}><span>{n.ico}</span>{n.t}</a>)}</nav>
+    </div>;
+}

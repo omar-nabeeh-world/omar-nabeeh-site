@@ -561,3 +561,42 @@ html[data-mode="teen"] .al-done { background: #4a3a0a; color: #ffe08a; }
 html[data-mode="teen"] .al-cover .pg-h, html[data-mode="teen"] .al-cover .pg-sub { color: #4a2c00; }
 html[data-mode="teen"] .al-cover .ap-prog { background: rgba(255,255,255,.55); }
 html[data-mode="teen"] .al-cover .ap-prog span { color: #4a2c00; }
+
+/* ===== v6: الفوتر ===== */
+.site-foot { display: block; position: relative; max-width: 1180px; margin: 64px auto 0; padding: 40px 28px 104px; border-radius: 36px 36px 0 0; color: #d9eef0; font-size: 15px;
+  background: radial-gradient(circle at 12% 0%, rgba(26,166,183,.35), transparent 40%), radial-gradient(circle at 95% 100%, rgba(255,201,51,.14), transparent 45%), #12525b; }
+.site-foot::before { content: ''; position: absolute; top: -26px; inset-inline: 0; height: 28px; pointer-events: none;
+  background: radial-gradient(circle at 50% 100%, #12525b 18px, transparent 19px) 0 0 / 52px 28px repeat-x; }
+.sf-top { display: grid; gap: 30px; grid-template-columns: 1fr; }
+.sf-logo { display: flex; align-items: center; gap: 12px; } .sf-logo img { border-radius: 16px; box-shadow: 0 6px 16px rgba(0,0,0,.25); background: #fff; }
+.sf-logo b { color: #fff; font-size: 22px; }
+.sf-brand p { margin: 12px 0 14px; line-height: 1.8; color: #bfe0e3; max-width: 36ch; }
+.sf-promise { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.sf-promise li { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: rgba(255,255,255,.1); color: #fff; font-weight: 700; font-size: 13px; }
+.sf-promise .emo img { width: 18px; height: 18px; }
+.sf-h { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; color: #ffd765; font-weight: 800; font-size: 17px; }
+.sf-h .emo img { width: 24px; height: 24px; }
+.sf-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.sf-chips a, .sf-about a { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 6px 12px; border-radius: 14px; color: #eaf7f8; text-decoration: none; font-weight: 600; box-sizing: border-box;
+  background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.08); transition: background .15s, transform .15s; }
+.sf-chips a span, .sf-about a span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.sf-chips a:hover, .sf-about a:hover { background: rgba(255,255,255,.16); transform: translateY(-2px); color: #fff; }
+.sf-chips a .emo img, .sf-about a .emo img { width: 24px; height: 24px; }
+.sf-about { display: flex; flex-direction: column; gap: 8px; }
+.sf-bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 30px; padding-top: 18px; border-top: 1px solid rgba(255,255,255,.14); font-size: 13px; color: #a9cfd3; }
+.sf-up { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: #ffc933; color: #4a2c00; font: inherit; font-weight: 800; cursor: pointer; }
+.sf-up .emo img { width: 20px; height: 20px; transform: rotate(-45deg); }
+.sf-up:hover .emo img { animation: oj-bob .8s ease-in-out infinite; }
+@media (min-width: 640px) { .sf-chips { grid-template-columns: repeat(3, minmax(0, 1fr)); } .sf-about { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .sf-about .sf-h { grid-column: 1 / -1; } }
+@media (min-width: 1000px) { .sf-top { grid-template-columns: 1fr 2.1fr .9fr; gap: 40px; } .sf-about { display: flex; } .site-foot { padding-bottom: 32px; } }
+@media (max-width: 640px) { .site-foot { margin-inline: 0; padding-inline: 18px; border-radius: 28px 28px 0 0; } }
+html[data-mode="teen"] .site-foot { background: radial-gradient(circle at 12% 0%, rgba(26,166,183,.18), transparent 40%), #0a1216; }
+html[data-mode="teen"] .site-foot::before { background-image: radial-gradient(circle at 50% 100%, #0a1216 18px, transparent 19px); }
+.site-foot::before { content: none; }
+.site-foot .sf-brand { display: block; }
+.sf-logo img { width: 56px; height: 56px; }
+.sf-promise .emo img, .sf-brand .sf-promise img { width: 18px; height: 18px; border-radius: 0; box-shadow: none; background: none; }
+.sf-chips a span, .sf-about a span { white-space: normal; line-height: 1.35; }
+.sf-chips a, .sf-about a { padding: 8px 12px; }
+.sf-about { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } .sf-about .sf-h { grid-column: 1 / -1; }
+@media (min-width: 1000px) { .sf-about { display: flex; } }

@@ -3,7 +3,7 @@ import { Emo, canSpeak, hush, speak } from './Emo';
 import { smooth } from './Map';
 import { Confetti, Nabeeh, Stars, tone } from './Game';
 import { AREAS, Area, Lesson } from './content';
-import { load, save } from './store';
+import { claimDaily, load, save } from './store';
 import { LANG, MECH_T, T } from './i18n';
 const rot = (x: Lesson, i: number): Lesson => { const k = i % 3; return { ...x, opts: x.opts.map((_, j) => x.opts[(j - k + 3) % 3]), a: (x.a + k) % 3 }; };
 const localize = (area: Area): Area => { if (area.id !== 'mech') return area; const tr = LANG !== 'ar' ? MECH_T[LANG] : null; return { ...area, title: LANG === 'ar' ? area.title : T('a_mech'), intro: LANG === 'ar' ? area.intro : T('a_mech_intro'), review: LANG === 'ar' ? undefined : T('review'), lessons: (tr ? area.lessons.slice(0, tr.length) : area.lessons).map((x, i) => rot(tr ? { ...x, title: tr[i][0], sub: tr[i][1], cards: tr[i][2], q: tr[i][3], opts: tr[i][4], why: tr[i][5] } : x, i)) }; };
@@ -68,12 +68,15 @@ export function AreaPage({ id, sound, onBack }: { id: Area['id']; sound: boolean
 
 function LessonView({ lesson, idx, total, sound, onDone, onBack, onNext }: { lesson: Lesson; idx: number; total: number; sound: boolean; onDone: (s: number) => void; onBack: () => void; onNext: (() => void) | null }) {
     const [step, setStep] = useState(0); const [pick, setPick] = useState<number | null>(null); const [tries, setTries] = useState(0);
+    const [reward, setReward] = useState<{ kind: 'new' | 'gold' | null; daily: string | null }>({ kind: null, daily: null });
     const fbRef = useRef<HTMLDivElement>(null);
     useEffect(() => { if (pick !== null) setTimeout(() => fbRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 120); }, [pick]);
     const n = lesson.cards.length; const inQuiz = step >= n; const ok = pick === lesson.a;
     useEffect(() => () => hush(), []);
     useEffect(() => { hush(); }, [step, pick]);
-    const choose = (i: number) => { if (pick !== null) return; setPick(i); const good = i === lesson.a; tone(good ? 'ok' : 'oops', sound); onDone(good ? (tries === 0 ? 3 : 2) : 1); };
+    const choose = (i: number) => { if (pick !== null) return; setPick(i); const good = i === lesson.a; tone(good ? 'ok' : 'oops', sound);
+        const prev = (load().learn || {})[lesson.id] || 0; const sc = good ? (tries === 0 ? 3 : 2) : 1; onDone(sc);
+        setReward(good ? { kind: sc === 3 && prev < 3 ? 'gold' : prev < 2 ? 'new' : null, daily: claimDaily() } : { kind: null, daily: null }); };
     const text = inQuiz ? lesson.q : lesson.cards[step];
     const mood = !inQuiz ? (step === 0 ? 'happy' : 'think') : pick === null ? 'think' : ok ? 'happy' : 'oops';
     return <div className="lv">
@@ -100,6 +103,10 @@ function LessonView({ lesson, idx, total, sound, onDone, onBack, onNext }: { les
             {ok && <Confetti />}
             <div className="lv-fb-h"><Emo e={ok ? '🎉' : '💡'} className="lv-fb-ico" /><b>{ok ? T('yes') : T('no')}</b>{ok && <Stars n={tries === 0 ? 3 : 2} big />}</div>
             <p>{lesson.why}</p>
+            {ok && (reward.kind || reward.daily) && <div className="lv-reward">
+                {reward.kind && <div className="lv-rw"><span className={`sk on peel${reward.kind === 'gold' ? ' gold' : ''}`}><Emo e={lesson.ico} /></span><b>{T(reward.kind === 'gold' ? 'new_gold' : 'new_sticker')}</b></div>}
+                {reward.daily && <div className="lv-rw"><span className="sk on peel late"><Emo e={reward.daily} /></span><b>{T('and_daily')}</b></div>}
+            </div>}
             <div className="lv-actions">
                 {!ok && <button type="button" className="oj-btn" onClick={() => { setPick(null); setTries(tries + 1); }}>{T('try_again')}</button>}
                 {onNext ? <button type="button" className="oj-btn oj-btn-go lv-go" onClick={onNext}>{T('next_lesson')}</button> : <button type="button" className="oj-btn oj-btn-go lv-go" onClick={onBack}>{T('ok')}</button>}

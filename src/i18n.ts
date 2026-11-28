@@ -18,7 +18,6 @@ const U: Record<string, string[]> = {
     daily_wait: ['خلّص أي درس صح النهارده، وافتح ملصق مفاجأة.', 'Finish any lesson right today to open a surprise sticker.', 'Löse heute eine Lektion richtig und öffne eine Überraschung.', 'Réussis une leçon aujourd\'hui pour ouvrir une surprise.', 'Completa bene una lezione oggi per aprire una sorpresa.', 'Acierta una lección hoy y abre una sorpresa.'],
     daily_got_s: ['ملصق النهارده معاك ✓', 'today\'s sticker ✓', 'heute ✓', 'aujourd\'hui ✓', 'oggi ✓', 'hoy ✓'],
     daily_wait_s: ['فيه مفاجأة مستنياك 🎁', 'a surprise is waiting 🎁', 'Überraschung wartet 🎁', 'une surprise t\'attend 🎁', 'una sorpresa ti aspetta 🎁', 'te espera una sorpresa 🎁'],
-    streak: ['أيام ورا بعض', 'days in a row', 'Tage am Stück', 'jours d\'affilée', 'giorni di fila', 'días seguidos'],
     go_learn: ['يلا نتعلم', 'Let\'s learn', 'Los geht\'s', 'On apprend', 'Impariamo', 'A aprender'],
     area_done: ['كملت القسم!', 'Section complete!', 'Bereich geschafft!', 'Rubrique terminée !', 'Sezione completata!', '¡Sección completa!'],
     continue: ['كمّل', 'Continue', 'Weiter', 'Continuer', 'Continua', 'Seguir'],

@@ -1,6 +1,7 @@
 import React, { useMemo, useRef, useState } from 'react';
 import { TextLink, useLocalState } from './shim';
 import { run } from './interp';
+import { levelVideo, VideoEmbed } from './videos';
 import omarImg from './photos/omar.jpg';
 
 type Level = {
@@ -206,6 +207,7 @@ function LevelScreen({ level, best, onBack, onNext, onDone, sound }: { level: Le
             <div className={`oj-bubble oj-bubble-${mood}`} role="status" aria-live="polite" key={say}>{say}</div>
         </div>
         <div className="oj-mission"><b>المهمة:</b> {level.mission}</div>
+        {levelVideo(level.id) && <details className="oj-vid"><summary>📺 شوف الحلقة عن {level.topic}</summary><VideoEmbed v={levelVideo(level.id)!} /></details>}
         <div className="oj-editor">
             <div className="oj-editor-top"><i /><i /><i /><span>python</span></div>
             <textarea ref={ta} className="oj-code" dir="ltr" lang="en" spellCheck={false} autoCapitalize="off" autoCorrect="off" autoComplete="off"

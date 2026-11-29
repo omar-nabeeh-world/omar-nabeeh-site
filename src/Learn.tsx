@@ -29,7 +29,7 @@ export function LibraryPage({ onHome, go }: { onHome: () => void; go: (p: Area['
 
 export function AreaPage({ id, sound, onBack }: { id: Area['id']; sound: boolean; onBack: () => void }) {
     const area = localize(AREAS.find(a => a.id === id)!);
-    const [cur, setCur] = useState<number | null>(null);
+    const [cur, setCur] = useState<number | null>(() => { const i = area.lessons.findIndex(x => x.id === location.hash.slice(1)); return i >= 0 ? i : null; });
     const [l, setL] = useState(() => load().learn || {});
     const done = (k: string, s: number) => setL(save({ learn: { ...(load().learn || {}), [k]: Math.max((load().learn || {})[k] || 0, s) }, when: { ...(load().when || {}), [k]: Date.now() } }).learn || {});
     const n = area.lessons.length;

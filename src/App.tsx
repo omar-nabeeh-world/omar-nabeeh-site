@@ -29,11 +29,6 @@ const TITLES: Record<Page, string> = { home: 'عالم عمر ونبيه | أل�
 
 const GREETS = LANG !== 'ar' ? ['g1', 'g2', 'g3', 'g4', 'g5'].map(k => T(k)) : ['يلا نلعب! اختار عالم.', 'النهارده هنتعلم كود جديد!', 'جاهز للمغامرة؟', 'أنا نبيه، وأنا مستنيك!', 'كل نجمة بتفتحلك حاجة جديدة.'];
 
-const VIDEOS = [
-    { n: 4, title: 'if/else: الكود بيختار', url: 'https://youtu.be/GMR464edIKU', when: 'متاحة الآن' },
-    { n: 5, title: 'input: الكود بيسأل', url: 'https://youtu.be/g3XtVVUEN20', when: 'السبت ٧ مساءً' },
-    { n: 6, title: 'list: الكود بيجمع', url: 'https://youtu.be/EjVEO3t0p3U', when: 'الأحد ٧ مساءً' },
-];
 
 function Home({ go, sound }: { go: (p: Page) => void; sound: boolean }) {
     const [greet] = useState(() => GREETS[Math.floor(Math.random() * GREETS.length)]);
@@ -58,15 +53,13 @@ function Home({ go, sound }: { go: (p: Page) => void; sound: boolean }) {
 }
 
 const CHANNEL = 'https://www.youtube.com/channel/UCYwkaDBmpEuqnHOly_V2oiA';
-const vid = (u: string) => u.split('/').pop() as string;
+import { VIDEOS, VideoEmbed } from './videos';
 function Videos({ onHome }: { onHome: () => void }) {
-    const [open, setOpen] = useState<string | null>(null);
     return <section className="st-page"><button type="button" className="oj-back" onClick={onHome}>← الرئيسية</button>
         <h1 className="pg-h">حلقات عمر ونبيه</h1><p className="pg-sub">شوف الحلقة، وبعدها جرّب الكود بنفسك في مغامرة بايثون. الفيديو مش بيتحمل من يوتيوب إلا لما تدوس عليه.</p>
-        <div className="st-list">{VIDEOS.map(v => <div key={v.n} className="st-card vd" style={{ display: 'block' }}>
-            <span className="st-t">حلقة {v.n}: {v.title}</span> <span className="st-s">{v.when}</span>
-            {open === v.url ? <iframe title={v.title} style={{ width: '100%', aspectRatio: '16/9', border: 0, marginTop: 8 }} src={'https://www.youtube-nocookie.com/embed/' + vid(v.url)} allow="encrypted-media; picture-in-picture" allowFullScreen /> :
-                <div><button type="button" className="oj-btn oj-btn-go" style={{ marginTop: 8 }} onClick={() => setOpen(v.url)}>▶️ شغّل الحلقة هنا</button> <a href={v.url} target="_blank" rel="noopener noreferrer">أو افتحها على يوتيوب</a></div>}</div>)}</div>
+        <div className="st-list">{VIDEOS.map(v => <div key={v.id} className="st-card vd" style={{ display: 'block' }}>
+            <span className="st-t">{v.n ? 'حلقة ' + v.n + ': ' : ''}{v.title}</span>
+            <VideoEmbed v={v} /></div>)}</div>
         <p className="pg-note"><a href={CHANNEL} target="_blank" rel="noopener noreferrer">قناة عمر وصاحبه الروبوت نبيه على يوتيوب</a></p>
     </section>;
 }

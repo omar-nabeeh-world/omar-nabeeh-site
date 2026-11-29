@@ -659,3 +659,13 @@ html[data-mode="teen"] .wk-head .pg-h, html[data-mode="teen"] .wk-head .pg-sub {
   .wk-ask details { display: block; } .wk-ask details > p { display: block; }
 }
 html[data-mode="teen"] .wk-stat b { color: #6fdbe8; }
+
+/* ===== v8: مستوى القراءة حسب السن ===== */
+.age-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 10px 8px 6px; padding: 10px 12px; border-radius: 18px; background: var(--card); box-shadow: var(--shadow); }
+.age-lbl { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: var(--muted); }
+.age-lbl .emo img { width: 22px; height: 22px; }
+.age-btn { min-height: 44px; padding: 0 16px; border-radius: 999px; border: 2px solid var(--line); background: var(--page); color: var(--ink); font: inherit; font-weight: 800; cursor: pointer; }
+.age-btn.on { background: var(--brand); border-color: var(--brand); color: #fff; }
+.age-note { margin: 0 12px 14px; color: var(--muted); font-size: 14px; line-height: 1.6; }
+html[data-mode="teen"] .age-btn { background: transparent; }
+html[data-mode="teen"] .age-btn.on { background: var(--brand); color: #06202a; }

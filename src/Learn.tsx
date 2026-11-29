@@ -3,8 +3,9 @@ import { Emo, canSpeak, hush, speak } from './Emo';
 import { smooth } from './Map';
 import { Confetti, Nabeeh, Stars, tone } from './Game';
 import { AREAS, Area, Lesson } from './content';
-import { claimDaily, load, save, toggleHome } from './store';
+import { AGE, claimDaily, load, save, setAge, toggleHome } from './store';
 import { HOME } from './challenges';
+import { DEEP } from './deep';
 import { LANG, MECH_T, T } from './i18n';
 const rot = (x: Lesson, i: number): Lesson => { const k = i % 3; return { ...x, opts: x.opts.map((_, j) => x.opts[(j - k + 3) % 3]), a: (x.a + k) % 3 }; };
 const localize = (area: Area): Area => { if (area.id !== 'mech') return area; const tr = LANG !== 'ar' ? MECH_T[LANG] : null; return { ...area, title: LANG === 'ar' ? area.title : T('a_mech'), intro: LANG === 'ar' ? area.intro : T('a_mech_intro'), review: LANG === 'ar' ? undefined : T('review'), lessons: (tr ? area.lessons.slice(0, tr.length) : area.lessons).map((x, i) => rot(tr ? { ...x, title: tr[i][0], sub: tr[i][1], cards: tr[i][2], q: tr[i][3], opts: tr[i][4], why: tr[i][5] } : x, i)) }; };
@@ -16,6 +17,11 @@ export function LibraryPage({ onHome, go }: { onHome: () => void; go: (p: Area['
         <button type="button" className="oj-back" onClick={onHome}>{T('back_home')}</button>
         <h1 className="pg-h">{T('lib_h')}</h1>
         <p className="pg-sub">{T('lib_sub')}</p>
+        <div className="age-bar" role="group" aria-label={T('age_lbl')}>
+            <span className="age-lbl"><Emo e="🎚️" />{T('age_lbl')}</span>
+            {(['6-8', '9-12', 'teens'] as const).map(a => <button key={a} type="button" className={`age-btn${AGE === a ? ' on' : ''}`} aria-pressed={AGE === a} onClick={() => setAge(a)}>{T(a === '6-8' ? 'age_68' : a === '9-12' ? 'age_912' : 'age_teen')}</button>)}
+        </div>
+        <p className="age-note">{T('age_note')}</p>
         <div className="st-list">{AREAS.map(a => { const done = a.lessons.filter(x => l[x.id] !== undefined).length;
             return <button key={a.id} type="button" className="st-card" onClick={() => go(a.id)}><Emo e={a.ico} className="st-ico" /><span className="st-t">{LANG === 'ar' ? a.title : T(AT[a.id])}</span><span className="st-s">{localize(a).lessons.length} {T('lessons')}{LANG !== 'ar' && a.id !== 'mech' ? ' (AR)' : ''}</span><span className="st-new" style={{ background: '#1c6f7a' }}>{done}/{a.lessons.length}</span></button>; })}</div>
     </section>;
@@ -68,17 +74,18 @@ export function AreaPage({ id, sound, onBack }: { id: Area['id']; sound: boolean
 }
 
 function LessonView({ lesson, idx, total, sound, onDone, onBack, onNext }: { lesson: Lesson; idx: number; total: number; sound: boolean; onDone: (s: number) => void; onBack: () => void; onNext: (() => void) | null }) {
+    const dp = AGE !== '6-8' ? DEEP[lesson.id] : undefined; const v = dp ? { ...lesson, ...dp } : lesson;
     const [step, setStep] = useState(0); const [pick, setPick] = useState<number | null>(null); const [tries, setTries] = useState(0);
     const [reward, setReward] = useState<{ kind: 'new' | 'gold' | null; daily: string | null }>({ kind: null, daily: null });
     const fbRef = useRef<HTMLDivElement>(null);
     useEffect(() => { if (pick !== null) setTimeout(() => fbRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 120); }, [pick]);
-    const n = lesson.cards.length; const inQuiz = step >= n; const ok = pick === lesson.a;
+    const n = v.cards.length; const inQuiz = step >= n; const ok = pick === v.a;
     useEffect(() => () => hush(), []);
     useEffect(() => { hush(); }, [step, pick]);
-    const choose = (i: number) => { if (pick !== null) return; setPick(i); const good = i === lesson.a; tone(good ? 'ok' : 'oops', sound);
+    const choose = (i: number) => { if (pick !== null) return; setPick(i); const good = i === v.a; tone(good ? 'ok' : 'oops', sound);
         const prev = (load().learn || {})[lesson.id] || 0; const sc = good ? (tries === 0 ? 3 : 2) : 1; onDone(sc);
         setReward(good ? { kind: sc === 3 && prev < 3 ? 'gold' : prev < 2 ? 'new' : null, daily: claimDaily() } : { kind: null, daily: null }); };
-    const text = inQuiz ? lesson.q : lesson.cards[step];
+    const text = inQuiz ? v.q : v.cards[step];
     const mood = !inQuiz ? (step === 0 ? 'happy' : 'think') : pick === null ? 'think' : ok ? 'happy' : 'oops';
     return <div className="lv">
         <div className="lv-top">
@@ -92,9 +99,9 @@ function LessonView({ lesson, idx, total, sound, onDone, onBack, onNext }: { les
                 <div className="lv-nb"><Nabeeh mood={mood} /></div>
                 <p className="lv-text">{text}</p>
             </div>
-            {canSpeak && <button type="button" className="lv-say" onClick={() => speak(text + (inQuiz ? '. ' + lesson.opts.join('. ') : ''), LANG)}><Emo e="🔊" /> {T('listen')}</button>}
-            {inQuiz && <div className="lv-opts">{lesson.opts.map((o, i) => <button key={i} type="button" disabled={pick !== null}
-                className={`lv-opt${pick !== null ? (i === lesson.a ? ' good' : i === pick ? ' bad' : ' dim') : ''}`} onClick={() => choose(i)}><span className="lv-letter">{['أ', 'ب', 'ج'][i]}</span>{o}</button>)}</div>}
+            {canSpeak && <button type="button" className="lv-say" onClick={() => speak(text + (inQuiz ? '. ' + v.opts.join('. ') : ''), LANG)}><Emo e="🔊" /> {T('listen')}</button>}
+            {inQuiz && <div className="lv-opts">{v.opts.map((o, i) => <button key={i} type="button" disabled={pick !== null}
+                className={`lv-opt${pick !== null ? (i === v.a ? ' good' : i === pick ? ' bad' : ' dim') : ''}`} onClick={() => choose(i)}><span className="lv-letter">{['أ', 'ب', 'ج'][i]}</span>{o}</button>)}</div>}
         </div>
         {!inQuiz && <div className="lv-actions">
             {step > 0 && <button type="button" className="oj-btn lv-prev" onClick={() => setStep(step - 1)}>{T('prev')}</button>}
@@ -103,7 +110,7 @@ function LessonView({ lesson, idx, total, sound, onDone, onBack, onNext }: { les
         {pick !== null && <div ref={fbRef} className={`lv-fb ${ok ? 'ok' : 'no'}`} role="status">
             {ok && <Confetti />}
             <div className="lv-fb-h"><Emo e={ok ? '🎉' : '💡'} className="lv-fb-ico" /><b>{ok ? T('yes') : T('no')}</b>{ok && <Stars n={tries === 0 ? 3 : 2} big />}</div>
-            <p>{lesson.why}</p>
+            <p>{v.why}</p>
             {ok && (reward.kind || reward.daily) && <div className="lv-reward">
                 {reward.kind && <div className="lv-rw"><span className={`sk on peel${reward.kind === 'gold' ? ' gold' : ''}`}><Emo e={lesson.ico} /></span><b>{T(reward.kind === 'gold' ? 'new_gold' : 'new_sticker')}</b></div>}
                 {reward.daily && <div className="lv-rw"><span className="sk on peel late"><Emo e={reward.daily} /></span><b>{T('and_daily')}</b></div>}

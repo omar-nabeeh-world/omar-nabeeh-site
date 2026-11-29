@@ -3,7 +3,8 @@ import { Emo, canSpeak, hush, speak } from './Emo';
 import { smooth } from './Map';
 import { Confetti, Nabeeh, Stars, tone } from './Game';
 import { AREAS, Area, Lesson } from './content';
-import { claimDaily, load, save } from './store';
+import { claimDaily, load, save, toggleHome } from './store';
+import { HOME } from './challenges';
 import { LANG, MECH_T, T } from './i18n';
 const rot = (x: Lesson, i: number): Lesson => { const k = i % 3; return { ...x, opts: x.opts.map((_, j) => x.opts[(j - k + 3) % 3]), a: (x.a + k) % 3 }; };
 const localize = (area: Area): Area => { if (area.id !== 'mech') return area; const tr = LANG !== 'ar' ? MECH_T[LANG] : null; return { ...area, title: LANG === 'ar' ? area.title : T('a_mech'), intro: LANG === 'ar' ? area.intro : T('a_mech_intro'), review: LANG === 'ar' ? undefined : T('review'), lessons: (tr ? area.lessons.slice(0, tr.length) : area.lessons).map((x, i) => rot(tr ? { ...x, title: tr[i][0], sub: tr[i][1], cards: tr[i][2], q: tr[i][3], opts: tr[i][4], why: tr[i][5] } : x, i)) }; };
@@ -24,7 +25,7 @@ export function AreaPage({ id, sound, onBack }: { id: Area['id']; sound: boolean
     const area = localize(AREAS.find(a => a.id === id)!);
     const [cur, setCur] = useState<number | null>(null);
     const [l, setL] = useState(() => load().learn || {});
-    const done = (k: string, s: number) => setL(save({ learn: { ...(load().learn || {}), [k]: Math.max((load().learn || {})[k] || 0, s) } }).learn || {});
+    const done = (k: string, s: number) => setL(save({ learn: { ...(load().learn || {}), [k]: Math.max((load().learn || {})[k] || 0, s) }, when: { ...(load().when || {}), [k]: Date.now() } }).learn || {});
     const n = area.lessons.length;
     const doneN = area.lessons.filter(x => l[x.id] !== undefined).length;
     const next = Math.max(0, area.lessons.findIndex(x => l[x.id] === undefined));
@@ -107,11 +108,21 @@ function LessonView({ lesson, idx, total, sound, onDone, onBack, onNext }: { les
                 {reward.kind && <div className="lv-rw"><span className={`sk on peel${reward.kind === 'gold' ? ' gold' : ''}`}><Emo e={lesson.ico} /></span><b>{T(reward.kind === 'gold' ? 'new_gold' : 'new_sticker')}</b></div>}
                 {reward.daily && <div className="lv-rw"><span className="sk on peel late"><Emo e={reward.daily} /></span><b>{T('and_daily')}</b></div>}
             </div>}
+            {ok && LANG === 'ar' && HOME[lesson.id] && <HomeChallenge id={lesson.id} sound={sound} />}
             <div className="lv-actions">
                 {!ok && <button type="button" className="oj-btn" onClick={() => { setPick(null); setTries(tries + 1); }}>{T('try_again')}</button>}
                 {onNext ? <button type="button" className="oj-btn oj-btn-go lv-go" onClick={onNext}>{T('next_lesson')}</button> : <button type="button" className="oj-btn oj-btn-go lv-go" onClick={onBack}>{T('ok')}</button>}
             </div>
         </div>}
         {(lesson.src || lesson.note) && <p className="lv-src">{lesson.src ? <>{T('src')}<a href={lesson.src.u} target="_blank" rel="noopener noreferrer">{lesson.src.t}</a></> : lesson.note}</p>}
+    </div>;
+}
+
+export function HomeChallenge({ id, sound }: { id: string; sound: boolean }) {
+    const [on, setOn] = useState(() => !!(load().homeDone || {})[id]);
+    return <div className={`lv-home${on ? ' on' : ''}`}>
+        <Emo e="🏠" className="lv-home-ico" />
+        <div className="lv-home-t"><b>{T('home_ch')}</b><p>{HOME[id]}</p></div>
+        <button type="button" className="lv-home-btn" aria-pressed={on} onClick={() => { const v = toggleHome(id); setOn(v); if (v) tone('ok', sound); }}>{on ? <><Emo e="✅" />{T('home_did')}</> : T('home_mark')}</button>
     </div>;
 }

@@ -1,4 +1,4 @@
-export type Save = { stories: Record<string, number>; puzzles: number; memory: number; visited: string[]; maker: Record<string, number>; learn?: Record<string, number>; lastPlace?: string; daily?: { last?: string; got?: string[] } };
+export type Save = { stories: Record<string, number>; puzzles: number; memory: number; visited: string[]; maker: Record<string, number>; learn?: Record<string, number>; lastPlace?: string; daily?: { last?: string; got?: string[] }; when?: Record<string, number>; homeDone?: Record<string, number>; kid?: string };
 const KEY = 'omar-site.v1';
 const empty = (): Save => ({ stories: {}, puzzles: 0, memory: 0, visited: [], maker: {} });
 export function load(): Save {
@@ -27,3 +27,6 @@ export function claimDaily(): string | null {
     save({ daily: { last: t, got: got.includes(pick) ? got : [...got, pick] } });
     return pick;
 }
+
+export const WEEK = 7 * 24 * 3600 * 1000;
+export function toggleHome(id: string): boolean { const h = { ...(load().homeDone || {}) }; if (h[id]) delete h[id]; else h[id] = Date.now(); save({ homeDone: h }); return !!h[id]; }

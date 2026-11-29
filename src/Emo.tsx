@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 export const emoKey = (e: string) => [...e].map(c => c.codePointAt(0)!.toString(16)).filter(h => h !== 'fe0f').join('-');
 
 export function Emo({ e, className = '', style }: { e: string; className?: string; style?: React.CSSProperties }) {
-    const [bad, setBad] = useState(false);
+    const [bad, setBad] = useState(() => /[\u{1F1E6}-\u{1F1FF}]/u.test(e)); // الأعلام مش موجودة في Fluent
     return <span className={`emo ${className}`} style={style} aria-hidden="true">
         {bad ? <span className="emo-txt">{e}</span> : <img src={`/emoji/${emoKey(e)}.webp`} alt="" decoding="async" draggable={false} onError={() => setBad(true)} />}
     </span>;

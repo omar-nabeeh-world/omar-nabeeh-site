@@ -5,6 +5,7 @@ import { AREAS } from './content';
 import { STORIES } from './Stories';
 import { DAILY, dailyState, gameStars, load } from './store';
 import { LANG, T } from './i18n';
+import { CardMaker } from './Week';
 
 const AT: Record<string, string> = { safety: 'a_saf', values: 'a_val', nature: 'a_nat', mech: 'a_mech', sport: 'a_sport', shop: 'a_shop', feel: 'a_feel', body: 'a_body', friends: 'a_friends', safe: 'a_safe', create: 'a_create' };
 // الملصق بيتكسب لما الطفل يجاوب صح (نجمتين أو ٣)
@@ -21,7 +22,7 @@ function Sticker({ e, on, label, sound, gold }: { e: string; on: boolean; label:
 }
 
 export function AlbumPage({ sound, onHome, go }: { sound: boolean; onHome: () => void; go: (p: string) => void }) {
-    const l = load().learn || {}; const d = dailyState(); const c = stickerCount(); const s = load(); const g = gameStars();
+    const l = load().learn || {}; const d = dailyState(); const c = stickerCount(); const s = load(); const g = gameStars(); const [card, setCard] = useState(false);
     const adv = [
         { e: '⭐', t: T('b1'), on: g.some(x => x > 0) || Object.values(s.stories).some(x => x > 0) || s.puzzles > 0 || s.memory > 0 },
         { e: '🏝️', t: T('b2'), on: g.length >= 6 && g.every(x => x > 0) },
@@ -35,8 +36,10 @@ export function AlbumPage({ sound, onHome, go }: { sound: boolean; onHome: () =>
         <header className="al-cover">
             <Emo e="📒" className="al-cover-ico" />
             <div><h1 className="pg-h">{T('album')}</h1><p className="pg-sub">{T('album_sub')}</p>
-                <div className="ap-prog" role="progressbar" aria-valuemin={0} aria-valuemax={c.total} aria-valuenow={c.got} aria-label={T('progress')}><i style={{ width: `${(c.got / c.total) * 100}%` }} /><span>{c.got} / {c.total}</span></div></div>
+                <div className="ap-prog" role="progressbar" aria-valuemin={0} aria-valuemax={c.total} aria-valuenow={c.got} aria-label={T('progress')}><i style={{ width: `${(c.got / c.total) * 100}%` }} /><span>{c.got} / {c.total}</span></div>
+                <button type="button" className="al-card-btn" onClick={() => setCard(true)}><Emo e="🏅" />{T('card_make')}</button></div>
         </header>
+        {card && <CardMaker onClose={() => setCard(false)} />}
         <div className={`al-daily${d.today ? ' got' : ''}`}>
             <div className="al-daily-sk">{d.today ? <Emo e={d.got[d.got.length - 1]} /> : <Emo e="🎁" />}</div>
             <div className="al-daily-t"><b>{T('daily')}</b><p>{d.today ? T('daily_got') : T('daily_wait')}</p></div>

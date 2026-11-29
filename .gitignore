@@ -1,0 +1,8 @@
+node_modules/
+dist/main.js
+dist/main.css
+dist/main.pub.js
+public/emoji/*.webp
+site/
+site.zip
+single/

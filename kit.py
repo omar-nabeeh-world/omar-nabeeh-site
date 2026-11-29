@@ -6,7 +6,7 @@ E=html.escape
 subprocess.run('npx esbuild src/content.ts --bundle --format=cjs --outfile=/tmp/content.cjs >/dev/null 2>&1 && node -e "console.log(JSON.stringify(require(\'/tmp/content.cjs\').AREAS))" > /tmp/areas.json',shell=True,check=True)
 AREAS=json.load(open('/tmp/areas.json'))
 QR=open('qr-home.svg',encoding='utf8').read()
-LINKS=[('/','الرئيسية'),('/library/','المكتبة'),('/game/','مغامرة بايثون'),('/kit/','عدة الفصل'),('/hourofai/','أسبوع ساعة الذكاء الاصطناعي'),('/parents/','للأهل'),('/about/','من نحن'),('/privacy/','الخصوصية')]
+LINKS=[('/','الرئيسية'),('/library/','المكتبة'),('/game/','مغامرة بايثون'),('/lessons/','كل الدروس'),('/kit/','عدة الفصل'),('/hourofai/','أسبوع ساعة الذكاء الاصطناعي'),('/parents/','للأهل'),('/about/','من نحن'),('/privacy/','الخصوصية')]
 NAV='<nav class="np" aria-label="القائمة الرئيسية">'+''.join('<a href="%s">%s</a>'%l for l in LINKS)+'</nav>'
 CSS='''@font-face{font-family:"Baloo Bhaijaan 2";font-display:swap;font-weight:400 800;src:url(/fonts/baloo-bhaijaan-2-arabic-wght-normal.woff2) format("woff2")}
 body{font-family:"Baloo Bhaijaan 2",system-ui,Segoe UI,Tahoma,sans-serif;max-width:820px;margin:0 auto;padding:20px;line-height:1.9;color:#22303a;background:#fff8e8;font-size:18px}

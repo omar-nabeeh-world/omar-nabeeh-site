@@ -124,3 +124,5 @@ with zipfile.ZipFile('site.zip','w',zipfile.ZIP_DEFLATED) as z:
     for r,_,fs in os.walk('site'):
         for f in fs:
             fp=os.path.join(r,f); z.write(fp,os.path.relpath(fp,'site'))
+import countries
+import passport

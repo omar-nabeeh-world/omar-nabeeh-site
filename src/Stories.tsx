@@ -2,12 +2,13 @@ import { Emo } from './Emo';
 import React, { useState } from 'react';
 import { Confetti, Nabeeh, Stars, tone } from './Game';
 import { load, save } from './store';
+import { cur } from './packs';
 
 type Choice = { label: string; to: string };
 type Node = { say: string; choices?: Choice[]; end?: { stars: number; lesson: string } };
 type Story = { id: string; icon: string; title: string; skill: string; start: string; nodes: Record<string, Node> };
 
-export const STORIES: Story[] = [
+const STORIES_EG: Story[] = [
     {
         id: 'money', icon: '💰', title: 'المصروف الغامض', skill: 'الفلوس', start: 'a',
         nodes: {
@@ -50,6 +51,7 @@ export const STORIES: Story[] = [
         },
     },
 ];
+export const STORIES: Story[] = cur(STORIES_EG);
 
 export function StoriesPage({ sound, onHome }: { sound: boolean; onHome: () => void }) {
     const [open, setOpen] = useState<string | null>(null);

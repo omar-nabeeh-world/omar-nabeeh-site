@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { FORM } from './Game';
 import { resetAll } from './store';
+import { CountryPicker } from './Country';
 
 type Pick = { name: string; ages: string; band: number; why: string; not: string; url: string; src: string };
 const PICKS: Pick[] = [
@@ -43,9 +44,10 @@ export function Parents({ onHome }: { onHome: () => void }) {
             <p className="pk-d">ملحوظة: دي أدوات مجانية بس. لسه مفيش ترشيح لمنتجات للشراء، وهنضيفها بعد مراجعة وبمعايير، ولو فيه أي عمولة هنقولها صراحة. السن اللي مكتوب "اقتراحنا" مش حد رسمي من الشركة.</p>
         </div>
 
+        <CountryPicker always />
         <div className="pa-card"><h3>معايير الترشيح عندنا</h3><ul>
             <li>مناسب لسن الطفل ومكتوب سبب واضح.</li><li>مفيش إعلانات مزعجة ولا مشتريات داخل التطبيق.</li>
-            <li>سطر "مش مناسب لو" مع كل ترشيح.</li><li>رابط المصدر الرسمي.</li><li>لو منتج فعلي: علامة جودة معتمدة وسعر بالجنيه، وإفصاح لو فيه عمولة.</li></ul></div>
+            <li>سطر "مش مناسب لو" مع كل ترشيح.</li><li>رابط المصدر الرسمي.</li><li>لو منتج فعلي: علامة جودة معتمدة وسعر بالعملة المحلية، وإفصاح لو فيه عمولة.</li></ul></div>
 
         <div className="pa-card"><h3>📺 شارك قناة عمر ونبيه مع طفلك في YouTube Kids</h3>
             <p className="pk-d">طريقة رسمية من يوتيوب: بتشارك القناة أو الفيديو من تطبيق يوتيوب على موبايلك لملف طفلك. المشاركة ممكن تخلّي الطفل يشوف فيديوهات مش موجودة عادةً في YouTube Kids.</p>

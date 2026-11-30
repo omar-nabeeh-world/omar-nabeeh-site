@@ -9,6 +9,7 @@ import { AREAS } from './content';
 import { Emo } from './Emo';
 import { WorldMap } from './Map';
 import { AlbumPage, AlbumTeaser } from './Album';
+import { CountryPicker } from './Country';
 import { WeekPage } from './Week';
 import type { Area } from './content';
 import { gameStars, load, resetAll } from './store';
@@ -49,6 +50,7 @@ function Home({ go, sound }: { go: (p: Page) => void; sound: boolean }) {
         <WorldMap places={worlds} go={p => go(p as Page)} sound={sound} title={T('h1')} greet={greet} omar={omarImg} />
         <section className="hm-areas"><h2 className="pg-h sm">{T('lib_areas')}</h2><div className="ar-chips">{AREAS.map(a => <button key={a.id} type="button" className="ar-chip" onClick={() => { tone('tap', sound); go(a.id as Page); }}><Emo e={a.ico} />{T(AREA_T[a.id])}</button>)}</div></section>
         <section className="hm-progress"><div className="hm-stars"><span>{T('stars')}</span><b>{total}</b><Stars n={Math.min(3, Math.ceil(total / 6))} /></div><AlbumTeaser go={() => go('album')} /><button type="button" className="wk-link" onClick={() => go('week')}><Emo e="📊" />{T('wk_title')} ←</button></section>
+        <CountryPicker />
         <section className="hm-about"><img src={channelImg} alt="عمر ونبيه على القناة" /><p>{T('about')}</p></section>
         <section className="hm-soc"><h2 className="pg-h sm">تابعنا</h2><Social /></section>
     </>;

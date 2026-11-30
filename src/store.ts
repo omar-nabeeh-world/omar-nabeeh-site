@@ -12,7 +12,7 @@ export function save(p: Partial<Save>): Save {
 export function gameStars(): number[] {
     try { const s = JSON.parse(localStorage.getItem('omar-journey.v1') || 'null'); return Array.isArray(s?.stars) ? s.stars : []; } catch { return []; }
 }
-export function resetAll() { try { localStorage.removeItem(KEY); localStorage.removeItem('omar-journey.v1'); } catch { /* */ } }
+export function resetAll() { try { localStorage.removeItem(KEY); localStorage.removeItem('omar-journey.v1'); localStorage.removeItem('omar-passport'); } catch { /* */ } }
 
 // ملصق المفاجأة اليومي: أول درس صح في اليوم بيدي ملصق من المجموعة دي
 export const DAILY = ['🦊', '🐼', '🦁', '🐯', '🐨', '🐸', '🐵', '🦄', '🐙', '🦋', '🐢', '🦉', '🐧', '🦒', '🐘', '🦓', '🐬', '🦜', '🐝', '🐞', '🦔', '🦩', '🐳', '🦕', '🐲', '🌈', '🚀', '🪐', '🍉', '🌻'];

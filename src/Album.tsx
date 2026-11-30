@@ -6,11 +6,12 @@ import { STORIES } from './Stories';
 import { DAILY, dailyState, gameStars, load } from './store';
 import { LANG, T } from './i18n';
 import { CardMaker } from './Week';
+import { Passport, passportCount, PASSPORT_TOTAL } from './Country';
 
 const AT: Record<string, string> = { safety: 'a_saf', values: 'a_val', nature: 'a_nat', mech: 'a_mech', sport: 'a_sport', shop: 'a_shop', feel: 'a_feel', body: 'a_body', friends: 'a_friends', safe: 'a_safe', create: 'a_create' };
 // الملصق بيتكسب لما الطفل يجاوب صح (نجمتين أو ٣)
 export const hasSticker = (v: number | undefined) => (v ?? 0) >= 2;
-export function stickerCount() { const l = load().learn || {}; const all = AREAS.flatMap(a => a.lessons); return { got: all.filter(x => hasSticker(l[x.id])).length + dailyState().got.length, total: all.length + DAILY.length }; }
+export function stickerCount() { const l = load().learn || {}; const all = AREAS.flatMap(a => a.lessons); return { got: all.filter(x => hasSticker(l[x.id])).length + dailyState().got.length + passportCount(), total: all.length + DAILY.length + PASSPORT_TOTAL }; }
 const tilt = (k: string) => ([...k].reduce((a, c) => a + c.charCodeAt(0), 0) % 7) - 3;
 
 function Sticker({ e, on, label, sound, gold }: { e: string; on: boolean; label: string; sound: boolean; gold?: boolean }) {
@@ -53,6 +54,7 @@ export function AlbumPage({ sound, onHome, go }: { sound: boolean; onHome: () =>
             </section>; })}
         <section className="al-sec"><h2 className="al-h"><Emo e="🎁" /><span>{T('surprise')}</span><em>{d.got.length}/{DAILY.length}</em></h2>
             <div className="al-grid">{DAILY.map(e => <Sticker key={e} e={e} on={d.got.includes(e)} label={T('daily')} sound={sound} />)}</div></section>
+        <Passport sound={sound} />
         <section className="al-sec"><h2 className="al-h"><Emo e="🏆" /><span>{T('adv_stickers')}</span><em>{adv.filter(x => x.on).length}/{adv.length}</em></h2>
             <div className="al-grid">{adv.map(x => <Sticker key={x.t} e={x.e} on={x.on} label={x.t} sound={sound} gold={x.on} />)}</div></section>
         <p className="pg-note"><Stars n={3} /> {T('gold_note')}</p>

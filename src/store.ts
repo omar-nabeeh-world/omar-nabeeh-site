@@ -1,4 +1,4 @@
-export type Save = { stories: Record<string, number>; puzzles: number; memory: number; visited: string[]; maker: Record<string, number>; learn?: Record<string, number>; lastPlace?: string; daily?: { last?: string; got?: string[] }; age?: string; when?: Record<string, number>; homeDone?: Record<string, number>; kid?: string };
+export type Save = { stories: Record<string, number>; puzzles: number; memory: number; play?: Record<string, number>; visited: string[]; maker: Record<string, number>; learn?: Record<string, number>; lastPlace?: string; daily?: { last?: string; got?: string[] }; age?: string; when?: Record<string, number>; homeDone?: Record<string, number>; kid?: string };
 const KEY = 'omar-site.v1';
 const empty = (): Save => ({ stories: {}, puzzles: 0, memory: 0, visited: [], maker: {} });
 export function load(): Save {

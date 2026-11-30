@@ -34,7 +34,7 @@ const GREETS = LANG !== 'ar' ? ['g1', 'g2', 'g3', 'g4', 'g5'].map(k => T(k)) : [
 function Home({ go, sound }: { go: (p: Page) => void; sound: boolean }) {
     const [greet] = useState(() => GREETS[Math.floor(Math.random() * GREETS.length)]);
     const g = gameStars(); const s = load();
-    const total = g.reduce((a, b) => a + b, 0) + Object.values(s.stories).reduce((a, b) => a + b, 0) + s.puzzles + s.memory;
+    const total = g.reduce((a, b) => a + b, 0) + Object.values(s.stories).reduce((a, b) => a + b, 0) + s.puzzles + s.memory + Object.values(s.play || {}).reduce((a, b) => a + b, 0);
     const worlds: { p: Page; ico: string; t: string; d: string; cls: string }[] = [
         { p: 'game', ico: '🏝️', t: T('w_game'), d: T('w_game_d'), cls: 'w-game' },
         { p: 'stories', ico: '📖', t: T('w_stories'), d: T('w_stories_d'), cls: 'w-story' },

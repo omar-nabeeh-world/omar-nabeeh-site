@@ -1,7 +1,8 @@
 import { Emo } from './Emo';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Confetti, Nabeeh, Stars, tone } from './Game';
-import { load, save } from './store';
+import { AGE, load, save } from './store';
+import { BugGame, OrderGame, SafeGame } from './Games2';
 
 type Q = { q: string; opts: string[]; a: number; why: string };
 const QS: Q[] = [
@@ -14,7 +15,7 @@ const QS: Q[] = [
 ];
 
 export function PuzzlesPage({ sound, onHome }: { sound: boolean; onHome: () => void }) {
-    const [mode, setMode] = useState<'menu' | 'quiz' | 'memory'>('menu');
+    const [mode, setMode] = useState<'menu' | 'quiz' | 'memory' | 'order' | 'safe' | 'bug'>('menu');
     const [best, setBest] = useState(() => load());
     return <section className="pz-page">
         <button type="button" className="oj-back" onClick={mode === 'menu' ? onHome : () => setMode('menu')}>{mode === 'menu' ? '← الرئيسية' : '← الألعاب'}</button>
@@ -22,8 +23,10 @@ export function PuzzlesPage({ sound, onHome }: { sound: boolean; onHome: () => v
         {mode === 'menu' && <div className="st-list">
             <button type="button" className="st-card" onClick={() => setMode('quiz')}><Emo e="🧩" className="st-ico" /><span className="st-t">ألغاز العقل</span><span className="st-s">٦ ألغاز نمط ومنطق</span>{best.puzzles > 0 ? <Stars n={best.puzzles} /> : <span className="st-new">ابدأ</span>}</button>
             <button type="button" className="st-card" onClick={() => setMode('memory')}><Emo e="🃏" className="st-ico" /><span className="st-t">ذاكرة الروبوت</span><span className="st-s">اقلب الكروت وطابق الأزواج</span>{best.memory > 0 ? <Stars n={best.memory} /> : <span className="st-new">ابدأ</span>}</button>
+            {([['order', '🔢', 'رتّب الخطوات', 'غسيل الإيدين وعبور الشارع وأوامر الروبوت'], ['safe', '🛡️', 'آمن ولا خطر؟', 'مواقف على النت والتصرف الصح'], ['bug', '🐞', 'صيد الأخطاء', 'دوس على الغلطة في كود بايثون']] as const).map(([id, ico, t, d]) => { const n = (best.play || {})[id] || 0; return <button key={id} type="button" className="st-card" onClick={() => setMode(id)}><Emo e={ico} className="st-ico" /><span className="st-t">{t}</span><span className="st-s">{d}</span>{n > 0 ? <Stars n={n} /> : <span className="st-new">ابدأ</span>}</button>; })}
         </div>}
         {mode === 'quiz' && <Quiz sound={sound} onDone={s => setBest(save({ puzzles: Math.max(load().puzzles, s) }))} />}
+        {(mode === 'order' || mode === 'safe' || mode === 'bug') && (() => { const G = mode === 'order' ? OrderGame : mode === 'safe' ? SafeGame : BugGame; return <G sound={sound} onDone={st => setBest(save({ play: { ...(load().play || {}), [mode]: Math.max((load().play || {})[mode] || 0, st) } }))} />; })()}
         {mode === 'memory' && <Memory sound={sound} onDone={s => setBest(save({ memory: Math.max(load().memory, s) }))} />}
     </section>;
 }
@@ -47,13 +50,32 @@ function Quiz({ sound, onDone }: { sound: boolean; onDone: (s: number) => void }
     </div>;
 }
 
-const FACES = ['🤖', '🧢', '⭐', '🚀', '💡', '🎮'];
+// ذاكرة الروبوت: كل جولة بتتوزع من جديد، بموضوع مختلف وعدد كروت حسب المستوى.
+const THEMES: { id: string; name: string; faces: string[] }[] = [
+    { id: 'space', name: 'فضاء وروبوتات', faces: ['🤖', '🚀', '🛸', '🌙', '⭐', '🪐', '☄️', '👾', '🔭', '🛰️', '🌍', '☀️'] },
+    { id: 'animals', name: 'حيوانات', faces: ['🐱', '🐶', '🐰', '🦁', '🐼', '🐸', '🐧', '🦊', '🐢', '🐙', '🦋', '🐬'] },
+    { id: 'food', name: 'أكل وفاكهة', faces: ['🍎', '🍌', '🍇', '🍓', '🍉', '🍕', '🍪', '🥕', '🍩', '🍋', '🥑', '🍒'] },
+    { id: 'sport', name: 'رياضة', faces: ['⚽', '🏀', '🎾', '🏐', '🏓', '🥋', '🏊', '🚴', '⛳', '🏸', '🥅', '🏆'] },
+    { id: 'maker', name: 'صنّاع وكود', faces: ['💡', '🔋', '🧲', '⚙️', '🔧', '💻', '🎮', '🔌', '📡', '🧪', '🔬', '🧢'] },
+    { id: 'ride', name: 'مواصلات', faces: ['🚗', '🚌', '🚲', '✈️', '🚂', '⛵', '🚁', '🛵', '🚜', '🚒', '🛶', '🚀'] },
+];
+const LEVELS = [{ id: 0, name: 'سهل', pairs: 6, cols: 4 }, { id: 1, name: 'وسط', pairs: 8, cols: 4 }, { id: 2, name: 'صعب', pairs: 10, cols: 5 }];
+const shuffle = <T,>(a: T[]): T[] => { const d = [...a]; for (let i = d.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; } return d; };
+const defLevel = () => { try { const v = localStorage.getItem('omar-mem-level'); if (v === '0' || v === '1' || v === '2') return +v; } catch { /* optional */ } return AGE === '6-8' ? 0 : AGE === 'teens' ? 2 : 1; };
+
 function Memory({ sound, onDone }: { sound: boolean; onDone: (s: number) => void }) {
-    const deck = useMemo(() => { const d = [...FACES, ...FACES].map((f, i) => ({ f, id: i })); for (let i = d.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [d[i], d[j]] = [d[j], d[i]]; } return d; }, []);
+    const [level, setLevel] = useState(defLevel);
+    const [round, setRound] = useState(0);
+    const [last, setLast] = useState('');
+    const theme = useMemo(() => { const pool = THEMES.filter(t => t.id !== last); return pool[Math.floor(Math.random() * pool.length)]; }, [round]);
+    const L = LEVELS[level];
+    const deck = useMemo(() => { const faces = shuffle(theme.faces).slice(0, L.pairs); return shuffle([...faces, ...faces].map((f, i) => ({ f, id: i }))); }, [round, level]);
     const [open, setOpen] = useState<number[]>([]); const [got, setGot] = useState<number[]>([]); const [moves, setMoves] = useState(0);
     const lock = useRef(false);
     const win = got.length === deck.length;
-    const stars = moves <= 8 ? 3 : moves <= 12 ? 2 : 1;
+    const t3 = Math.round(L.pairs * 1.35), t2 = L.pairs * 2;
+    const stars = moves <= t3 ? 3 : moves <= t2 ? 2 : 1;
+    const deal = (lv: number, nextRound = true) => { lock.current = false; setOpen([]); setGot([]); setMoves(0); setLevel(lv); try { localStorage.setItem('omar-mem-level', String(lv)); } catch { /* optional */ } if (nextRound) { setLast(theme.id); setRound(r => r + 1); } };
     useEffect(() => { if (win) { tone('win', sound); onDone(stars); } }, [win]);
     const flip = (i: number) => {
         if (lock.current || open.includes(i) || got.includes(i)) return;
@@ -66,10 +88,12 @@ function Memory({ sound, onDone }: { sound: boolean; onDone: (s: number) => void
         }
     };
     return <div>
-        <div className="pz-prog">حركات: {moves}</div>
-        <div className="mm-grid">{deck.map((c, i) => { const up = open.includes(i) || got.includes(i);
+        <div className="mm-bar"><div className="mm-lv" role="group" aria-label="المستوى">{LEVELS.map(l => <button key={l.id} type="button" aria-pressed={level === l.id} onClick={() => { if (l.id !== level) deal(l.id); }}>{l.name}</button>)}</div>
+            <span className="mm-th">{theme.name}</span></div>
+        <div className="pz-prog">حركات: {moves} · أزواج: {got.length / 2}/{L.pairs}</div>
+        <div className="mm-grid" style={{ gridTemplateColumns: `repeat(${L.cols}, 1fr)` }}>{deck.map((c, i) => { const up = open.includes(i) || got.includes(i);
             return <button key={c.id} type="button" className={`mm-card${up ? ' up' : ''}${got.includes(i) ? ' got' : ''}`} onClick={() => flip(i)} aria-label={up ? c.f : 'كارت مقلوب'}><span>{up ? c.f : '❓'}</span></button>; })}</div>
-        {win && <div className="st-end"><Confetti /><Stars n={stars} big /><p className="st-lesson">خلصت في {moves} حركة. أقل من ٨ حركات = ٣ نجوم!</p>
-            <div className="oj-actions"><button type="button" className="oj-btn oj-btn-go" onClick={() => location.reload()}>لعب تاني ↺</button></div></div>}
+        {win && <div className="st-end"><Confetti /><Stars n={stars} big /><p className="st-lesson">خلصت في {moves} حركة. أقل من {t3 + 1} حركة = ٣ نجوم!</p>
+            <div className="oj-actions"><button type="button" className="oj-btn oj-btn-go" onClick={() => deal(level)}>لعب تاني بكروت جديدة ↺</button></div></div>}
     </div>;
 }

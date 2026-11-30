@@ -705,3 +705,11 @@ html[data-mode="teen"] .age-btn.on { background: var(--brand); color: #06202a; }
 .ar-chip:hover, .ar-chip:active { background: #16404b; color: #fff; }
 @media (min-width: 700px) { .wk-grid { grid-template-columns: repeat(4, 1fr); } .wk-grid > li:first-child { grid-column: span 2; } .wk-grid > li:last-child { grid-column: span 3; } .ar-chips { grid-template-columns: repeat(4, 1fr); } .wk, .hm-areas { max-width: 980px; margin-inline: auto; } }
 @media (prefers-reduced-motion: reduce) { .wk-nb, .wk-leds i { animation: none; } }
+
+.soc { display: flex; flex-wrap: wrap; gap: 10px; }
+.soc-b { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 8px 22px; border-radius: 999px; font-weight: 800; font-size: 16px; color: #fff; text-decoration: none; box-shadow: 0 4px 0 rgba(0,0,0,.25); }
+.soc-b .emo { font-size: 22px; } .soc-b:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,.25); }
+.soc-b:focus-visible { outline: 4px solid #ffd54a; outline-offset: 3px; }
+.soc-yt { background: #c4302b; } .soc-ig { background: #b0307a; }
+.hm-soc { margin: 18px 8px 0; padding: 0 8px; } .hm-soc .pg-h.sm { margin: 0 0 10px; }
+.soc-foot { margin: 12px 0 4px; }

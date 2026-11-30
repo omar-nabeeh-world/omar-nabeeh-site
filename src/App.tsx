@@ -50,10 +50,19 @@ function Home({ go, sound }: { go: (p: Page) => void; sound: boolean }) {
         <section className="hm-areas"><h2 className="pg-h sm">{T('lib_areas')}</h2><div className="ar-chips">{AREAS.map(a => <button key={a.id} type="button" className="ar-chip" onClick={() => { tone('tap', sound); go(a.id as Page); }}><Emo e={a.ico} />{T(AREA_T[a.id])}</button>)}</div></section>
         <section className="hm-progress"><div className="hm-stars"><span>{T('stars')}</span><b>{total}</b><Stars n={Math.min(3, Math.ceil(total / 6))} /></div><AlbumTeaser go={() => go('album')} /><button type="button" className="wk-link" onClick={() => go('week')}><Emo e="📊" />{T('wk_title')} ←</button></section>
         <section className="hm-about"><img src={channelImg} alt="عمر ونبيه على القناة" /><p>{T('about')}</p></section>
+        <section className="hm-soc"><h2 className="pg-h sm">تابعنا</h2><Social /></section>
     </>;
 }
 
 const CHANNEL = 'https://www.youtube.com/channel/UCYwkaDBmpEuqnHOly_V2oiA';
+const IG = 'https://www.instagram.com/shatoorcode/';
+function Social({ className = '' }: { className?: string }) {
+    return <div className={`soc ${className}`}>
+        <a className="soc-b soc-yt" href={CHANNEL} target="_blank" rel="noopener noreferrer" aria-label="قناة عمر ونبيه على يوتيوب (بتفتح في تبويب جديد)"><Emo e="📺" />يوتيوب</a>
+        <a className="soc-b soc-ig" href={IG} target="_blank" rel="noopener noreferrer" aria-label="حساب عمر ونبيه على إنستجرام (بيفتح في تبويب جديد)"><Emo e="📷" />إنستجرام</a>
+    </div>;
+}
+
 import { VIDEOS, VideoEmbed } from './videos';
 function Videos({ onHome }: { onHome: () => void }) {
     return <section className="st-page"><button type="button" className="oj-back" onClick={onHome}>← الرئيسية</button>
@@ -118,6 +127,7 @@ export function App() {
                 <div className="sf-brand">
                     <div className="sf-logo"><img src="/icons/icon-192.png" alt="" width="56" height="56" /><b>{T('kicker')}</b></div>
                     <p>{T('foot')}</p>
+                    <Social className="soc-foot" />
                     <ul className="sf-promise">{[['🎁', 'p_free'], ['🚫', 'p_noads'], ['🔒', 'p_noacc']].map(([e, k]) => <li key={k}><Emo e={e} />{T(k)}</li>)}</ul>
                 </div>
                 <nav className="sf-lib" aria-label={T('n_lib')}>

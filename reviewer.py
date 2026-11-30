@@ -9,7 +9,7 @@ a=s.index("= ",a)+2; b=s.index(";\nexport const PACK")
 ALL=json.loads(s[a:b])
 X={
 ("sa","sa5"):[("المنصة الوطنية: أرقام الطوارئ","https://my.gov.sa/ar/emergency-contact"),("وزارة الداخلية السعودية","https://www.moi.gov.sa/"),("عكاظ، نقلاً عن وزارة الداخلية: ٩١١ في مكة والمدينة والرياض والشرقية، و٩٩٩ لباقي المناطق","https://www.okaz.com.sa/local/na/2274180")],
-("sa","s3"):[("هيئة الاتصالات: الخطة الوطنية للترقيم","https://www.cst.gov.sa/about/Numbering"),("Child Helpline International: خط ١١٦١١١ (ساعات العمل)","https://childhelplineinternational.org/saudi-arabia-saudi-child-helpline-116111/")],
+("sa","s3"):[("هيئة الاتصالات: الخطة الوطنية للترقيم","https://www.cst.gov.sa/about/Numbering"),("tdry-ksa.com: خط مساندة الطفل (مجاني)","https://www.tdry-ksa.com/service/122")],
 ("ma","sa5"):[("الخارجية الفرنسية: أرقام مفيدة","https://www.diplomatie.gouv.fr/fr/information-par-pays/maroc/conseils-aux-voyageurs-contacts-utiles"),("السفارة الفرنسية في المغرب: حالات الطوارئ","https://ma.diplomatie.gouv.fr/ar/urgence"),("السفارة الألمانية في الرباط: أرقام الطوارئ","https://rabat.diplo.de/ma-de/ueber-uns/notfallnummern-seite-150727-1754186"),("المجلس الاقتصادي والاجتماعي والبيئي (CESE): ١٥ و١٤١","https://www.cese.ma/media/2024/06/ASA-C3-092022-68-7254bis-fr.pdf")],
 ("ma","s3"):[("المرصد الوطني لحقوق الطفل (ONDE): ٢٥١١","https://2511.ma/")],
 }

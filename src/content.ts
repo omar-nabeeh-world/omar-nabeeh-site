@@ -1,3 +1,4 @@
+import { PACK, cur, COUNTRY } from './packs';
 // المحتوى القابل للتعديل: كل درس هنا نص بسيط. كل معلومة علمية لازم ليها مصدر.
 export type Lesson = { id: string; ico: string; title: string; sub: string; cards: string[]; q: string; opts: string[]; a: number; why: string; src?: { t: string; u: string }; note?: string };
 export type Area = { id: 'safety' | 'values' | 'nature' | 'mech' | 'sport' | 'shop' | 'feel' | 'body' | 'friends' | 'safe' | 'create'; ico: string; title: string; intro: string; review?: string; lessons: Lesson[] };
@@ -504,3 +505,5 @@ export const AREAS: Area[] = [
         ],
     },
 ];
+
+if (COUNTRY !== 'eg') for (const a of AREAS) a.lessons = a.lessons.map(x => cur(PACK[x.id] ? { ...x, src: undefined, note: undefined, ...PACK[x.id] } : x));

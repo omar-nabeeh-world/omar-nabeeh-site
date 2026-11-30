@@ -285,7 +285,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px soli
   .st-list { grid-template-columns: repeat(3, 1fr); }
 }
 @media (max-width: 420px) {
-  .brand span { font-size: 16px; }
+  .brand { min-width: 0; gap: 8px; } .brand span { font-size: 15px; white-space: normal; line-height: 1.2; }
   .lang-menu summary { padding: 0 10px; font-size: 13px; }
   .hm-hero { flex-direction: column-reverse; align-items: stretch; padding: 20px 18px 0; }
   .hm-chars { align-self: center; width: 200px; height: 170px; }
@@ -669,3 +669,7 @@ html[data-mode="teen"] .wk-stat b { color: #6fdbe8; }
 .age-note { margin: 0 12px 14px; color: var(--muted); font-size: 14px; line-height: 1.6; }
 html[data-mode="teen"] .age-btn { background: transparent; }
 html[data-mode="teen"] .age-btn.on { background: var(--brand); color: #06202a; }
+
+.wm-nbface { display: inline-flex; align-items: center; justify-content: center; overflow: hidden; background: #e8f6f8; flex: none; }
+.wm-nbface svg { width: 86%; height: 86%; }
+@media (max-width: 420px) { .brand span { white-space: normal; text-overflow: clip; overflow: visible; font-size: 14px; line-height: 1.15; max-width: 92px; } }

@@ -65,7 +65,7 @@ export function WorldMap({ places, go, sound, title, greet, omar }: { places: Pl
         </svg>
         <div className="wm-cloud c1" aria-hidden="true" /><div className="wm-cloud c2" aria-hidden="true" /><div className="wm-cloud c3" aria-hidden="true" />
         {L.deco.map(([e, x, y, s], i) => <Emo key={i} e={e} className={`wm-deco d${i}`} style={{ ...pos([x, y]), width: `${(s / L.w) * 100}%` }} />)}
-        <div className="wm-title">{omar && <img className="wm-omar" src={omar} alt="عمر" />}<div><h1 className="oj-h1">{title}</h1><p className="wm-greet">{greet}</p></div></div>
+        <div className="wm-title">{greet.includes('نبيه') ? <span className="wm-omar wm-nbface" aria-hidden="true"><Nabeeh small /></span> : omar && <img className="wm-omar" src={omar} alt="عمر" />}<div><h1 className="oj-h1">{title}</h1><p className="wm-greet">{greet}</p></div></div>
         {places.map((pl, i) => <button key={pl.p} type="button" className={`wm-place${i === last ? ' is-here' : ''}`} style={pos(L.pts[i])} onClick={() => pick(pl.p)}>
             <span className="wm-pad"><Emo e={pl.ico} /></span>
             <span className="wm-label"><b>{pl.t}</b>{!tall && <small>{pl.d}</small>}</span>

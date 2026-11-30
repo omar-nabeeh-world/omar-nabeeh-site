@@ -6,7 +6,7 @@ E=html.escape
 subprocess.run('npx esbuild src/content.ts --bundle --format=cjs --outfile=/tmp/content.cjs >/dev/null 2>&1 && node -e "console.log(JSON.stringify(require(\'/tmp/content.cjs\').AREAS))" > /tmp/areas.json',shell=True,check=True)
 AREAS=json.load(open('/tmp/areas.json'))
 QR=open('qr-home.svg',encoding='utf8').read()
-LINKS=[('/','الرئيسية'),('/library/','المكتبة'),('/game/','مغامرة بايثون'),('/lessons/','كل الدروس'),('/kit/','عدة الفصل'),('/hourofai/','أسبوع ساعة الذكاء الاصطناعي'),('/parents/','للأهل'),('/about/','من نحن'),('/privacy/','الخصوصية')]
+LINKS=[('/','الرئيسية'),('/library/','المكتبة'),('/game/','مغامرة بايثون'),('/lessons/','كل الدروس'),('/kit/','عدة الفصل'),('/hourofai/','أسبوع ساعة الذكاء الاصطناعي'),('/hourofcode-plan/','خطة ساعة كود'),('/parents/','للأهل'),('/about/','من نحن'),('/privacy/','الخصوصية')]
 NAV='<nav class="np" aria-label="القائمة الرئيسية">'+''.join('<a href="%s">%s</a>'%l for l in LINKS)+'</nav>'
 CSS='''@font-face{font-family:"Baloo Bhaijaan 2";font-display:swap;font-weight:400 800;src:url(/fonts/baloo-bhaijaan-2-arabic-wght-normal.woff2) format("woff2")}
 body{font-family:"Baloo Bhaijaan 2",system-ui,Segoe UI,Tahoma,sans-serif;max-width:820px;margin:0 auto;padding:20px;line-height:1.9;color:#22303a;background:#fff8e8;font-size:18px}
@@ -84,10 +84,13 @@ hai='''<p>ساعة الذكاء الاصطناعي (Hour of AI) حركة تعل�
 <li><b>١٠ دقايق: اسأل قبل ما تصدّق.</b> درس «إعلان ولا معلومة؟» من <a href="/safety/">أمان النت</a>: إزاي نتأكد من خبر قبل ما نصدقه، وده مهم لأي أداة بتجاوب.</li>
 <li><b>٥ دقايق: شهادة وتلخيص.</b> كل طفل يقول حاجة واحدة اتعلمها، وتطبعوا <a href="/kit/">الشهادة</a>.</li></ol>
 <h2>دليل المعلم أو ولي الأمر</h2>
-<ul><li>جهاز واحد لكل طفل أو اتنين. الموقع يشتغل من غير نت بعد أول فتحة لو اتثبّت كتطبيق.</li><li>مفيش حسابات ولا بيانات للأطفال: ملف <a href="/privacy/">الخصوصية</a>.</li><li>القرار للكبير: أي تسجيل أو نشر على الإنترنت يكون مع ولي الأمر (درس «قبل ما تعمل قناة» في <a href="/create/">صنّاع المحتوى</a>).</li><li>لو عايزين أنشطة الذكاء الاصطناعي نفسها، افتحوها من <a href="https://hourofai.org/">hourofai.org</a> مباشرة.</li><li>الأوراق المطبوعة (ورق عمل وشهادة وملصق): <a href="/kit/">عدة الفصل</a>.</li></ul>
+<ul><li>جهاز واحد لكل طفل أو اتنين. الموقع يشتغل من غير نت بعد أول فتحة لو اتثبّت كتطبيق.</li><li>مفيش حسابات ولا بيانات للأطفال: ملف <a href="/privacy/">الخصوصية</a>.</li><li>القرار للكبير: أي تسجيل أو نشر على الإنترنت يكون مع ولي الأمر (درس «قبل ما تعمل قناة» في <a href="/create/">صنّاع المحتوى</a>).</li><li>لو عايزين أنشطة الذكاء الاصطناعي نفسها، افتحوها من <a href="https://hourofai.org/">hourofai.org</a> مباشرة.</li><li>الأوراق المطبوعة (ورق عمل وشهادة وملصق): <a href="/kit/">عدة الفصل</a>.</li><li>خطة ساعة كود قابلة للطباعة مع نبيه: <a href="/hourofcode-plan/">خطة المعلم</a>.</li></ul>
 <h2>English summary</h2><p dir="ltr" style="text-align:left">Hour of AI is run by CodeAI (formerly Code.org). Its how-to guide suggests Computer Science Education Week, December 7 to 11, 2026, and says an Hour of AI works any time of year (<a href="%s">source</a>). This page is our own 60-minute path built from lessons already on this site; official activities are at <a href="https://hourofai.org/">hourofai.org</a>. No accounts, no data collected from children.</p>'''%(H1,H1)
 page('/hourofai/','أسبوع ساعة الذكاء الاصطناعي | عالم عمر ونبيه','ساعة مقترحة من دروس الموقع لأسبوع Hour of AI من ٧ لـ١١ ديسمبر ٢٠٢٦، مع دليل للمعلم وولي الأمر.',hai)
+from urllib.parse import quote
+plan=open('plan_hoc.html',encoding='utf8').read().replace('@@URL@@',quote(B+'/hourofcode-plan/',safe=''))
+page('/hourofcode-plan/','خطة ساعة كود مع نبيه | للمعلمين | عالم عمر ونبيه','خطة قابلة للطباعة لساعة كود بالعربي المصري (٦٠ دقيقة) مع الروبوت نبيه ومغامرة بايثون، للمعلمين والأهل، من غير حسابات.',plan)
 sm=open('site/sitemap.xml',encoding='utf8').read()
-sm=sm.replace('</urlset>',''.join('<url><loc>%s/%s/</loc></url>\n'%(B,x) for x in ('kit','hourofai'))+'</urlset>')
+sm=sm.replace('</urlset>',''.join('<url><loc>%s/%s/</loc></url>\n'%(B,x) for x in ('kit','hourofai','hourofcode-plan'))+'</urlset>')
 open('site/sitemap.xml','w',encoding='utf8').write(sm)
 print('kit pages ok')

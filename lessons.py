@@ -16,6 +16,10 @@ def page(path,title,desc,body,h1):
        '<link rel="canonical" href="%s"><meta name="robots" content="index,follow">'
        '<meta property="og:type" content="article"><meta property="og:site_name" content="عالم عمر ونبيه"><meta property="og:locale" content="ar_EG"><meta property="og:title" content="%s"><meta property="og:description" content="%s"><meta property="og:url" content="%s"><meta property="og:image" content="%s/icons/icon-512.png">'
        '<meta name="twitter:card" content="summary"><style>%s</style></head><body>%s<main><h1>%s</h1>%s</main><footer>عالم عمر ونبيه: مجاني، من غير حسابات، ومن غير بيع أو عمولات أو إعلانات. جميع الحقوق محفوظة.</footer></body></html>')%(E(title),E(desc),url,E(title),E(desc),url,B,CSS,NAV,E(h1),body)
+    if path!='/lessons/':
+        from urllib.parse import quote
+        gc='<p style="margin-top:18px"><a href="https://classroom.google.com/share?url=%s" target="_blank" rel="noopener noreferrer" aria-label="شارك الصفحة دي مع فصلك على Google Classroom (بتفتح في تبويب جديد)" style="display:inline-block;background:#0f7b5f;color:#fff;font-weight:800;padding:10px 20px;border-radius:999px;text-decoration:none">📚 للمعلمين: شارك مع Google Classroom</a><br><small>الرابط بيفتح Google Classroom في تبويب جديد، ومفيش سكريبت من جوجل بيتحمل في صفحتنا.</small></p>'%quote(url,safe='')
+        h=h.replace('</main>',gc+'</main>',1)
     d='site/'+path.strip('/'); os.makedirs(d,exist_ok=True)
     open(d+'/index.html','w',encoding='utf8').write(h)
 urls=[]; idx=''

@@ -11,7 +11,7 @@ for r, _, fs in os.walk('site'):
     for f in fs:
         if f == 'index.html':
             p = os.path.relpath(r, 'site')
-            pages.append('/' if p == '.' else '/' + p + '/')
+            if not p.startswith('preview'): pages.append('/' if p == '.' else '/' + p + '/')
 pages.sort()
 
 home = open('site/index.html', encoding='utf8').read()

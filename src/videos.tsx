@@ -17,6 +17,9 @@ export const VIDEOS: Vid[] = [
     { id: 'DoyAca7bdnA', title: 'dictionary: القاموس', at: '2026-12-07T19:00:00+02:00' },
     { id: 'pvG2Z25fMSE', title: 'for على قايمة', at: '2026-12-08T19:00:00+02:00' },
     { id: '2cZ5PkN_rJo', title: 'كويز: input و if', at: '2026-12-09T19:00:00+02:00' },
+    { id: 'Xggh2bAnfEk', title: 'elif: أكتر من اختيار', at: '2026-12-10T19:00:00+02:00' },
+    { id: '7RKxZcCxcQA', title: 'مراجعة: كل اللي اتعلمناه', at: '2026-12-11T19:00:00+02:00' },
+    { id: 'XUf6XHyBfck', title: 'break: نوقف التكرار', at: '2026-12-12T19:00:00+02:00' },
 ];
 export const live = (v: Vid) => Date.now() >= Date.parse(v.at);
 export const levelVideo = (level: number) => VIDEOS.find(v => v.level === level && live(v));

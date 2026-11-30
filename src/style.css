@@ -867,3 +867,6 @@ html[data-mode="teen"] .pz-prog { color: #a8bcc4; }
 html[data-mode="teen"] .st-choice:disabled { opacity: 1; }
 html[data-mode="teen"] .g2-sy, html[data-mode="teen"] .g2-sy.btn { filter: brightness(1.5) saturate(.85); }
 html[data-mode="teen"] .g2-piece:disabled { opacity: .6; }
+.mn-notes { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 10px 0; }
+.mn-note { min-width: 70px; padding: 10px 12px; border-radius: 10px; background: #e8f6ec; border: 2px solid #2ea36b; color: #14532d; font-weight: 800; text-align: center; box-shadow: var(--shadow); }
+html[data-mode="teen"] .mn-note { background: #123424; color: #bff0d0; border-color: #2fb36b; }

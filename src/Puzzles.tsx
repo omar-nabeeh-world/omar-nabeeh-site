@@ -2,7 +2,7 @@ import { Emo } from './Emo';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Confetti, Nabeeh, Stars, tone } from './Game';
 import { AGE, load, save } from './store';
-import { BugGame, BuildGame, CodeCards, OrderGame, PatternGame, SafeGame, SpotGame } from './Games2';
+import { BugGame, BuildGame, CodeCards, OrderGame, PatternGame, SafeGame, SpotGame, MoneyGame } from './Games2';
 
 type Q = { q: string; opts: string[]; a: number; why: string };
 const QS: Q[] = [
@@ -15,7 +15,7 @@ const QS: Q[] = [
 ];
 
 export function PuzzlesPage({ sound, onHome }: { sound: boolean; onHome: () => void }) {
-    const [mode, setMode] = useState<'menu' | 'quiz' | 'memory' | 'order' | 'safe' | 'bug' | 'cards' | 'pattern' | 'build' | 'diff'>('menu');
+    const [mode, setMode] = useState<'menu' | 'quiz' | 'memory' | 'order' | 'safe' | 'bug' | 'cards' | 'pattern' | 'build' | 'diff' | 'money'>('menu');
     const [best, setBest] = useState(() => load());
     return <section className="pz-page">
         <button type="button" className="oj-back" onClick={mode === 'menu' ? onHome : () => setMode('menu')}>{mode === 'menu' ? '← الرئيسية' : '← الألعاب'}</button>
@@ -23,10 +23,10 @@ export function PuzzlesPage({ sound, onHome }: { sound: boolean; onHome: () => v
         {mode === 'menu' && <div className="st-list">
             <button type="button" className="st-card" onClick={() => setMode('quiz')}><Emo e="🧩" className="st-ico" /><span className="st-t">ألغاز العقل</span><span className="st-s">٦ ألغاز نمط ومنطق</span>{best.puzzles > 0 ? <Stars n={best.puzzles} /> : <span className="st-new">ابدأ</span>}</button>
             <button type="button" className="st-card" onClick={() => setMode('memory')}><Emo e="🃏" className="st-ico" /><span className="st-t">ذاكرة الروبوت</span><span className="st-s">اقلب الكروت وطابق الأزواج</span>{best.memory > 0 ? <Stars n={best.memory} /> : <span className="st-new">ابدأ</span>}</button>
-            {([['order', '🔢', 'رتّب الخطوات', 'غسيل الإيدين وعبور الشارع وأوامر الروبوت'], ['safe', '🛡️', 'آمن ولا خطر؟', 'مواقف على النت والتصرف الصح'], ['bug', '🐞', 'صيد الأخطاء', 'دوس على الغلطة في كود بايثون'], ['cards', '🃏', 'كروت الكود', 'طابق الأمر مع ناتجه'], ['pattern', '🔷', 'نبيه بيسأل', 'كمّل النمط اللي بيتكرر'], ['build', '🧱', 'ركّب الأمر', 'رتّب كلمات بايثون المتلخبطة'], ['diff', '🔍', 'لقط الفروقات', '٥ فروق بين صورتين لعمر ونبيه']] as const).map(([id, ico, t, d]) => { const n = (best.play || {})[id] || 0; return <button key={id} type="button" className="st-card" onClick={() => setMode(id)}><Emo e={ico} className="st-ico" /><span className="st-t">{t}</span><span className="st-s">{d}</span>{n > 0 ? <Stars n={n} /> : <span className="st-new">ابدأ</span>}</button>; })}
+            {([['order', '🔢', 'رتّب الخطوات', 'غسيل الإيدين وعبور الشارع وأوامر الروبوت'], ['safe', '🛡️', 'آمن ولا خطر؟', 'مواقف على النت والتصرف الصح'], ['bug', '🐞', 'صيد الأخطاء', 'دوس على الغلطة في كود بايثون'], ['cards', '🃏', 'كروت الكود', 'طابق الأمر مع ناتجه'], ['pattern', '🔷', 'نبيه بيسأل', 'كمّل النمط اللي بيتكرر'], ['build', '🧱', 'ركّب الأمر', 'رتّب كلمات بايثون المتلخبطة'], ['diff', '🔍', 'لقط الفروقات', '٥ فروق بين صورتين لعمر ونبيه'], ['money', '💰', 'الفلوس والفكّة', 'اجمع الجنيهات واحسب الباقي ووفّر']] as const).map(([id, ico, t, d]) => { const n = (best.play || {})[id] || 0; return <button key={id} type="button" className="st-card" onClick={() => setMode(id)}><Emo e={ico} className="st-ico" /><span className="st-t">{t}</span><span className="st-s">{d}</span>{n > 0 ? <Stars n={n} /> : <span className="st-new">ابدأ</span>}</button>; })}
         </div>}
         {mode === 'quiz' && <Quiz sound={sound} onDone={s => setBest(save({ puzzles: Math.max(load().puzzles, s) }))} />}
-        {(mode === 'order' || mode === 'safe' || mode === 'bug' || mode === 'cards' || mode === 'pattern' || mode === 'build' || mode === 'diff') && (() => { const G = { order: OrderGame, safe: SafeGame, bug: BugGame, cards: CodeCards, pattern: PatternGame, build: BuildGame, diff: SpotGame }[mode]; return <G sound={sound} onDone={st => setBest(save({ play: { ...(load().play || {}), [mode]: Math.max((load().play || {})[mode] || 0, st) } }))} />; })()}
+        {(mode === 'order' || mode === 'safe' || mode === 'bug' || mode === 'cards' || mode === 'pattern' || mode === 'build' || mode === 'diff' || mode === 'money') && (() => { const G = { order: OrderGame, safe: SafeGame, bug: BugGame, cards: CodeCards, pattern: PatternGame, build: BuildGame, diff: SpotGame, money: MoneyGame }[mode]; return <G sound={sound} onDone={st => setBest(save({ play: { ...(load().play || {}), [mode]: Math.max((load().play || {})[mode] || 0, st) } }))} />; })()}
         {mode === 'memory' && <Memory sound={sound} onDone={s => setBest(save({ memory: Math.max(load().memory, s) }))} />}
     </section>;
 }

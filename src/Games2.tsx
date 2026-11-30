@@ -418,3 +418,56 @@ export function SpotGame({ sound, onDone }: { sound: boolean; onDone: (s: number
         {no && <p className="pz-why" role="status"><b>مش هنا. </b>بُص تاني كويس، الفروق صغيرة.</p>}
     </div>;
 }
+
+// ---------- ٨) الفلوس والفكّة ----------
+// الفئات من صفحة البنك المركزي المصري الرسمية عن فئات العملة.
+const CBE: Src = { t: 'Central Bank of Egypt: Denominations', u: 'https://www.cbe.org.eg/en/banknote/banknote-issuance/denominations' };
+const ar = (n: number) => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[+d]);
+const NOTES = [1, 5, 10, 20, 50];
+type MQ = { kind: string; text: string; notes?: number[]; choices: number[]; answer: number; why: string };
+const mkChoices = (ans: number, deltas: number[]): number[] => {
+    const s = new Set<number>([ans]);
+    for (const d of shuffle(deltas)) { if (s.size >= 3) break; const v = ans + d; if (v > 0 && !s.has(v)) s.add(v); }
+    return shuffle([...s]);
+};
+const genSum = (): MQ => {
+    const k = 2 + Math.floor(Math.random() * 3);
+    const notes = Array.from({ length: k }, () => NOTES[Math.floor(Math.random() * NOTES.length)]);
+    const sum = notes.reduce((a, b) => a + b, 0);
+    return { kind: 'sum', notes, text: 'نبيه جمع الجنيهات دي. المجموع كام جنيه؟', choices: mkChoices(sum, [-20, -10, -5, -2, -1, 1, 2, 5, 10, 20]), answer: sum, why: notes.map(ar).join(' + ') + ' = ' + ar(sum) };
+};
+const PRICES = [7, 9, 12, 13, 18, 23, 27, 32, 38, 43, 46, 49];
+const genChange = (): MQ => {
+    const p = PRICES[Math.floor(Math.random() * PRICES.length)];
+    const paid = [10, 20, 50, 100].find(n => n >= p)!;
+    const change = paid - p;
+    return { kind: 'change', text: `لعبة سعرها ${ar(p)} جنيه، وعمر دفع ورقة ${ar(paid)} جنيه. الباقي اللي هيرجعله كام؟`, choices: mkChoices(change, [-10, -5, -3, -2, -1, 1, 2, 3, 5, 10]), answer: change, why: ar(paid) + ' - ' + ar(p) + ' = ' + ar(change) };
+};
+const genSave = (): MQ => {
+    const w = [5, 10, 20][Math.floor(Math.random() * 3)];
+    const n = 2 + Math.floor(Math.random() * 3);
+    const total = w * n;
+    return { kind: 'save', text: `عمر بيوفّر ${ar(w)} جنيه كل أسبوع من مصروفه. بعد ${ar(n)} أسابيع هيبقى معاه كام؟`, choices: mkChoices(total, [-2 * w, -w, w, 2 * w, 5, -5]), answer: total, why: ar(w) + ' × ' + ar(n) + ' = ' + ar(total) + '. الادخار يعني تحط جزء من مصروفك على جنب كل مرة.' };
+};
+export function MoneyGame({ sound, onDone }: { sound: boolean; onDone: (s: number) => void }) {
+    const [round, setRound] = useState(0);
+    const qs = useMemo(() => shuffle([genSum(), genSum(), genChange(), genChange(), genSave(), genSave()]), [round]);
+    const [i, setI] = useState(0); const [mist, setMist] = useState(0); const [fin, setFin] = useState(false);
+    const [pick, setPick] = useState<number | null>(null);
+    const q = qs[i];
+    const ans = (v: number) => { if (pick !== null) return; setPick(v); if (v === q.answer) tone('ok', sound); else { tone('oops', sound); setMist(m => m + 1); } };
+    const next = () => { if (i + 1 < qs.length) { setI(i + 1); setPick(null); } else { setFin(true); tone('win', sound); onDone(starsFor(mist)); } };
+    const again = () => { setRound(r => r + 1); setI(0); setMist(0); setFin(false); setPick(null); };
+    if (fin) return <End stars={starsFor(mist)} mistakes={mist} again={again} label="لعب تاني بحسابات جديدة" />;
+    return <div className="g2">
+        <div className="pz-prog">السؤال {i + 1} من {qs.length}</div>
+        <h2 className="g2-h">الفلوس والفكّة</h2>
+        <p className="g2-q">{q.text}</p>
+        {q.notes && <div className="mn-notes" dir="rtl">{q.notes.map((v, k) => <span key={k} className="mn-note">{ar(v)} جنيه</span>)}</div>}
+        <div className="st-choices">{q.choices.map((c, k) => <button key={k} type="button" disabled={pick !== null}
+            className={`st-choice${pick !== null ? (c === q.answer ? ' good' : c === pick ? ' bad' : '') : ''}`} onClick={() => ans(c)}>{ar(c)} جنيه</button>)}</div>
+        {pick !== null && <div className="pz-why" role="status"><b>{pick === q.answer ? 'برافو! ' : 'قربت! '}</b>{q.why}
+            <p className="lv-src">فئات الجنيه من: <a href={CBE.u} target="_blank" rel="noopener noreferrer">{CBE.t}</a></p>
+            <div className="oj-actions"><button type="button" className="oj-btn oj-btn-go" onClick={next}>{i + 1 < qs.length ? 'السؤال اللي بعده ←' : 'شوف نجومك'}</button></div></div>}
+    </div>;
+}

@@ -31,7 +31,7 @@ export const PASSPORT_TOTAL = STOPS.length;
 export function Passport({ sound }: { sound: boolean }) {
     const [got, setGot] = useState(passportGot()); const [open, setOpen] = useState<string | null>(null); const [msg, setMsg] = useState('');
     const win = (id: string) => { const n = { ...got, [id]: 1 }; setGot(n); try { localStorage.setItem(PK, JSON.stringify(n)); } catch { /* optional */ } tone('ok', sound); };
-    return <section className="al-sec pp-sec"><h2 className="al-h"><span aria-hidden="true">🛂</span><span>جواز سفر نبيه</span><em>{STOPS.filter(s => got[s.id]).length}/{STOPS.length}</em></h2>
+    return <section className="al-sec pp-sec"><h2 className="al-h"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><rect x="5" y="2.5" width="14" height="19" rx="2.5" fill="#1c6f7a" stroke="#2a2230" strokeWidth="1.6"/><circle cx="12" cy="10" r="3.6" fill="none" stroke="#ffd54a" strokeWidth="1.6"/><path d="M8.5 10h7M12 6.4v7.2" stroke="#ffd54a" strokeWidth="1.2"/><path d="M8.5 17.5h7" stroke="#ffd54a" strokeWidth="1.6" strokeLinecap="round"/></svg><span>جواز سفر نبيه</span><em>{STOPS.filter(s => got[s.id]).length}/{STOPS.length}</em></h2>
         <p className="cp-n">عمر ونبيه بيزوروا بلاد. افتح كل بلد، اقرا المعلومة وجاوب، وخد ختم وكلمة «مرحبا».</p>
         <div className="pp-stamps">{STOPS.map((s, i) => <div key={s.id} className={`pp-slot${got[s.id] ? ' on' : ''}`} style={{ '--t': ((i % 3) - 1) * 4 + 'deg' } as React.CSSProperties}>{got[s.id] ? <>{s.name}<br />مرحبا ✔</> : '؟'}</div>)}</div>
         {STOPS.map(s => <div key={s.id} className="pp-stop">

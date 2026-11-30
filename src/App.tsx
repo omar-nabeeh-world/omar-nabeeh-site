@@ -42,11 +42,12 @@ function Home({ go, sound }: { go: (p: Page) => void; sound: boolean }) {
         { p: 'library', ico: '📚', t: T('n_lib'), d: T('w_lib_d'), cls: 'w-saf' },
         { p: 'create', ico: '🎬', t: T('a_create'), d: T('w_create_d'), cls: 'w-create' },
         { p: 'feel', ico: '💛', t: T('a_feel'), d: T('w_feel_d'), cls: 'w-feel' },
+        { p: 'videos', ico: '📺', t: T('w_vid'), d: T('w_vid_d'), cls: 'w-vid' },
         { p: 'parents', ico: '👨‍👩‍👧', t: T('w_par'), d: T('w_par_d'), cls: 'w-par' },
     ];
     return <>
         <WorldMap places={worlds} go={p => go(p as Page)} sound={sound} title={T('h1')} greet={greet} omar={omarImg} />
-        <section className="hm-areas"><h2 className="pg-h sm">{T('lib_areas')}</h2><div className="ar-chips">{AREAS.map(a => <button key={a.id} type="button" className="ar-chip" onClick={() => { tone('tap', sound); go(a.id as Page); }}><Emo e={a.ico} />{T(AREA_T[a.id])}</button>)}<button type="button" className="ar-chip" onClick={() => go('videos')}><Emo e="📺" />{T('w_vid')}</button></div></section>
+        <section className="hm-areas"><h2 className="pg-h sm">{T('lib_areas')}</h2><div className="ar-chips">{AREAS.map(a => <button key={a.id} type="button" className="ar-chip" onClick={() => { tone('tap', sound); go(a.id as Page); }}><Emo e={a.ico} />{T(AREA_T[a.id])}</button>)}</div></section>
         <section className="hm-progress"><div className="hm-stars"><span>{T('stars')}</span><b>{total}</b><Stars n={Math.min(3, Math.ceil(total / 6))} /></div><AlbumTeaser go={() => go('album')} /><button type="button" className="wk-link" onClick={() => go('week')}><Emo e="📊" />{T('wk_title')} ←</button></section>
         <section className="hm-about"><img src={channelImg} alt="عمر ونبيه على القناة" /><p>{T('about')}</p></section>
     </>;

@@ -3,6 +3,10 @@ import os,json,html
 os.chdir(os.path.dirname(os.path.abspath(__file__)))
 E=html.escape
 P=json.load(open('packs.json',encoding='utf8'))
+_t=open('src/packs.ts',encoding='utf8').read();_a=_t.index('const ALL');_a=_t.index('= ',_a)+2;_b=_t.index(';\nexport const PACK')
+_A=json.loads(_t[_a:_b])
+for _c in ('sa','ma'): P[_c]=dict(_A[_c],meta=None); P[_c].pop('meta')
+P['meta']=json.load(open('packs.json',encoding='utf8'))['meta']
 EG={"sa5":{"title":"أرقام الطوارئ في مصر","sub":"١٢٣ و١٨٠ و١٢٢","cards":["الإسعاف: ١٢٣.","المطافي: ١٨٠.","الشرطة: ١٢٢. احفظهم مع رقم أهلك، واتصل بيهم في الطوارئ بس."],"src":{"t":"GOV.UK: Egypt, getting help (الدرس الحالي)","u":"https://www.gov.uk/foreign-travel-advice/egypt/getting-help"}},
 "s3":{"title":"حاجة ضايقتني","sub":"قول لحد كبير تثق فيه فوراً","line":"في مصر خط نجدة الطفل ١٦٠٠٠.","src":{"t":"Child Helpline International: Egypt (الدرس الحالي)","u":"https://childhelplineinternational.org/egypt-child-helpline-egypt/"}}}
 names={"eg":"مصر","sa":"السعودية","ma":"المغرب"}
@@ -20,8 +24,7 @@ def card(cc,k,d):
 sec=''
 for cc in ["eg","sa","ma"]:
     d=EG if cc=="eg" else P[cc]
-    inner=''.join(card(cc,k,v) for k,v in d.items() if not (cc=='ma' and k=='sa5'))
-    if cc=='ma': inner='<article class="L"><h3>أرقام الطوارئ في المغرب</h3><p>قيد المراجعة من مصدر مغربي رسمي.</p></article>'+inner
+    inner=''.join(card(cc,k,v) for k,v in d.items() if True)
     if cc!="eg":
         m=P["meta"][cc]; inner+='<article class="L"><h3>العملة في دروس الفلوس والقصص</h3><p>الدروس هتقول «%s» بدل «جنيه».</p><p class="src">المصدر: %s</p></article>'%(m["ccy"],link(m["ccy_src"]))
     else: inner+='<article class="L"><h3>العملة</h3><p>«جنيه» زي ما هي دلوقتي.</p></article>'

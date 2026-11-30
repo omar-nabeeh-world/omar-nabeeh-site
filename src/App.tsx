@@ -52,7 +52,7 @@ function Home({ go, sound }: { go: (p: Page) => void; sound: boolean }) {
         <section className="hm-progress"><div className="hm-stars"><span>{T('stars')}</span><b>{total}</b><Stars n={Math.min(3, Math.ceil(total / 6))} /></div><AlbumTeaser go={() => go('album')} /><button type="button" className="wk-link" onClick={() => go('week')}><Emo e="📊" />{T('wk_title')} ←</button></section>
         <CountryPicker />
         <section className="hm-about"><img src={channelImg} alt="عمر ونبيه على القناة" /><p>{T('about')}</p></section>
-        <section className="hm-soc"><h2 className="pg-h sm">تابعنا</h2><Social /></section>
+        <section className="hm-soc"><h2 className="pg-h sm">{({ ar: 'تابعنا', en: 'Follow us', de: 'Folge uns', fr: 'Suivez-nous', it: 'Seguici', es: 'Síguenos' } as Record<string, string>)[LANG] || 'تابعنا'}</h2><Social /></section>
     </>;
 }
 

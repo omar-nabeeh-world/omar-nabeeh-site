@@ -2,15 +2,22 @@ import React, { useState } from 'react';
 import { COUNTRIES, COUNTRY, hasCountry, setCountry, CC } from './packs';
 import { tone } from './Game';
 
+
+const FLAGS: Record<string, React.ReactNode> = {
+    eg: <svg viewBox="0 0 60 40" aria-hidden="true" focusable="false"><rect width="60" height="13.4" fill="#ce1126"/><rect y="13.3" width="60" height="13.4" fill="#fff"/><rect y="26.6" width="60" height="13.4" fill="#111"/><path d="M30 14.5l3 4.5h-6zM25.5 20.5h9v3.2c0 1.5-2 2.6-4.5 2.6s-4.5-1.100-4.5-2.600z" fill="#c09300"/></svg>,
+    sa: <svg viewBox="0 0 60 40" aria-hidden="true" focusable="false"><rect width="60" height="40" fill="#006c35"/><path d="M16 15q14-5 28 0" stroke="#fff" strokeWidth="2.600" fill="none" strokeLinecap="round"/><path d="M14 29h32" stroke="#fff" strokeWidth="2.200" strokeLinecap="round"/><path d="M40 29l5-1.500v3z" fill="#fff"/></svg>,
+    ma: <svg viewBox="0 0 60 40" aria-hidden="true" focusable="false"><rect width="60" height="40" fill="#c1272d"/><path d="M30 10.5l2.600 8h8.400l-6.800 4.900 2.600 8L30 26.500l-6.800 4.900 2.600-8L19 18.500h8.400z" fill="none" stroke="#006233" strokeWidth="2.200" strokeLinejoin="round"/></svg>,
+};
+
 // اختيار البلد: بيتحفظ على الجهاز بس. مصر هي الأساسي.
 export function CountryPicker({ always }: { always?: boolean }) {
     const [seen, setSeen] = useState(hasCountry());
     if (seen && !always) return null;
     const pick = (c: CC) => { if (c === COUNTRY) { try { localStorage.setItem('omar-country', c); } catch { /* optional */ } setSeen(true); } else setCountry(c); };
-    return <section className="cp-box" aria-label="اختار بلدك">
+    return <section className="cp-box" dir="rtl" lang="ar" aria-label="اختار بلدك">
         <h2 className="pg-h sm">إنت فين؟ اختار بلدك</h2>
         <p className="cp-n">الدروس بتفضل بالعربي المصري. اختيارك بيغيّر أرقام الطوارئ والعملة والمعلومات المحلية بس. بيتحفظ على جهازك، من غير حسابات ولا تتبع.</p>
-        <div className="cp-row" role="group" aria-label="البلد">{COUNTRIES.map(c => <button key={c.id} type="button" className="cp-btn" aria-pressed={c.id === COUNTRY && (seen || always) ? true : false} onClick={() => pick(c.id)}>{c.name}</button>)}</div>
+        <div className="cp-row" role="group" aria-label="البلد">{COUNTRIES.map(c => <button key={c.id} type="button" className={`cp-btn cp-${c.id}`} aria-pressed={c.id === COUNTRY && (seen || always) ? true : false} onClick={() => pick(c.id)}><span className="cp-fl">{FLAGS[c.id]}</span><span className="cp-nm">{c.name}</span></button>)}</div>
         {COUNTRY !== 'eg' && <p className="cp-n">العملة: {COUNTRIES.find(c => c.id === COUNTRY)!.ccy}. المصدر: <a href={COUNTRIES.find(c => c.id === COUNTRY)!.ccySrc!.u} target="_blank" rel="noopener noreferrer">{COUNTRIES.find(c => c.id === COUNTRY)!.ccySrc!.t}</a></p>}
     </section>;
 }

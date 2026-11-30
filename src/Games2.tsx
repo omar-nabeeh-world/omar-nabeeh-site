@@ -135,3 +135,124 @@ export function BugGame({ sound, onDone }: { sound: boolean; onDone: (s: number)
             <div className="oj-actions"><button type="button" className="oj-btn oj-btn-go" onClick={next}>{i + 1 < bugs.length ? 'السطر اللي بعده ←' : 'شوف نجومك'}</button></div></div>}
     </div>;
 }
+
+// ---------- ١) كروت الكود ----------
+const PYI: Src = { t: 'Python Tutorial: An informal introduction', u: 'https://docs.python.org/3/tutorial/introduction.html' };
+const PYF: Src = { t: 'Python Library: Built-in functions', u: 'https://docs.python.org/3/library/functions.html' };
+type Pair = { c: string; r: string; src: Src };
+const PAIRS: Pair[] = [
+    { c: 'print("hi")', r: 'hi', src: PYI }, { c: 'print(2 + 3)', r: '5', src: PYI }, { c: 'print("a" * 3)', r: 'aaa', src: PYI },
+    { c: 'print(len("robot"))', r: '5', src: PYF }, { c: 'print(10 // 3)', r: '3', src: PYI }, { c: 'print(10 % 3)', r: '1', src: PYI },
+    { c: 'print(2 ** 3)', r: '8', src: PYI }, { c: 'print(min(4, 9, 2))', r: '2', src: PYF }, { c: 'print(len([1, 2, 3]))', r: '3', src: PYF },
+    { c: 'print("a" + "b")', r: 'ab', src: PYI }, { c: 'print(7 - 10)', r: '-3', src: PYI }, { c: 'print(3 > 2)', r: 'True', src: PYI },
+    { c: 'print(round(2.6))', r: '3', src: PYF }, { c: 'print("nabeeh"[0])', r: 'n', src: PYI }, { c: 'print("ab" * 2)', r: 'abab', src: PYI }, { c: 'print(max(4, 9, 2))', r: '9', src: PYF },
+];
+export function CodeCards({ sound, onDone }: { sound: boolean; onDone: (s: number) => void }) {
+    const [round, setRound] = useState(0);
+    const ps = useMemo(() => shuffle(PAIRS).slice(0, 5), [round]);
+    const L = useMemo(() => shuffle(ps.map((_, k) => k)), [round]); const R = useMemo(() => shuffle(ps.map((_, k) => k)), [round]);
+    const [selC, setSelC] = useState<number | null>(null); const [selR, setSelR] = useState<number | null>(null);
+    const [done, setDone] = useState<number[]>([]); const [mist, setMist] = useState(0); const [bad, setBad] = useState(false);
+    const fin = done.length === ps.length;
+    const tryMatch = (c: number | null, r: number | null) => {
+        if (c === null || r === null) return;
+        if (c === r) { tone('ok', sound); const nd = [...done, c]; setDone(nd); if (nd.length === ps.length) { tone('win', sound); onDone(starsFor(mist)); } }
+        else { tone('oops', sound); setMist(m => m + 1); setBad(true); setTimeout(() => setBad(false), 600); }
+        setTimeout(() => { setSelC(null); setSelR(null); }, c === r ? 0 : 500);
+    };
+    const pickC = (k: number) => { if (done.includes(k) || bad) return; tone('tap', sound); setSelC(k); tryMatch(k, selR); };
+    const pickR = (k: number) => { if (done.includes(k) || bad) return; tone('tap', sound); setSelR(k); tryMatch(selC, k); };
+    const again = () => { setRound(r => r + 1); setDone([]); setMist(0); setSelC(null); setSelR(null); };
+    const srcs = Array.from(new Map(ps.map(p => [p.src.u, p.src])).values());
+    return <div className="g2">
+        <div className="pz-prog">طابق: {done.length}/{ps.length}</div>
+        <h2 className="g2-h">كل أمر مع الناتج بتاعه</h2>
+        <p className="g2-sub">دوس على أمر، وبعدين على الناتج اللي هيطلع له.</p>
+        <div className="g2-cols" dir="ltr">
+            <div className="g2-col" lang="en">{L.map(k => <button key={k} type="button" className={`g2-cc code${selC === k ? ' sel' : ''}${done.includes(k) ? ' ok' : ''}${bad && selC === k ? ' no' : ''}`} onClick={() => pickC(k)}>{ps[k].c}</button>)}</div>
+            <div className="g2-col" lang="en">{R.map(k => <button key={k} type="button" className={`g2-cc res${selR === k ? ' sel' : ''}${done.includes(k) ? ' ok' : ''}${bad && selR === k ? ' no' : ''}`} onClick={() => pickR(k)}>{ps[k].r}</button>)}</div>
+        </div>
+        {fin && <div><End stars={starsFor(mist)} mistakes={mist} again={again} label="لعب تاني بكروت جديدة" />
+            <p className="lv-src">المصادر: {srcs.map((s, i) => <span key={s.u}>{i ? ' · ' : ''}<a href={s.u} target="_blank" rel="noopener noreferrer">{s.t}</a></span>)}</p></div>}
+    </div>;
+}
+
+// ---------- ٥) نبيه بيسأل (كمّل النمط) ----------
+const SHAPES = [{ g: '●', c: '#e5362f', n: 'دايرة حمرا' }, { g: '■', c: '#1c6f7a', n: 'مربع أزرق' }, { g: '▲', c: '#d99a00', n: 'مثلث أصفر' }, { g: '★', c: '#2a9d5c', n: 'نجمة خضرا' }, { g: '♦', c: '#8b4fd6', n: 'معين بنفسجي' }];
+const UNITS = [[0, 1], [0, 0, 1], [0, 1, 2], [0, 1, 1], [0, 1, 0, 2], [0, 1, 2, 2]];
+const Sym = ({ i, onClick, disabled, q }: { i: number; onClick?: () => void; disabled?: boolean; q?: boolean }) => q
+    ? <span className="g2-sy q" aria-label="مكان ناقص">؟</span>
+    : onClick ? <button type="button" className="g2-sy btn" style={{ color: SHAPES[i].c }} aria-label={SHAPES[i].n} disabled={disabled} onClick={onClick}>{SHAPES[i].g}</button>
+        : <span className="g2-sy" style={{ color: SHAPES[i].c }} aria-label={SHAPES[i].n}>{SHAPES[i].g}</span>;
+function makeRound(n: number) {
+    const unit = UNITS[Math.min(UNITS.length - 1, Math.floor(n / 1) % UNITS.length)];
+    const pal = shuffle([0, 1, 2, 3, 4]); const map = unit.map(u => pal[u]);
+    const total = Math.max(7, unit.length * 2 + 1); const seq: number[] = [];
+    for (let k = 0; k < total + 2; k++) seq.push(map[k % map.length]);
+    const used = Array.from(new Set(map)); const extra = pal.find(x => !used.includes(x))!;
+    return { shown: seq.slice(0, total), next: seq.slice(total, total + 2), opts: shuffle([...used, extra]) };
+}
+export function PatternGame({ sound, onDone }: { sound: boolean; onDone: (s: number) => void }) {
+    const [seed, setSeed] = useState(0);
+    const order = useMemo(() => shuffle([0, 1, 2, 3, 4, 5]).slice(0, 5), [seed]);
+    const [i, setI] = useState(0); const [mist, setMist] = useState(0); const [fin, setFin] = useState(false);
+    const rd = useMemo(() => makeRound(order[i]), [seed, i]);
+    const [got, setGot] = useState<number[]>([]); const [state, setState] = useState<'' | 'ok' | 'no'>('');
+    const tap = (o: number) => {
+        if (state === 'ok' || got.length >= 2) return; tone('tap', sound);
+        const g = [...got, o]; setGot(g);
+        if (g.length === 2) { if (g[0] === rd.next[0] && g[1] === rd.next[1]) { tone('ok', sound); setState('ok'); } else { tone('oops', sound); setMist(m => m + 1); setState('no'); setTimeout(() => { setGot([]); setState(''); }, 900); } }
+    };
+    const next = () => { if (i + 1 < order.length) { setI(i + 1); setGot([]); setState(''); } else { setFin(true); tone('win', sound); onDone(starsFor(mist)); } };
+    const again = () => { setSeed(s => s + 1); setI(0); setMist(0); setFin(false); setGot([]); setState(''); };
+    if (fin) return <End stars={starsFor(mist)} mistakes={mist} again={again} label="لعب تاني بأنماط جديدة" />;
+    return <div className="g2">
+        <div className="pz-prog">النمط {i + 1} من {order.length}</div>
+        <h2 className="g2-h">نبيه بيسأل: إيه اللي بييجي بعد كده؟</h2>
+        <p className="g2-sub">النمط بيتكرر. اختار الشكلين الجايين بالترتيب.</p>
+        <div className="g2-seq" dir="ltr" aria-label="النمط">{rd.shown.map((s, k) => <Sym key={k} i={s} />)}{[0, 1].map(k => got[k] !== undefined ? <Sym key={'g' + k} i={got[k]} /> : <Sym key={'q' + k} i={0} q />)}</div>
+        <div className="g2-opts">{rd.opts.map(o => <Sym key={o} i={o} disabled={state === 'ok'} onClick={() => tap(o)} />)}</div>
+        {state === 'no' && <p className="pz-why" role="status"><b>قربت! </b>بُص على النمط تاني وجرّب.</p>}
+        {state === 'ok' && <div className="pz-why" role="status"><b>برافو! </b>النمط بيتكرر بنفس الترتيب، والبرامج بتستخدم التكرار ده كتير.
+            <div className="oj-actions"><button type="button" className="oj-btn oj-btn-go" onClick={next}>{i + 1 < order.length ? 'النمط اللي بعده ←' : 'شوف نجومك'}</button></div></div>}
+    </div>;
+}
+
+// ---------- ٧) ركّب الأمر ----------
+type Cmd = { toks: string[]; what: string; src: Src };
+const CMDS: Cmd[] = [
+    { toks: ['print', '(', '"hello"', ')'], what: 'بيطبع الكلمة hello على الشاشة.', src: PYI },
+    { toks: ['name', '=', '"Omar"'], what: 'بيخزّن النص "Omar" في متغيّر اسمه name.', src: PYI },
+    { toks: ['for', 'i', 'in', 'range(3)', ':'], what: 'بيكرر اللي تحته ٣ مرات (الأرقام ٠ و١ و٢).', src: PYC },
+    { toks: ['x', '=', '5'], what: 'بيخزّن الرقم ٥ في المتغيّر x.', src: PYI },
+    { toks: ['print', '(', '2', '+', '3', ')'], what: 'بيحسب ٢ + ٣ ويطبع ٥.', src: PYI },
+    { toks: ['if', 'x', '==', '5', ':'], what: 'بيسأل: هل x بتساوي ٥؟ علامة == للمقارنة. واللي تحته بيتنفذ لو الإجابة آه.', src: PYC },
+    { toks: ['print', '(', 'len', '(', '"robot"', ')', ')'], what: 'len بتعدّ الحروف، فبيطبع ٥.', src: PYF },
+    { toks: ['x', '=', 'x', '+', '1'], what: 'بيزوّد x واحد.', src: PYI },
+];
+export function BuildGame({ sound, onDone }: { sound: boolean; onDone: (s: number) => void }) {
+    const [round, setRound] = useState(0);
+    const cs = useMemo(() => shuffle(CMDS).slice(0, 5), [round]);
+    const [i, setI] = useState(0); const [mist, setMist] = useState(0); const [fin, setFin] = useState(false);
+    const c = cs[i];
+    const pool = useMemo(() => { let o = shuffle(c.toks.map((_, k) => k)); if (o.every((v, k) => v === k)) o = o.reverse(); return o; }, [round, i]);
+    const [picked, setPicked] = useState<number[]>([]); const [res, setRes] = useState<'' | 'ok' | 'no'>('');
+    const same = (a: number[]) => a.map(k => c.toks[k]).join('\u0001') === c.toks.join('\u0001');
+    const tap = (k: number) => { if (res === 'ok') return; tone('tap', sound); setRes(''); const p = [...picked, k]; setPicked(p);
+        if (p.length === c.toks.length) { if (same(p)) { tone('ok', sound); setRes('ok'); } else { tone('oops', sound); setMist(m => m + 1); setRes('no'); setTimeout(() => { setPicked([]); setRes(''); }, 900); } } };
+    const next = () => { if (i + 1 < cs.length) { setI(i + 1); setPicked([]); setRes(''); } else { setFin(true); tone('win', sound); onDone(starsFor(mist)); } };
+    const again = () => { setRound(r => r + 1); setI(0); setMist(0); setFin(false); setPicked([]); setRes(''); };
+    if (fin) return <End stars={starsFor(mist)} mistakes={mist} again={again} label="لعب تاني بأوامر جديدة" />;
+    return <div className="g2">
+        <div className="pz-prog">الأمر {i + 1} من {cs.length}</div>
+        <h2 className="g2-h">ركّب الأمر من الكلمات المتلخبطة</h2>
+        <p className="g2-sub">دوس على القطع بالترتيب الصح عشان تكتب سطر بايثون سليم.</p>
+        <div className="g2-code" dir="ltr" lang="en"><div className="g2-ln"><span className="g2-no">1</span>{picked.length === 0 && <span className="g2-hint">…</span>}{picked.map((k, n) => <span key={n} className={`g2-tk on${res === 'no' ? ' miss' : ''}${res === 'ok' ? ' hit' : ''}`}>{c.toks[k]}</span>)}</div></div>
+        <div className="g2-pool2" dir="ltr" lang="en">{pool.map(k => <button key={k} type="button" className="g2-piece" disabled={picked.includes(k)} onClick={() => tap(k)}>{c.toks[k]}</button>)}</div>
+        {picked.length > 0 && res === '' && <div className="oj-actions"><button type="button" className="oj-btn" onClick={() => setPicked(p => p.slice(0, -1))}>↩ شيل آخر قطعة</button></div>}
+        {res === 'no' && <p className="pz-why" role="status"><b>قربت! </b>الترتيب مش مظبوط. جرّب تاني.</p>}
+        {res === 'ok' && <div className="pz-why" role="status"><b>صح! </b>{c.what}
+            <p className="lv-src">المصدر: <a href={c.src.u} target="_blank" rel="noopener noreferrer">{c.src.t}</a></p>
+            <div className="oj-actions"><button type="button" className="oj-btn oj-btn-go" onClick={next}>{i + 1 < cs.length ? 'الأمر اللي بعده ←' : 'شوف نجومك'}</button></div></div>}
+    </div>;
+}

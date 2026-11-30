@@ -713,3 +713,5 @@ html[data-mode="teen"] .age-btn.on { background: var(--brand); color: #06202a; }
 .soc-yt { background: #c4302b; } .soc-ig { background: #b0307a; }
 .hm-soc { margin: 18px 8px 0; padding: 0 8px; } .hm-soc .pg-h.sm { margin: 0 0 10px; }
 .soc-foot { margin: 12px 0 4px; }
+.pa-steps { margin: 8px 0; padding-inline-start: 22px; line-height: 1.8; } .pa-steps li { margin: 6px 0; }
+.pa-card a.pk-l { display: block; margin-top: 8px; }

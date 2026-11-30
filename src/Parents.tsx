@@ -47,6 +47,21 @@ export function Parents({ onHome }: { onHome: () => void }) {
             <li>مناسب لسن الطفل ومكتوب سبب واضح.</li><li>مفيش إعلانات مزعجة ولا مشتريات داخل التطبيق.</li>
             <li>سطر "مش مناسب لو" مع كل ترشيح.</li><li>رابط المصدر الرسمي.</li><li>لو منتج فعلي: علامة جودة معتمدة وسعر بالجنيه، وإفصاح لو فيه عمولة.</li></ul></div>
 
+        <div className="pa-card"><h3>📺 شارك قناة عمر ونبيه مع طفلك في YouTube Kids</h3>
+            <p className="pk-d">طريقة رسمية من يوتيوب: بتشارك القناة أو الفيديو من تطبيق يوتيوب على موبايلك لملف طفلك. المشاركة ممكن تخلّي الطفل يشوف فيديوهات مش موجودة عادةً في YouTube Kids.</p>
+            <ol className="pa-steps">
+                <li>سجّل دخول في تطبيق يوتيوب على الموبايل بحساب جوجل المربوط بملف طفلك في YouTube Kids (لازم يكون تاريخ ميلادك متأكد منه، وانت فوق ١٨).</li>
+                <li>افتح صفحة القناة، أو أي فيديو، واضغط «المزيد» (More)، أو تحت الفيديو اضغط «مشاركة» (Share).</li>
+                <li>اختار «مع الأطفال» (With kids). الاختيار ده بيظهر بس لو حسابك مربوط بملف طفل.</li>
+                <li>اضغط «مشاركة» (SHARE) جنب اسم ملف طفلك، وبعدين «تم» (Done).</li>
+                <li>طفلك هيلاقيها في تبويب «Shared» على الشاشة الرئيسية في YouTube Kids.</li>
+            </ol>
+            <p className="pk-d">ملحوظات من المصدر: الخاصية على تطبيق يوتيوب للموبايل بس. فيديوهات معينة مينفعش تتشارك (زي المقيّدة بالعمر والبث المباشر لحد ما يخلص والـShorts). وتقدر تشيل المشاركة في أي وقت. ولو عايز طفلك يشوف اللي اخترته بس، فيه إعداد «المحتوى المعتمد فقط» (Approved content only).</p>
+            <p className="pk-d">إحنا مش بنقول إن القناة متاحة تلقائيًا في YouTube Kids. المشاركة هي اللي بتخلّيها قدام طفلك.</p>
+            <a className="pk-l" href="https://support.google.com/youtubekids/answer/7178746?hl=en" target="_blank" rel="noopener noreferrer">المصدر الرسمي: Block &amp; share content on YouTube Kids ↗ يفتح صفحة جديدة</a>
+            <br /><a className="pk-l" href="https://support.google.com/youtubekids/answer/6172307" target="_blank" rel="noopener noreferrer">المصدر الرسمي: What videos are available in YouTube Kids ↗ يفتح صفحة جديدة</a>
+            <br /><a className="pk-l" href="https://www.youtube.com/channel/UCYwkaDBmpEuqnHOly_V2oiA" target="_blank" rel="noopener noreferrer">قناة عمر وصاحبه الروبوت نبيه على يوتيوب ↗ يفتح صفحة جديدة</a></div>
+
         <div className="pa-card"><h3>نصايح ٦٠ ثانية</h3>
             <p className="pk-d">أفكار للحوار، مش علاج ولا بديل لمتخصص.</p>
             {TIPS.map(t => <details key={t.sit} className="hp"><summary>{t.sit}</summary><p><b>اعمل:</b> {t.act}</p><p className="hp-q">🤔 اسأله: {t.q}</p></details>)}</div>

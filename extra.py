@@ -20,7 +20,8 @@ def page(path,title,desc,body,status_noindex=False):
     open((d+'/index.html') if path!='/404.html' else 'site/404.html','w',encoding='utf8').write(h)
 page('/about/','من نحن | عالم عمر ونبيه','مين اللي بيعمل عالم عمر ونبيه، وإزاي بنختار المعلومات وبنذكر مصادرها.','''
 <p>عمر وصاحبه الروبوت نبيه شخصيتين بنعلّم بيهم الأطفال الكود ومهارات الحياة بالعربي المصري. الموقع والقناة على يوتيوب مشروع عائلي مصري صغير، لسه في بدايته.</p>
-<p>قناتنا على يوتيوب: <a href="%s">عمر وصاحبه الروبوت نبيه</a>.</p>
+<p>قناتنا على يوتيوب: <a href="%s">عمر وصاحبه الروبوت نبيه</a>. وكمان على إنستجرام.</p>
+<p style="display:flex;gap:10px;flex-wrap:wrap"><a href="%s" target="_blank" rel="noopener noreferrer" aria-label="قناة عمر ونبيه على يوتيوب (بتفتح في تبويب جديد)" style="display:inline-block;background:#c4302b;color:#fff;font-weight:800;padding:12px 24px;border-radius:999px;text-decoration:none;min-height:48px">يوتيوب</a><a href="https://www.instagram.com/shatoorcode/" target="_blank" rel="noopener noreferrer" aria-label="حساب عمر ونبيه على إنستجرام (بيفتح في تبويب جديد)" style="display:inline-block;background:#b0307a;color:#fff;font-weight:800;padding:12px 24px;border-radius:999px;text-decoration:none;min-height:48px">إنستجرام</a></p>
 <h2>وعدنا</h2>
 <ul><li>كل حاجة مجانية، ومن غير حسابات.</li><li>مفيش إعلانات ولا بيع ولا عمولات.</li><li>مش بنطلب من الأطفال بيانات شخصية. تسجيل ولي الأمر اختياري. اقرا <a href="/privacy/">صفحة الخصوصية</a>.</li></ul>
 <h2>إزاي بنشتغل</h2>
@@ -28,7 +29,7 @@ page('/about/','من نحن | عالم عمر ونبيه','مين اللي بي�
 <li>دروس الأخلاق والقيم قصص من عندنا، ومكتوب عليها إنها نص أولي لسه محتاج مراجعة مختص تربوي.</li>
 <li>الترجمات للإنجليزي والألماني والفرنسي والإيطالي والإسباني مسودات، ومحدش متحدث أصلي راجعها لسه.</li>
 <li>المشروع لسه ما عندوش جهة أو لجنة تربوية مراجعة. ده حدود حالية وبنقولها صراحة.</li></ul>
-<h2>لو لقيت غلطة</h2><p>قولنا من <a href="/report/">صفحة التواصل والإبلاغ</a>.</p>'''%CH)
+<h2>لو لقيت غلطة</h2><p>قولنا من <a href="/report/">صفحة التواصل والإبلاغ</a>.</p>'''%(CH,CH))
 page('/privacy/','الخصوصية | عالم عمر ونبيه','إيه اللي الموقع بيحفظه وإيه اللي مش بيجمعه. بدون حسابات وبدون بيانات شخصية للأطفال.','''
 <p>آخر تحديث: ٢٨ نوفمبر ٢٠٢٦.</p>
 <h2>اللي مش بنعمله</h2>

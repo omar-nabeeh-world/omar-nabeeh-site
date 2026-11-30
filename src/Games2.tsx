@@ -256,3 +256,165 @@ export function BuildGame({ sound, onDone }: { sound: boolean; onDone: (s: numbe
             <div className="oj-actions"><button type="button" className="oj-btn oj-btn-go" onClick={next}>{i + 1 < cs.length ? 'الأمر اللي بعده ←' : 'شوف نجومك'}</button></div></div>}
     </div>;
 }
+
+// ---------- ٣) لقط الفروق ----------
+// الرسوم دي أصلية ومرسومة للموقع (SVG من عندنا)، مش صور من بره.
+type Side = 'a' | 'b';
+type DiffDef = { id: string; x: number; y: number; r: number; what: string };
+type Scene = { id: string; title: string; draw: (s: Side) => React.ReactNode; diffs: DiffDef[] };
+
+const OmarBoy = ({ x, y, cap = '#e14b4b', shirt = '#3b7dd8' }: { x: number; y: number; cap?: string; shirt?: string }) => (
+    <g transform={`translate(${x} ${y})`}>
+        <rect x="-12" y="28" width="9" height="24" rx="4" fill="#33415c" />
+        <rect x="3" y="28" width="9" height="24" rx="4" fill="#33415c" />
+        <rect x="-16" y="-2" width="32" height="34" rx="10" fill={shirt} />
+        <rect x="-26" y="2" width="9" height="22" rx="4" fill={shirt} />
+        <rect x="17" y="2" width="9" height="22" rx="4" fill={shirt} />
+        <circle cx="0" cy="-18" r="14" fill="#f1c27d" />
+        <path d="M-14 -22 a14 14 0 0 1 28 0 z" fill={cap} />
+        <rect x="-19" y="-24" width="38" height="5" rx="2.5" fill={cap} />
+        <circle cx="-5" cy="-18" r="2" fill="#222" />
+        <circle cx="5" cy="-18" r="2" fill="#222" />
+        <path d="M-5 -11 q5 5 10 0" stroke="#222" strokeWidth="2" fill="none" strokeLinecap="round" />
+    </g>
+);
+
+const NabeehBot = ({ x, y, light = '#ffd93b', eyes = '#222222' }: { x: number; y: number; light?: string; eyes?: string }) => (
+    <g transform={`translate(${x} ${y})`}>
+        <line x1="0" y1="-52" x2="0" y2="-38" stroke="#8fa3ad" strokeWidth="3" />
+        <circle cx="0" cy="-55" r="5" fill={light} />
+        <rect x="-20" y="-38" width="40" height="28" rx="9" fill="#eef3f4" stroke="#8fa3ad" strokeWidth="2" />
+        <circle cx="-8" cy="-24" r="3.5" fill={eyes} />
+        <circle cx="8" cy="-24" r="3.5" fill={eyes} />
+        <rect x="-8" y="-16" width="16" height="3" rx="1.5" fill="#8fa3ad" />
+        <rect x="-15" y="-6" width="30" height="36" rx="9" fill="#2fa8a0" />
+        <rect x="-27" y="-2" width="8" height="22" rx="4" fill="#2fa8a0" />
+        <rect x="19" y="-2" width="8" height="22" rx="4" fill="#2fa8a0" />
+        <rect x="-12" y="30" width="9" height="12" rx="3" fill="#8fa3ad" />
+        <rect x="3" y="30" width="9" height="12" rx="3" fill="#8fa3ad" />
+    </g>
+);
+
+const SCENES: Scene[] = [
+    { id: 'room', title: 'أوضة عمر ونبيه',
+        diffs: [
+            { id: 'sun', x: 58, y: 62, r: 26, what: 'لون الشمس' },
+            { id: 'book', x: 317, y: 93, r: 22, what: 'لون الكتاب' },
+            { id: 'rug', x: 200, y: 266, r: 26, what: 'شكل السجادة' },
+            { id: 'ball', x: 56, y: 252, r: 24, what: 'لون الكورة' },
+            { id: 'lamp', x: 262, y: 133, r: 20, what: 'لمبة نبيه' },
+        ],
+        draw: (s) => (<>
+            <rect width="400" height="300" fill="#fdeec9" />
+            <rect y="228" width="400" height="72" fill="#d9a066" />
+            <rect x="28" y="30" width="80" height="70" rx="8" fill="#bfe8ff" stroke="#a8763e" strokeWidth="5" />
+            <circle cx="58" cy="62" r="16" fill={s === 'a' ? '#ffd93b' : '#ff9f1c'} />
+            <rect x="280" y="108" width="100" height="8" rx="3" fill="#a8763e" />
+            <rect x="292" y="78" width="14" height="30" rx="2" fill="#3b7dd8" />
+            <rect x="310" y="78" width="14" height="30" rx="2" fill={s === 'a' ? '#e14b4b' : '#2ea36b'} />
+            <rect x="328" y="78" width="14" height="30" rx="2" fill="#d99a00" />
+            <ellipse cx="200" cy="268" rx="70" ry="16" fill="#c65b4e" />
+            {s === 'a'
+                ? <path d="M200 256 l4 8 9 1 -6 7 1 9 -8 -4 -8 4 1 -9 -6 -7 9 -1 z" fill="#ffe9b0" />
+                : <circle cx="200" cy="268" r="9" fill="#ffe9b0" />}
+            <circle cx="56" cy="252" r="15" fill={s === 'a' ? '#e14b4b' : '#3b7dd8'} />
+            <OmarBoy x={150} y={200} />
+            <NabeehBot x={262} y={188} light={s === 'a' ? '#ffd93b' : '#7dd3fc'} />
+        </>) },
+    { id: 'garden', title: 'في الجنينة',
+        diffs: [
+            { id: 'apple', x: 118, y: 142, r: 22, what: 'التفاحة' },
+            { id: 'flower', x: 332, y: 238, r: 24, what: 'لون الوردة' },
+            { id: 'butter', x: 210, y: 68, r: 24, what: 'لون الفراشة' },
+            { id: 'cloud', x: 312, y: 48, r: 28, what: 'السحابة' },
+            { id: 'cap', x: 228, y: 210, r: 22, what: 'لون الطاقية' },
+        ],
+        draw: (s) => (<>
+            <rect width="400" height="300" fill="#bfe8ff" />
+            <rect y="220" width="400" height="80" fill="#7ec850" />
+            <circle cx="60" cy="52" r="20" fill="#ffd93b" />
+            {s === 'a' && <g fill="#ffffff">
+                <circle cx="300" cy="48" r="14" /><circle cx="318" cy="42" r="17" /><circle cx="334" cy="50" r="13" />
+            </g>}
+            <rect x="72" y="150" width="16" height="76" rx="6" fill="#8a5a2b" />
+            <circle cx="80" cy="130" r="42" fill="#3f9d4e" />
+            <circle cx="62" cy="120" r="6" fill="#e14b4b" />
+            <circle cx="98" cy="116" r="6" fill="#e14b4b" />
+            {s === 'a' && <circle cx="118" cy="142" r="6" fill="#e14b4b" />}
+            <line x1="332" y1="242" x2="332" y2="264" stroke="#2f7a3d" strokeWidth="4" />
+            {[0, 72, 144, 216, 288].map(a => {
+                const rad = a * Math.PI / 180;
+                return <circle key={a} cx={332 + 10 * Math.cos(rad)} cy={234 + 10 * Math.sin(rad)} r="7" fill={s === 'a' ? '#ff8fb2' : '#b388ff'} />;
+            })}
+            <circle cx="332" cy="234" r="6" fill="#ffd93b" />
+            <ellipse cx="203" cy="66" rx="7" ry="11" fill={s === 'a' ? '#ff9f1c' : '#3b7dd8'} transform="rotate(-20 203 66)" />
+            <ellipse cx="217" cy="66" rx="7" ry="11" fill={s === 'a' ? '#ff9f1c' : '#3b7dd8'} transform="rotate(20 217 66)" />
+            <line x1="210" y1="58" x2="210" y2="76" stroke="#222" strokeWidth="3" />
+            <OmarBoy x={228} y={228} cap={s === 'a' ? '#e14b4b' : '#2ea36b'} />
+            <NabeehBot x={140} y={224} />
+        </>) },
+    { id: 'beach', title: 'على الشاطئ',
+        diffs: [
+            { id: 'umb', x: 296, y: 160, r: 24, what: 'لون الشمسية' },
+            { id: 'flag', x: 164, y: 160, r: 22, what: 'لون العَلَم' },
+            { id: 'star', x: 80, y: 266, r: 22, what: 'نجمة البحر' },
+            { id: 'bucket', x: 352, y: 258, r: 22, what: 'لون الجردل' },
+            { id: 'shirt', x: 210, y: 250, r: 24, what: 'لون التيشيرت' },
+        ],
+        draw: (s) => (<>
+            <rect width="400" height="300" fill="#bfe8ff" />
+            <rect y="150" width="400" height="72" fill="#4fc3f7" />
+            <rect y="222" width="400" height="78" fill="#ffe0a3" />
+            <circle cx="58" cy="46" r="20" fill="#ffd93b" />
+            <line x1="304" y1="170" x2="304" y2="222" stroke="#a8763e" strokeWidth="5" />
+            <path d="M264 172 a40 26 0 0 1 80 0 z" fill="#fff8ec" />
+            <path d="M284 172 a20 26 0 0 1 40 0 z" fill={s === 'a' ? '#e14b4b' : '#3b7dd8'} />
+            <path d="M120 190 h60 l-10 18 h-40 z" fill="#a8763e" />
+            <line x1="150" y1="150" x2="150" y2="190" stroke="#8a5a2b" strokeWidth="4" />
+            <path d="M152 152 l24 8 -24 8 z" fill={s === 'a' ? '#e14b4b' : '#2ea36b'} />
+            {s === 'a' && <path d="M80 254 l3.5 8 8.5 1 -6 6 1.5 8.5 -7.5 -4 -7.5 4 1.5 -8.5 -6 -6 8.5 -1 z" fill="#ff8f5a" />}
+            <path d="M340 246 h24 l-4 24 h-16 z" fill={s === 'a' ? '#e14b4b' : '#ffd93b'} />
+            <OmarBoy x={210} y={236} shirt={s === 'a' ? '#3b7dd8' : '#2ea36b'} />
+            <NabeehBot x={110} y={240} />
+        </>) },
+];
+
+export function SpotGame({ sound, onDone }: { sound: boolean; onDone: (s: number) => void }) {
+    const [sceneIdx, setSceneIdx] = useState(() => Math.floor(Math.random() * SCENES.length));
+    const [found, setFound] = useState<string[]>([]);
+    const [mist, setMist] = useState(0);
+    const [fin, setFin] = useState(false);
+    const [no, setNo] = useState(false);
+    const scene = SCENES[sceneIdx];
+    const tap = (e: React.MouseEvent<SVGSVGElement>) => {
+        if (fin) return;
+        const r = e.currentTarget.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width * 400;
+        const y = (e.clientY - r.top) / r.height * 300;
+        const d = scene.diffs.find(dd => Math.hypot(dd.x - x, dd.y - y) <= dd.r);
+        if (!d) { tone('oops', sound); setMist(m => m + 1); setNo(true); setTimeout(() => setNo(false), 900); return; }
+        if (found.includes(d.id)) { tone('tap', sound); return; }
+        tone('ok', sound);
+        const nf = [...found, d.id];
+        setFound(nf);
+        if (nf.length === scene.diffs.length) { setFin(true); tone('win', sound); onDone(starsFor(mist)); }
+    };
+    const again = () => {
+        setSceneIdx(i => { let n = i; while (n === i) n = Math.floor(Math.random() * SCENES.length); return n; });
+        setFound([]); setMist(0); setFin(false); setNo(false);
+    };
+    if (fin) return <End stars={starsFor(mist)} mistakes={mist} again={again} label="لعب تاني بمكان جديد" />;
+    const Pic = ({ side }: { side: Side }) => (
+        <svg viewBox="0 0 400 300" className="df-svg" onClick={tap} role="img" aria-label={scene.title}>
+            {scene.draw(side)}
+            {found.map(id => { const d = scene.diffs.find(dd => dd.id === id)!; return <circle key={id} cx={d.x} cy={d.y} r={d.r} className="df-ring" />; })}
+        </svg>
+    );
+    return <div className="g2">
+        <div className="pz-prog">لقيت {found.length} من {scene.diffs.length}</div>
+        <h2 className="g2-h">لقط الفروقات: {scene.title}</h2>
+        <p className="g2-sub">دوس على الفرق في أي صورة من الاتنين.</p>
+        <div className="df-pair" dir="ltr"><Pic side="a" /><Pic side="b" /></div>
+        {no && <p className="pz-why" role="status"><b>مش هنا. </b>بُص تاني كويس، الفروق صغيرة.</p>}
+    </div>;
+}

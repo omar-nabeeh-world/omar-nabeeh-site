@@ -851,3 +851,19 @@ html[data-mode="teen"] .g2-cc.res { background: #2c2a14; border-color: #c99a1f; 
 html[data-mode="teen"] .g2-cc.ok { background: #123424; color: #bff0d0; border-color: #2fb36b; } html[data-mode="teen"] .g2-cc.no { background: #3a1613; border-color: #e0434b; }
 html[data-mode="teen"] .g2-seq { background: var(--card); } html[data-mode="teen"] .g2-sy.btn { background: var(--surface-2); border-color: #35505b; } html[data-mode="teen"] .g2-sy.q { border-color: #4b6570; color: var(--muted); }
 @media (max-width: 460px) { .g2-sy { width: 36px; height: 36px; font-size: 26px; } .g2-sy.btn { width: 58px; height: 58px; font-size: 34px; } }
+.df-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+.df-svg { width: 100%; display: block; border-radius: 16px; box-shadow: var(--shadow); cursor: pointer; touch-action: manipulation; }
+.df-ring { fill: rgba(31,122,69,.18); stroke: #1f7a45; stroke-width: 4; pointer-events: none; }
+@media (max-width: 560px) { .df-pair { grid-template-columns: 1fr; } }
+/* إصلاح تباين الألغاز في الوضع الداكن: الفقاعة والاختيارات كانت بيضا بنص فاتح */
+.st-bubble { color: #2a2230; }
+.st-choice { color: #2a2230; }
+.st-choice.good { color: #14532d; } .st-choice.bad { color: #7a1a14; }
+html[data-mode="teen"] .st-bubble { background: var(--card); color: var(--ink); border-color: #2a8f9c; }
+html[data-mode="teen"] .st-choice { background: var(--surface-2); color: var(--ink); }
+html[data-mode="teen"] .st-choice.good { background: #123424; color: #bff0d0; box-shadow: 0 0 0 3px #2fb36b; }
+html[data-mode="teen"] .st-choice.bad { background: #3a1613; color: #ffb4ae; box-shadow: 0 0 0 3px #e0434b; }
+html[data-mode="teen"] .pz-prog { color: #a8bcc4; }
+html[data-mode="teen"] .st-choice:disabled { opacity: 1; }
+html[data-mode="teen"] .g2-sy, html[data-mode="teen"] .g2-sy.btn { filter: brightness(1.5) saturate(.85); }
+html[data-mode="teen"] .g2-piece:disabled { opacity: .6; }

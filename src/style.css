@@ -870,3 +870,6 @@ html[data-mode="teen"] .g2-piece:disabled { opacity: .6; }
 .mn-notes { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 10px 0; }
 .mn-note { min-width: 70px; padding: 10px 12px; border-radius: 10px; background: #e8f6ec; border: 2px solid #2ea36b; color: #14532d; font-weight: 800; text-align: center; box-shadow: var(--shadow); }
 html[data-mode="teen"] .mn-note { background: #123424; color: #bff0d0; border-color: #2fb36b; }
+
+.nw-promo { background: linear-gradient(135deg, #ffe9a8, #ffd0b0); color: #5a2d00; margin-top: 18px; }
+html[data-mode="teen"] .nw-promo { background: linear-gradient(135deg, #4a3a12, #4a2a18); color: #ffe9c8; }
